@@ -1,0 +1,212 @@
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { lazy } from 'react';
+import AuthGuard from '@/components/AuthGuard';
+import MainLayout from '@/layouts/MainLayout';
+
+// 懒加载页面组件
+const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
+const LogPage = lazy(() => import('@/pages/LogPage'));
+const LoginPage = lazy(() => import('@/pages/LoginPage'));
+const CallbackPage = lazy(() => import('@/pages/CallbackPage'));
+const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
+const ForbiddenPage = lazy(() => import('@/pages/ForbiddenPage'));
+
+// 数据分析页面
+const AnalysisPage = lazy(() => import('@/pages/analysis/AnalysisPage'));
+const DebugTestPage = lazy(() => import('@/pages/analysis/debug-test'));
+
+// 系统管理页面
+const ModelSettingPage = lazy(() => import('@/pages/system-manage/model-setting/ModelSettingPage'));
+const OrganizationManagePage = lazy(() => import('@/pages/system-manage/organization-manage/OrganizationManagePage'));
+const FunLayerManagePage = lazy(() => import('@/pages/system-manage/fun-layer-manage/FunLayerManagePage'));
+const ModelVersionsPage = lazy(() => import('@/pages/system-manage/model-versions/ModelVersionsPage'));
+const VcTemplatesPage = lazy(() => import('@/pages/system-manage/vc-templates/VcTemplatesPage'));
+
+// 用户设置页面
+const UserSettingPage = lazy(() => import('@/pages/user-setting/UserSettingPage'));
+const ProfilePage = lazy(() => import('@/pages/user-setting/setting-profile/ProfilePage'));
+const LocalePage = lazy(() => import('@/pages/user-setting/setting-locale/LocalePage'));
+const PasswordPage = lazy(() => import('@/pages/user-setting/setting-password/PasswordPage'));
+const TeamPage = lazy(() => import('@/pages/user-setting/setting-team/TeamPage'));
+const SystemPage = lazy(() => import('@/pages/user-setting/setting-system/SystemPage'));
+const ApiPage = lazy(() => import('@/pages/user-setting/setting-api/ApiPage'));
+const EmailPage = lazy(() => import('@/pages/user-setting/setting-email/EmailPage'));
+const PhonePage = lazy(() => import('@/pages/user-setting/setting-phone/PhonePage'));
+
+// 知识库管理页面
+const KnowledgePage = lazy(() => import('@/pages/knowledge/KnowledgePage'));
+const AddKnowledgePage = lazy(() => import('@/pages/add-knowledge/index'));
+const KnowledgeDataset = lazy(() => import('@/pages/add-knowledge/components/knowledge-dataset'));
+const KnowledgeSetting = lazy(() => import('@/pages/add-knowledge/components/knowledge-setting'));
+const KnowledgeTesting = lazy(() => import('@/pages/add-knowledge/components/knowledge-testing'));
+
+// 路由配置
+const router = createBrowserRouter([
+  {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
+    path: '/callback',
+    element: <CallbackPage />,
+  },
+  {
+    path: '/',
+    element: (
+      <AuthGuard requireAuth>
+        <MainLayout />
+      </AuthGuard>
+    ),
+    children: [
+      {
+        index: true,
+        element: <Navigate to="/dashboard" replace />,
+      },
+      {
+        path: 'dashboard',
+        element: <DashboardPage />,
+      },
+      {
+        path: 'analysis',
+        element: <AnalysisPage />,
+      },
+      {
+        path: 'analysis-debug',
+        element: <DebugTestPage />,
+      },
+      // 系统管理模块
+      {
+        path: 'sys-manage',
+        children: [
+          {
+            path: 'model-setting',
+            element: (
+              <AuthGuard requireAuth requireOrgAdmin>
+                <ModelSettingPage />
+              </AuthGuard>
+            ),
+          },
+          {
+            path: 'organization-manage',
+            element: (
+              <AuthGuard requireAuth requireOrgAdmin>
+                <OrganizationManagePage />
+              </AuthGuard>
+            ),
+          },
+          {
+            path: 'fun-layer-manage',
+            element: (
+              <AuthGuard requireAuth requireOrgAdmin>
+                <FunLayerManagePage />
+              </AuthGuard>
+            ),
+          },
+          {
+            path: 'model-versions',
+            element: (
+              <AuthGuard requireAuth requireOrgAdmin>
+                <ModelVersionsPage />
+              </AuthGuard>
+            ),
+          },
+          {
+            path: 'vc-templates',
+            element: (
+              <AuthGuard requireAuth requireOrgAdmin>
+                <VcTemplatesPage />
+              </AuthGuard>
+            ),
+          },
+        ],
+      },
+      // 用户设置模块
+      {
+        path: 'user-setting',
+        element: <UserSettingPage />,
+        children: [
+          {
+            path: 'profile',
+            element: <ProfilePage />,
+          },
+          {
+            path: 'locale',
+            element: <LocalePage />,
+          },
+          {
+            path: 'password',
+            element: <PasswordPage />,
+          },
+          {
+            path: 'team',
+            element: <TeamPage />,
+          },
+          {
+            path: 'system',
+            element: <SystemPage />,
+          },
+          {
+            path: 'api',
+            element: <ApiPage />,
+          },
+          {
+            path: 'email',
+            element: <EmailPage />,
+          },
+          {
+            path: 'phone',
+            element: <PhonePage />,
+          },
+        ],
+      },
+      // 知识库管理模块
+      {
+        path: 'knowledge',
+        element: <KnowledgePage />,
+      },
+      {
+        path: 'knowledge/:id',
+        element: <AddKnowledgePage />,
+        children: [
+          {
+            path: 'dataset',
+            element: <KnowledgeDataset />,
+          },
+          {
+            path: 'configuration',
+            element: <KnowledgeSetting />,
+          },
+          {
+            path: 'testing',
+            element: <KnowledgeTesting />,
+          },
+        ],
+      },
+      {
+        path: 'log',
+        element: (
+          <AuthGuard
+            requireAuth
+            requireOrgAdmin
+          >
+            <LogPage />
+          </AuthGuard>
+        ),
+      },
+    ],
+  },
+  {
+    path: '/403',
+    element: <ForbiddenPage />,
+  },
+  {
+    path: '/404',
+    element: <NotFoundPage />,
+  },
+  {
+    path: '*',
+    element: <NotFoundPage />,
+  },
+]);
+
+export default router;

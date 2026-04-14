@@ -1,0 +1,782 @@
+import { useState, useEffect, useRef } from 'react';
+import CustomProgress from '@/components/custom-progress';
+import { LineChartComponent } from '@/components/line-chart';
+import { PieChartComponent } from '@/components/pie-chart';
+import { ScatterChartComponent } from '@/components/scatter-chart';
+import TaskStatusBadge from '@/components/task-status-badge';
+import { Card, Button, Slider, Checkbox, Space, Dropdown, Tooltip, Badge } from 'antd';
+import {
+  Activity,
+  BarChart3,
+  Cpu,
+  PieChart as PieChartIcon,
+  TrendingUp,
+  Download,
+  Edit2,
+  MoreHorizontal,
+  ZoomIn,
+  ZoomOut,
+  RotateCcw,
+  Save,
+  EyeOff,
+  GripVertical,
+  Sparkles,
+} from 'lucide-react';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Legend,
+  ResponsiveContainer,
+  Tooltip as RechartsTooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import {
+  barChartData,
+  chartData,
+  performanceScatterData,
+  pieChartData,
+  resourceData,
+  taskList,
+  taskStats,
+} from './data';
+import PdfExport from './pdf-export';
+import './index.less';
+
+const Analysis = () => {
+  const [isEditMode, setIsEditMode] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [draggedCard, setDraggedCard] = useState<string | null>(null);
+  const [atBoundary, setAtBoundary] = useState(false);
+  const dragStateRef = useRef({
+    cardId: '',
+    startX: 0,
+    startY: 0,
+    cardStartX: 0,
+    cardStartY: 0,
+  });
+  const [cardPositions, setCardPositions] = useState<Record<string, { x: number; y: number }>>({});
+  const [cardVisibility, setCardVisibility] = useState({
+    taskStats: true,
+    resources: true,
+    taskView: true,
+    performance: true,
+    pieChart: true,
+  });
+
+  // 加载保存的布局
+  useEffect(() => {
+    const savedLayout = localStorage.getItem('analysis-layout-v2');
+    if (savedLayout) {
+      try {
+        const layoutData = JSON.parse(savedLayout);
+        if (layoutData.cardVisibility) setCardVisibility(layoutData.cardVisibility);
+        if (layoutData.cardPositions) setCardPositions(layoutData.cardPositions);
+        if (layoutData.zoomLevel) setZoomLevel(layoutData.zoomLevel);
+      } catch (error) {
+        console.error('加载保存的布局失败:', error);
+      }
+    }
+  }, []);
+
+  const handleZoomChange = (scale: number) => {
+    setZoomLevel(scale);
+  };
+
+  const handleCardVisibilityChange = (cardId: string, visible: boolean) => {
+    setCardVisibility((prev) => ({
+      ...prev,
+      [cardId]: visible,
+    } as any));
+  };
+
+  const handleReset = () => {
+    setZoomLevel(1);
+    setCardVisibility({
+      taskStats: true,
+      resources: true,
+      taskView: true,
+      performance: true,
+      pieChart: true,
+    });
+    setCardPositions({});
+  };
+
+  const handleSave = () => {
+    const layoutData = {
+      cardVisibility,
+      cardPositions,
+      zoomLevel,
+    };
+    localStorage.setItem('analysis-layout-v2', JSON.stringify(layoutData));
+    console.log('布局已保存');
+  };
+
+  const handleEditModeChange = (enabled: boolean) => {
+    setIsEditMode(enabled);
+    if (!enabled) {
+      setDraggedCard(null);
+    }
+  };
+
+  const handleMouseDown = (cardId: string, e: React.MouseEvent) => {
+    if (!isEditMode) {
+      console.log('不在编辑模式，无法拖拽');
+      return;
+    }
+
+    // 只允许拖拽卡片头部
+    const target = e.target as HTMLElement;
+    const isHeader = target.closest('.section-header');
+    if (!isHeader) {
+      console.log('没有点击卡片头部，无法拖拽');
+      return;
+    }
+
+    e.preventDefault();
+    e.stopPropagation();
+
+    console.log('开始拖拽:', cardId);
+
+    // 使用 ref 存储拖拽状态，避免闭包问题
+    dragStateRef.current = {
+      cardId,
+      startX: e.clientX,
+      startY: e.clientY,
+      cardStartX: cardPositions[cardId]?.x || 0,
+      cardStartY: cardPositions[cardId]?.y || 0,
+    };
+
+    setDraggedCard(cardId);
+
+    const handleMouseMove = (moveEvent: MouseEvent) => {
+      const state = dragStateRef.current;
+      if (!state.cardId) return;
+
+      // 计算鼠标移动的差值
+      const deltaX = moveEvent.clientX - state.startX;
+      const deltaY = moveEvent.clientY - state.startY;
+
+      // 新位置 = 卡片起始位置 + 鼠标移动差值
+      let newX = state.cardStartX + deltaX;
+      let newY = state.cardStartY + deltaY;
+
+      // 边界限制
+      const container = document.querySelector('.content-area') as HTMLElement;
+      let isAtBoundary = false;
+
+      if (container) {
+        const containerRect = container.getBoundingClientRect();
+        const card = container.querySelector(`[data-card="${state.cardId}"]`) as HTMLElement;
+
+        if (card) {
+          const cardRect = card.getBoundingClientRect();
+
+          // 计算边界
+          // 左边界：允许向左偏移，但至少保留 50px 可见
+          const minLeft = -(cardRect.width - 50);
+          // 右边界：允许向右偏移，但至少保留 50px 可见
+          const maxLeft = containerRect.width - 50;
+
+          // 上边界：允许向上偏移，但至少保留 50px 可见
+          const minTop = -(cardRect.height - 50);
+          // 下边界：允许向下偏移，但至少保留 50px 可见
+          const maxTop = containerRect.height - 50;
+
+          // 检查是否到达边界
+          const rawX = state.cardStartX + deltaX;
+          const rawY = state.cardStartY + deltaY;
+          isAtBoundary = rawX < minLeft || rawX > maxLeft || rawY < minTop || rawY > maxTop;
+
+          // 应用边界限制
+          newX = Math.max(minLeft, Math.min(maxLeft, newX));
+          newY = Math.max(minTop, Math.min(maxTop, newY));
+
+          // 调试日志（仅在超出边界时）
+          if (isAtBoundary) {
+            console.log('到达边界:', {
+              卡片ID: state.cardId,
+              原始位置: { x: rawX, y: rawY },
+              限制后: { x: newX, y: newY },
+              边界: { minLeft, maxLeft, minTop, maxTop }
+            });
+          }
+        }
+      }
+
+      setAtBoundary(isAtBoundary);
+
+      setCardPositions((prev) => ({
+        ...prev,
+        [state.cardId]: { x: newX, y: newY },
+      }));
+    };
+
+    const handleMouseUp = () => {
+      const state = dragStateRef.current;
+      console.log('结束拖拽:', state.cardId, '位置:', cardPositions[state.cardId]);
+      dragStateRef.current = {
+        cardId: '',
+        startX: 0,
+        startY: 0,
+        cardStartX: 0,
+        cardStartY: 0,
+      };
+      setDraggedCard(null);
+      setAtBoundary(false);
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+  };
+
+  const cardLabels: Record<string, string> = {
+    taskStats: '任务预测统计',
+    resources: '资源利用率',
+    taskView: '任务视图',
+    performance: '性能散点图',
+    pieChart: '任务类型分布',
+  };
+
+  const visibilityMenuItems = Object.keys(cardVisibility).map((key) => ({
+    key,
+    label: (
+      <div className="flex items-center justify-between w-48">
+        <span>{cardLabels[key]}</span>
+        <Checkbox
+          checked={cardVisibility[key as keyof typeof cardVisibility]}
+          onChange={(e) => handleCardVisibilityChange(key, e.target.checked)}
+        />
+      </div>
+    ),
+  }));
+
+  const moreMenuItems = [
+    {
+      key: 'visibility',
+      label: '卡片可见性',
+      children: visibilityMenuItems,
+    },
+  ];
+
+  // 统计卡片
+  const StatCard = ({ stat, index }: { stat: typeof taskStats[0]; index: number }) => (
+    <Card
+      key={index}
+      className="stat-card"
+      style={{
+        background: `linear-gradient(135deg, ${stat.color}08 0%, transparent 100%)`,
+        borderColor: `${stat.color}20`,
+      }}
+    >
+      <div className="p-6">
+        <div className="flex items-start justify-between mb-4">
+          <div className={`p-3 rounded-xl ${stat.bgColor} shadow-sm`}>
+            <stat.icon className={`w-6 h-6 ${stat.color}`} />
+          </div>
+          {stat.change && (
+            <Badge
+              status={stat.changeType === 'increase' ? 'success' : 'error'}
+              count={stat.change}
+              className="px-3 py-1"
+            />
+          )}
+        </div>
+        <div className="space-y-1">
+          <h3 className="text-lg font-semibold text-gray-700">{stat.title}</h3>
+          <div className="text-3xl font-bold" style={{ color: stat.color }}>
+            {stat.value}
+          </div>
+          <p className="text-sm text-gray-500">{stat.description}</p>
+        </div>
+      </div>
+    </Card>
+  );
+
+  return (
+    <div className="analysis">
+      {/* 顶部标题栏 */}
+      <div className="top-wrapper">
+        <div className="header-content">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg">
+              <BarChart3 className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h1 className="title">数据分析中心</h1>
+              <p className="description">实时监控任务执行情况和系统资源状态</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="action-area">
+          <Space size="middle" wrap>
+            {/* 缩放控制 */}
+            <Space size="small" className="bg-white rounded-lg px-3 py-2 shadow-sm">
+              <Tooltip title="缩小">
+                <Button
+                  type="text"
+                  size="small"
+                  icon={<ZoomOut size={16} />}
+                  onClick={() => handleZoomChange(Math.max(zoomLevel - 0.1, 0.7))}
+                  disabled={zoomLevel <= 0.7}
+                />
+              </Tooltip>
+              <Slider
+                min={0.7}
+                max={1.3}
+                step={0.05}
+                value={zoomLevel}
+                onChange={handleZoomChange}
+                className="w-24"
+                tooltip={{ formatter: (value) => `${Math.round((value as number) * 100)}%` }}
+              />
+              <Tooltip title="放大">
+                <Button
+                  type="text"
+                  size="small"
+                  icon={<ZoomIn size={16} />}
+                  onClick={() => handleZoomChange(Math.min(zoomLevel + 0.1, 1.3))}
+                  disabled={zoomLevel >= 1.3}
+                />
+              </Tooltip>
+              <span className="text-xs font-medium text-gray-500 min-w-[3rem]">
+                {Math.round(zoomLevel * 100)}%
+              </span>
+            </Space>
+
+            {/* 编辑模式 */}
+            <Button
+              size="small"
+              type={isEditMode ? 'primary' : 'default'}
+              icon={<Edit2 size={14} />}
+              onClick={() => {
+                const newMode = !isEditMode;
+                console.log('切换编辑模式:', newMode);
+                handleEditModeChange(newMode);
+              }}
+              className={isEditMode ? 'shadow-lg' : 'shadow-sm'}
+            >
+              {isEditMode ? '完成编辑' : '编辑布局'}
+            </Button>
+
+            {/* 更多选项 */}
+            <Dropdown menu={{ items: moreMenuItems }} trigger={['click']}>
+              <Button size="small" icon={<MoreHorizontal size={14} />}>
+                更多选项
+              </Button>
+            </Dropdown>
+
+            {/* 重置 */}
+            <Tooltip title="重置所有设置">
+              <Button size="small" icon={<RotateCcw size={14} />} onClick={handleReset}>
+                重置
+              </Button>
+            </Tooltip>
+
+            {/* 保存 */}
+            <Tooltip title="保存当前布局">
+              <Button
+                size="small"
+                type="primary"
+                icon={<Save size={14} />}
+                onClick={handleSave}
+                className="shadow-md"
+              >
+                保存
+              </Button>
+            </Tooltip>
+          </Space>
+
+          {/* PDF导出 */}
+          <div className="action-area">
+            <PdfExport
+              taskStats={taskStats}
+              resourceData={resourceData}
+              taskList={taskList}
+              chartData={chartData}
+              barChartData={barChartData}
+              performanceScatterData={performanceScatterData}
+              pieChartData={pieChartData}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* 内容区域 */}
+      <div
+        className={`content-area ${isEditMode ? 'edit-mode' : ''}`}
+        style={{
+          transform: `scale(${zoomLevel})`,
+          transformOrigin: 'top left',
+          transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+        }}
+      >
+        {/* 任务预测统计 */}
+        {cardVisibility.taskStats && (
+          <section
+            className={`card-section ${isEditMode ? 'edit-mode' : ''} ${draggedCard === 'taskStats' ? 'dragging' : ''} ${atBoundary && draggedCard === 'taskStats' ? 'at-boundary' : ''}`}
+            data-card="taskStats"
+            style={{
+              position: 'relative',
+              left: cardPositions.taskStats?.x || 0,
+              top: cardPositions.taskStats?.y || 0,
+              transition: isEditMode ? 'box-shadow 0.3s ease' : 'none',
+            }}
+            onMouseDown={(e) => handleMouseDown('taskStats', e)}
+          >
+            <div className="section-header">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 shadow-md">
+                  <Sparkles className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h2 className="section-title">任务预测统计</h2>
+                  <p className="section-description">当前账号下任务执行的总体概况</p>
+                </div>
+              </div>
+              {isEditMode && (
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded bg-blue-100 text-blue-600">
+                    <GripVertical className="w-4 h-4" />
+                  </div>
+                  <Button
+                    size="small"
+                    danger
+                    icon={<EyeOff size={14} />}
+                    onClick={() => handleCardVisibilityChange('taskStats', false)}
+                  >
+                    隐藏
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {taskStats.map((stat, index) => (
+                <StatCard key={index} stat={stat} index={index} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 资源利用率 */}
+        {cardVisibility.resources && (
+          <section
+            className={`card-section ${isEditMode ? 'edit-mode' : ''} ${draggedCard === 'resources' ? 'dragging' : ''} ${atBoundary && draggedCard === 'resources' ? 'at-boundary' : ''}`}
+            data-card="resources"
+            style={{
+              position: 'relative',
+              left: cardPositions.resources?.x || 0,
+              top: cardPositions.resources?.y || 0,
+              transition: isEditMode ? 'box-shadow 0.3s ease' : 'none',
+            }}
+            onMouseDown={(e) => handleMouseDown('resources', e)}
+          >
+            <div className="section-header">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md">
+                  <Cpu className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h2 className="section-title">资源利用率</h2>
+                  <p className="section-description">各项计算资源的实时消耗统计</p>
+                </div>
+              </div>
+              {isEditMode && (
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded bg-emerald-100 text-emerald-600">
+                    <GripVertical className="w-4 h-4" />
+                  </div>
+                  <Button
+                    size="small"
+                    danger
+                    icon={<EyeOff size={14} />}
+                    onClick={() => handleCardVisibilityChange('resources', false)}
+                  >
+                    隐藏
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card
+                className="resource-card"
+                title={
+                  <div className="flex items-center gap-2">
+                    <BarChart3 className="w-4 h-4 text-blue-600" />
+                    <span className="font-semibold">资源使用情况</span>
+                  </div>
+                }
+              >
+                <div className="space-y-5">
+                  {resourceData.map((resource, index) => (
+                    <div key={index} className="resource-item">
+                      <div className="flex justify-between items-center mb-2">
+                        <div className="flex items-center gap-2">
+                          <resource.icon className="w-4 h-4" style={{ color: resource.color }} />
+                          <span className="font-medium text-gray-700">{resource.name}</span>
+                        </div>
+                        <span className="text-sm font-semibold" style={{ color: resource.color }}>
+                          {resource.value}%
+                        </span>
+                      </div>
+                      <CustomProgress
+                        value={resource.value}
+                        className="h-2"
+                        usedColor={resource.color}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              <Card
+                className="chart-card"
+                title={
+                  <div className="flex items-center gap-2">
+                    <TrendingUp className="w-4 h-4 text-purple-600" />
+                    <span className="font-semibold">资源使用趋势</span>
+                  </div>
+                }
+              >
+                <div style={{ height: '300px', width: '100%' }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={barChartData}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
+                      <XAxis dataKey="name" stroke="#666" />
+                      <YAxis stroke="#666" />
+                      <RechartsTooltip
+                        contentStyle={{
+                          backgroundColor: 'white',
+                          border: '1px solid #e0e0e0',
+                          borderRadius: '8px',
+                          boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+                        }}
+                      />
+                      <Legend />
+                      <Bar dataKey="完成" fill="#10B981" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="运行中" fill="#3B82F6" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="中断" fill="#EF4444" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </Card>
+            </div>
+          </section>
+        )}
+
+        {/* 任务视图 */}
+        {cardVisibility.taskView && (
+          <section
+            className={`card-section ${isEditMode ? 'edit-mode' : ''} ${draggedCard === 'taskView' ? 'dragging' : ''} ${atBoundary && draggedCard === 'taskView' ? 'at-boundary' : ''}`}
+            data-card="taskView"
+            style={{
+              position: 'relative',
+              left: cardPositions.taskView?.x || 0,
+              top: cardPositions.taskView?.y || 0,
+              transition: isEditMode ? 'box-shadow 0.3s ease' : 'none',
+            }}
+            onMouseDown={(e) => handleMouseDown('taskView', e)}
+          >
+            <div className="section-header">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 shadow-md">
+                  <Activity className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h2 className="section-title">任务视图</h2>
+                  <p className="section-description">正在执行的任务和实时状态监控</p>
+                </div>
+              </div>
+              {isEditMode && (
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded bg-orange-100 text-orange-600">
+                    <GripVertical className="w-4 h-4" />
+                  </div>
+                  <Button
+                    size="small"
+                    danger
+                    icon={<EyeOff size={14} />}
+                    onClick={() => handleCardVisibilityChange('taskView', false)}
+                  >
+                    隐藏
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <Card
+                className="task-card"
+                title={
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-yellow-600" />
+                    <span className="font-semibold">当前任务</span>
+                  </div>
+                }
+              >
+                <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
+                  {taskList.map((task, index) => (
+                    <div
+                      key={index}
+                      className="task-item"
+                    >
+                      <div className="flex-1">
+                        <h4 className="font-semibold text-gray-800">{task.name}</h4>
+                        <p className="text-xs text-gray-500">任务ID: {index + 1}</p>
+                      </div>
+                      <TaskStatusBadge
+                        status={task.status}
+                        statusColor={task.statusColor}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              <Card
+                className="chart-card"
+                title={
+                  <div className="flex items-center gap-2">
+                    <TrendingUp className="w-4 h-4 text-green-600" />
+                    <span className="font-semibold">任务完成趋势</span>
+                  </div>
+                }
+              >
+                <div style={{ height: '300px', width: '100%' }}>
+                  <LineChartComponent data={chartData} />
+                </div>
+              </Card>
+            </div>
+          </section>
+        )}
+
+        {/* 性能数据散点图 */}
+        {cardVisibility.performance && (
+          <section
+            className={`card-section ${isEditMode ? 'edit-mode' : ''} ${draggedCard === 'performance' ? 'dragging' : ''} ${atBoundary && draggedCard === 'performance' ? 'at-boundary' : ''}`}
+            data-card="performance"
+            style={{
+              position: 'relative',
+              left: cardPositions.performance?.x || 0,
+              top: cardPositions.performance?.y || 0,
+              transition: isEditMode ? 'box-shadow 0.3s ease' : 'none',
+            }}
+            onMouseDown={(e) => handleMouseDown('performance', e)}
+          >
+            <div className="section-header">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 shadow-md">
+                  <TrendingUp className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h2 className="section-title">性能数据散点图</h2>
+                  <p className="section-description">任务性能与资源利用率的关系分析</p>
+                </div>
+              </div>
+              {isEditMode && (
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded bg-purple-100 text-purple-600">
+                    <GripVertical className="w-4 h-4" />
+                  </div>
+                  <Button
+                    size="small"
+                    danger
+                    icon={<EyeOff size={14} />}
+                    onClick={() => handleCardVisibilityChange('performance', false)}
+                  >
+                    隐藏
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <Card className="chart-card">
+              <div style={{ height: '400px', width: '100%' }}>
+                <ScatterChartComponent data={performanceScatterData} />
+              </div>
+            </Card>
+          </section>
+        )}
+
+        {/* 任务类型分布 */}
+        {cardVisibility.pieChart && (
+          <section
+            className={`card-section ${isEditMode ? 'edit-mode' : ''} ${draggedCard === 'pieChart' ? 'dragging' : ''} ${atBoundary && draggedCard === 'pieChart' ? 'at-boundary' : ''}`}
+            data-card="pieChart"
+            style={{
+              position: 'relative',
+              left: cardPositions.pieChart?.x || 0,
+              top: cardPositions.pieChart?.y || 0,
+              transition: isEditMode ? 'box-shadow 0.3s ease' : 'none',
+            }}
+            onMouseDown={(e) => handleMouseDown('pieChart', e)}
+          >
+            <div className="section-header">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 shadow-md">
+                  <PieChartIcon className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h2 className="section-title">任务类型分布</h2>
+                  <p className="section-description">各类任务在总任务中的占比统计</p>
+                </div>
+              </div>
+              {isEditMode && (
+                <div className="flex items-center gap-2">
+                  <div className="p-2 rounded bg-cyan-100 text-cyan-600">
+                    <GripVertical className="w-4 h-4" />
+                  </div>
+                  <Button
+                    size="small"
+                    danger
+                    icon={<EyeOff size={14} />}
+                    onClick={() => handleCardVisibilityChange('pieChart', false)}
+                  >
+                    隐藏
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            <Card className="chart-card">
+              <div style={{ height: '400px', width: '100%' }}>
+                <PieChartComponent data={pieChartData} />
+              </div>
+            </Card>
+          </section>
+        )}
+      </div>
+
+      {/* 编辑模式提示 */}
+      {isEditMode && (
+        <>
+          <div className="fixed top-24 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 z-50">
+            <GripVertical className="w-5 h-5" />
+            <span className="text-sm font-medium">拖拽卡片标题区域来调整布局</span>
+          </div>
+
+          <div className="fixed bottom-6 right-6 bg-white text-gray-800 px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 z-50 border border-gray-200">
+            <GripVertical className="w-4 h-4 text-blue-600" />
+            <span className="text-sm">拖拽卡片调整布局</span>
+            <Button
+              type="primary"
+              size="small"
+              onClick={handleSave}
+              className="ml-2"
+            >
+              保存布局
+            </Button>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default Analysis;

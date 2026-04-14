@@ -1,0 +1,101 @@
+.LogPage {
+  // 自定义选择器样式
+  :global {
+    .custom-select .ant-select-selector {
+      background-color: #ffe2fe !important;
+      border-color: #d3c1d2 !important;
+      color: #273c2c !important;
+    }
+
+    .custom-select .ant-select-selector:hover,
+    .custom-select .ant-select-selector:focus,
+    .custom-select.ant-select-open .ant-select-selector {
+      border-color: #273c2c !important;
+      box-shadow: 0 0 0 2px rgba(39, 60, 44, 0.1);
+    }
+
+    .custom-select .ant-select-selection-item {
+      color: #273c2c !important;
+    }
+
+    .custom-select .ant-select-selection-placeholder {
+      color: #626868 !important;
+    }
+
+    .custom-date-picker .ant-picker {
+      background-color: #ffe2fe !important;
+      border-color: #d3c1d2 !important;
+      color: #273c2c !important;
+    }
+
+    .custom-date-picker .ant-picker:hover,
+    .custom-date-picker .ant-picker:focus,
+    .custom-date-picker.ant-picker-focused .ant-picker {
+      border-color: #273c2c !important;
+      box-shadow: 0 0 0 2px rgba(39, 60, 44, 0.1);
+    }
+
+    .custom-date-picker .ant-picker-input input {
+      color: #273c2c !important;
+    }
+
+    .custom-date-picker .ant-picker-placeholder {
+      color: #626868 !important;
+    }
+
+    // 分页样式覆盖
+    .ant-pagination-item {
+      border-color: #d3c1d2 !important;
+      color: #273c2c !important;
+    }
+
+    .ant-pagination-item:hover {
+      border-color: #273c2c !important;
+      color: #273c2c !important;
+    }
+
+    .ant-pagination-item-active {
+      background-color: #273c2c !important;
+      border-color: #273c2c !important;
+      color: #fff !important;
+    }
+
+    .ant-pagination-item-active a {
+      color: #fff !important;
+    }
+
+    // 表格样式覆盖
+    .ant-table {
+      background-color: transparent;
+    }
+
+    .ant-table-thead > tr > th {
+      background-color: #ffe2fe !important;
+      color: #273c2c !important;
+      border-color: #d3c1d2 !important;
+      font-weight: 600;
+    }
+
+    .ant-table-tbody > tr:hover > td {
+      background-color: rgba(39, 60, 44, 0.05) !important;
+    }
+
+    // 标签样式覆盖
+    .ant-tag {
+      border-width: 1px;
+    }
+
+    // 按钮悬停效果
+    .ant-btn:hover {
+      transform: translateY(-1px);
+      transition: all 0.2s ease;
+    }
+
+    // 输入框悬停效果
+    .ant-input:hover,
+    .ant-input:focus {
+      transform: translateY(-1px);
+      transition: all 0.2s ease;
+    }
+  }
+}

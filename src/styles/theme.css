@@ -1,0 +1,194 @@
+/* Dashboard Theme - Evergreen to Lavender Palette */
+:root {
+  /* Custom Colors */
+  --evergreen: #273c2c;
+  --dim-grey: #626868;
+  --rosy-granite: #939196;
+  --thistle: #d3c1d2;
+  --lavender-veil: #ffe2fe;
+
+  /* Semantic Colors */
+  --primary: var(--evergreen);
+  --secondary: var(--dim-grey);
+  --accent: var(--rosy-granite);
+  --background: var(--lavender-veil);
+  --foreground: var(--evergreen);
+  --card-background: #ffffff;
+  --card-foreground: var(--evergreen);
+  --border-color: var(--thistle);
+  --muted: var(--thistle);
+  --muted-foreground: var(--dim-grey);
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* Ant Design Overrides */
+.ant-layout {
+  background: var(--background);
+}
+
+.ant-layout-sider {
+  background: var(--card-background) !important;
+  border-right: 1px solid var(--border-color) !important;
+}
+
+.ant-menu {
+  background: transparent !important;
+  border-right: none !important;
+}
+
+.ant-menu-item {
+  color: var(--muted-foreground) !important;
+}
+
+.ant-menu-item-selected {
+  background-color: var(--primary) !important;
+  color: var(--background) !important;
+}
+
+.ant-menu-item:hover {
+  background-color: var(--muted) !important;
+  color: var(--primary) !important;
+}
+
+.ant-card {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.ant-card-head {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.ant-btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+.ant-btn-primary:hover {
+  background-color: var(--secondary) !important;
+  border-color: var(--secondary) !important;
+}
+
+.ant-table {
+  background: transparent !important;
+}
+
+.ant-table-thead > tr > th {
+  background-color: var(--muted) !important;
+  color: var(--foreground) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background-color: var(--background) !important;
+}
+
+/* Custom Utility Classes */
+.bg-evergreen {
+  background-color: var(--evergreen);
+}
+
+.bg-dim-grey {
+  background-color: var(--dim-grey);
+}
+
+.bg-rosy-granite {
+  background-color: var(--rosy-granite);
+}
+
+.bg-thistle {
+  background-color: var(--thistle);
+}
+
+.bg-lavender-veil {
+  background-color: var(--lavender-veil);
+}
+
+.text-evergreen {
+  color: var(--evergreen);
+}
+
+.text-dim-grey {
+  color: var(--dim-grey);
+}
+
+.text-rosy-granite {
+  color: var(--rosy-granite);
+}
+
+.border-thistle {
+  border-color: var(--thistle);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :root {
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+  }
+}

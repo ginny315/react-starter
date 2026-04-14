@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Config Test</title>
+</head>
+<body>
+  <h1>Config.js Test Page</h1>
+  <div id="result"></div>
+
+  <script src="/config.js"></script>
+  <script>
+    setTimeout(() => {
+      const result = document.getElementById('result');
+      result.innerHTML = `
+        <h2>Test Results:</h2>
+        <p><strong>window.APP_CONFIG exists:</strong> ${!!window.APP_CONFIG}</p>
+        ${window.APP_CONFIG ? `
+          <p><strong>company:</strong> ${window.APP_CONFIG.company}</p>
+          <p><strong>localUrl:</strong> ${window.APP_CONFIG.localUrl}</p>
+          <p><strong>logto.endpoint:</strong> ${window.APP_CONFIG.logto?.endpoint}</p>
+          <p><strong>logto.appId:</strong> ${window.APP_CONFIG.logto?.appId}</p>
+          <p><strong>logto.resources:</strong> ${JSON.stringify(window.APP_CONFIG.logto?.resources)}</p>
+        ` : '<p style="color: red;">APP_CONFIG is NOT loaded!</p>'}
+      `;
+      console.log('✅ Test page loaded:', window.APP_CONFIG);
+    }, 100);
+  </script>
+</body>
+</html>

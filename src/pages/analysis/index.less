@@ -1,0 +1,330 @@
+.analysis {
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.top-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 32px 60px 32px;
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+  .header-content {
+    flex: 1;
+  }
+
+  .action-area {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    flex-shrink: 0;
+  }
+
+  .title {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .description {
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 4px 0 0 0;
+  }
+}
+
+.content-area {
+  padding: 32px 60px 60px;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.card-section {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  user-select: none;
+}
+
+/* 编辑模式下的拖拽样式 */
+.card-section.edit-mode .section-header {
+  cursor: move !important;
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  transition: background 0.2s ease;
+  border: 2px dashed rgba(59, 130, 246, 0.3);
+}
+
+.card-section.edit-mode .section-header:hover {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.card-section.dragging {
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3) !important;
+  opacity: 0.9;
+  z-index: 1000 !important;
+  transform: scale(1.02);
+  transition: box-shadow 0.2s ease;
+}
+
+/* 到达边界时的视觉反馈 */
+.card-section.dragging.at-boundary {
+  box-shadow: 0 20px 40px rgba(239, 68, 68, 0.4) !important;
+  border: 2px solid rgba(239, 68, 68, 0.5) !important;
+}
+
+/* 编辑模式下容器的边界提示 */
+.content-area.edit-mode::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 2px dashed rgba(59, 130, 246, 0.2);
+  pointer-events: none;
+  border-radius: 16px;
+}
+
+/* 确保没有阻止鼠标事件 */
+.card-section,
+.section-header,
+* {
+  pointer-events: auto !important;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.section-description {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 4px 0 0 0;
+}
+
+.stat-card {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.resource-card,
+.chart-card,
+.task-card {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  /* 确保图表有最小高度 */
+  .h-72,
+  .h-96 {
+    min-height: 16rem;
+    width: 100%;
+  }
+
+  .h-96 {
+    min-height: 24rem;
+  }
+}
+
+.resource-item {
+  padding: 16px;
+  border-radius: 8px;
+  background: #f9fafb;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f3f4f6;
+  }
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 768px) {
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .xl\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .top-wrapper {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+
+    .action-area {
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: 24px;
+    }
+
+    .description {
+      font-size: 14px;
+    }
+  }
+
+  .content-area {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .card-section {
+    padding: 16px;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-wrapper {
+    padding: 16px;
+  }
+
+  .content-area {
+    padding: 16px;
+  }
+
+  .grid {
+    gap: 16px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+}
+
+/* 动画效果 */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-section {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* 响应式图表高度 */
+@media (max-width: 768px) {
+  .chart-card,
+  .task-card {
+    .h-72 {
+      height: 12rem;
+    }
+
+    .h-96 {
+      height: 16rem;
+    }
+
+    .h-80 {
+      height: 14rem;
+    }
+  }
+}

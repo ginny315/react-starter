@@ -1,0 +1,35 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+# top-most EditorConfig file
+root = true
+
+# Unix-style newlines with a newline ending every file
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+# Tab indentation (will be overwritten by other settings)
+[*.{ts,tsx,js,jsx,json,css,scss,less,html,vue}]
+indent_style = space
+indent_size = 2
+
+# Matches multiple files with brace expansion notation
+[*.{yml,yaml}]
+indent_size = 2
+
+# Package.json files use 2 spaces
+[package.json]
+indent_size = 2
+
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# The above is normally overridden by a .editorconfig in the project root
+# but you can add your own here.

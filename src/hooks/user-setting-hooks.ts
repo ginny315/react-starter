@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import userService from '@/services/user-service';
 import authService from '@/services/auth-service';
 import { message } from 'antd';
+import { storage, sessionStorage as sessionStorageUtil } from '@/utils/storage';
 
 // 用户信息接口
 export interface UserInfo {
@@ -22,11 +23,12 @@ export const useFetchUserInfo = () => {
   return useQuery<UserInfo>({
     queryKey: ['fetchUserInfo'],
     queryFn: async () => {
-      // 首先检查用户是否已登录
-      const rememberMe = localStorage.getItem('remember_me') === 'true';
-      const storage = rememberMe ? localStorage : sessionStorage;
-      const token = storage.getItem('auth_token');
-      const userInfo = storage.getItem('user_info');
+      // 首先检查用户是否已登录（使用统一的 storage 工具）
+      const rememberMe = storage.get<boolean>('remember_me');
+      const targetStorage = rememberMe ? storage : sessionStorageUtil;
+
+      const token = targetStorage.get<string>('auth_token');
+      const userInfo = targetStorage.get<UserInfo>('user_info');
 
       // 如果没有 token，说明用户未登录
       if (!token) {
@@ -35,11 +37,7 @@ export const useFetchUserInfo = () => {
 
       // 如果有用户信息，直接返回
       if (userInfo) {
-        try {
-          return JSON.parse(userInfo);
-        } catch (error) {
-          throw new Error('用户信息解析失败');
-        }
+        return userInfo;
       }
 
       // 这里应该调用真实的 API 获取用户信息

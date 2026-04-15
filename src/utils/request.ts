@@ -1,17 +1,22 @@
 import axios, { AxiosError, type AxiosRequestConfig, type AxiosResponse } from 'axios';
 import { message } from 'antd';
+import { API_CONFIG } from '@/config/api-config';
+import { storage, sessionStorage as sessionStorageUtil } from '@/utils/storage';
 
 // 创建 axios 实例
 const request = axios.create({
-  baseURL: '/api', // 可以根据实际后端地址修改
-  timeout: 30000,
+  baseURL: API_CONFIG.BASE_URL,
+  timeout: API_CONFIG.TIMEOUT,
 });
 
 // 请求拦截器
 request.interceptors.request.use(
   (config) => {
-    // 在这里可以添加 token
-    const token = localStorage.getItem('token');
+    // 在这里可以添加 token - 使用统一的 storage 工具
+    const rememberMe = storage.get<boolean>('remember_me');
+    const targetStorage = rememberMe ? storage : sessionStorageUtil;
+    const token = targetStorage.get<string>('auth_token');
+
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }

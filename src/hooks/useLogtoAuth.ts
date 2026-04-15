@@ -1,7 +1,9 @@
 import { useLogto } from '@logto/react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo, useCallback } from 'react';
 import { message } from 'antd';
 import type { UserInfo } from '@/contexts/AuthContext';
+import { DEFAULT_AUTH_CONFIG } from '@/config/auth-config';
+import { storage } from '@/utils/storage';
 
 interface UseLogtoAuthResult {
   user: UserInfo | null;
@@ -13,6 +15,21 @@ interface UseLogtoAuthResult {
 }
 
 export const useLogtoAuth = (): UseLogtoAuthResult => {
+  // 检查是否启用 Logto
+  const isLogtoEnabled = DEFAULT_AUTH_CONFIG.type === 'logto';
+
+  // 如果没有启用 Logto，返回安全的默认值
+  if (!isLogtoEnabled) {
+    return {
+      user: null,
+      isAuthenticated: false,
+      isLoading: false,
+      login: () => {},
+      logout: async () => {},
+      updateUser: () => {},
+    };
+  }
+
   const {
     signIn,
     signOut,
@@ -54,9 +71,9 @@ export const useLogtoAuth = (): UseLogtoAuthResult => {
           setUser(formattedUser);
 
           // 保存到本地存储
-          localStorage.setItem('auth_token', token);
-          localStorage.setItem('user_info', JSON.stringify(formattedUser));
-          localStorage.setItem('remember_me', 'true');
+          storage.set('auth_token', token);
+          storage.set('user_info', formattedUser);
+          storage.set('remember_me', true);
         } else {
           setUser(null);
         }
@@ -72,18 +89,18 @@ export const useLogtoAuth = (): UseLogtoAuthResult => {
     checkAuthStatus();
   }, [isAuthenticated, fetchUserInfo, getAccessToken]);
 
-  const login = () => {
+  const login = useCallback(() => {
     // 跳转到 Logto 登录页面
     const callbackUrl = window.location.origin + '/callback';
     signIn(callbackUrl);
-  };
+  }, [signIn]);
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     try {
       // 清除本地存储
-      localStorage.removeItem('auth_token');
-      localStorage.removeItem('user_info');
-      localStorage.removeItem('remember_me');
+      storage.remove('auth_token');
+      storage.remove('user_info');
+      storage.remove('remember_me');
 
       // 调用 Logto 登出
       await signOut();
@@ -91,22 +108,28 @@ export const useLogtoAuth = (): UseLogtoAuthResult => {
       console.error('Logout failed:', error);
       message.error('登出失败');
     }
-  };
+  }, [signOut]);
 
-  const updateUser = (updates: Partial<UserInfo>) => {
-    if (user) {
-      const updatedUser = { ...user, ...updates };
-      setUser(updatedUser);
-      localStorage.setItem('user_info', JSON.stringify(updatedUser));
-    }
-  };
+  const updateUser = useCallback((updates: Partial<UserInfo>) => {
+    setUser(prevUser => {
+      if (prevUser) {
+        const updatedUser = { ...prevUser, ...updates };
+        storage.set('user_info', updatedUser);
+        return updatedUser;
+      }
+      return prevUser;
+    });
+  }, []);
 
-  return {
+  // 使用 useMemo 派生值，避免不必要的重新计算
+  const result = useMemo(() => ({
     user,
     isAuthenticated: !!user && isAuthenticated,
     isLoading,
     login,
     logout,
     updateUser,
-  };
+  }), [user, isAuthenticated, isLoading, login, logout, updateUser]);
+
+  return result;
 };

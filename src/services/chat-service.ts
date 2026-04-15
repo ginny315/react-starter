@@ -124,8 +124,7 @@ export const chatService = {
   }: SendMessageParams): Promise<any> => {
     return request.post(
       `/api/chat/conversations/${conversation_id}/messages`,
-      { message, stream },
-      { stream }
+      { message, stream }
     );
   },
 

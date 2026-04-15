@@ -1,0 +1,26 @@
+{
+  "recommendations": [
+    // ESLint
+    "dbaeumer.vscode-eslint",
+
+    // Prettier
+    "esbenp.prettier-vscode",
+
+    // TypeScript
+    "ms-vscode.vscode-typescript-next",
+
+    // React
+    "dsznajder.es7-react-js-snippets",
+    "formulahendry.auto-rename-tag",
+    "bradlc.vscode-tailwindcss",
+
+    // Git
+    "eamodio.gitlens",
+
+    // 其他工具
+    "christian-kohler.path-intellisense",
+    "usernamehw.errorlens",
+    "visualstudioexptteam.vscodeintellicode",
+    "pkief.material-icon-theme"
+  ]
+}

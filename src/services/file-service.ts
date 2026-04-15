@@ -88,7 +88,7 @@ export const fileService = {
   // Get file preview
   preview: async (fileId: string): Promise<string> => {
     const response = await request.get<Blob>(`/api/files/${fileId}/preview`);
-    return URL.createObjectURL(response);
+    return URL.createObjectURL(response.data);
   },
 
   // Create folder

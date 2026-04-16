@@ -11,6 +11,7 @@ import {
   PhoneOutlined,
 } from '@ant-design/icons';
 import { useEffect } from 'react';
+import './UserSettingPage.css';
 
 const { Title } = Typography;
 
@@ -76,24 +77,25 @@ const UserSettingPage = () => {
   const selectedKey = location.pathname;
 
   return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <Title level={2} className="mb-6">
+    <div className="user-setting-page">
+      <Title level={2} className="user-setting-title">
         用户设置
       </Title>
 
-      <div className="flex gap-6">
+      <div className="user-setting-layout">
         {/* 左侧菜单 */}
-        <Card className="w-64 h-fit">
+        <Card className="user-setting-sidebar">
           <Menu
             mode="vertical"
             selectedKeys={[selectedKey]}
             items={menuItems}
             onClick={handleMenuClick}
+            className="user-setting-menu"
           />
         </Card>
 
         {/* 右侧内容 */}
-        <div className="flex-1">
+        <div className="user-setting-content">
           <Outlet />
         </div>
       </div>

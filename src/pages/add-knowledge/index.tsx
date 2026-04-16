@@ -2,6 +2,7 @@ import { useParams, useNavigate, Outlet, NavLink } from 'react-router-dom';
 import { Card, Tabs, Button, Space, Descriptions } from 'antd';
 import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useFetchKnowledge } from '@/hooks/knowledge-hooks';
+import './index.css';
 
 const AddKnowledgePage = () => {
   const { id } = useParams<{ id: string }>();
@@ -35,19 +36,19 @@ const AddKnowledgePage = () => {
   ];
 
   return (
-    <div className="p-6">
-      <div className="mb-6">
+    <div className="add-knowledge-page">
+      <div className="add-knowledge-header">
         <Button
           icon={<ArrowLeftOutlined />}
           onClick={() => navigate('/knowledge')}
-          className="mb-4"
+          className="add-knowledge-back-btn"
         >
           返回
         </Button>
-        <div className="flex justify-between items-start">
+        <div className="add-knowledge-title-section">
           <div>
-            <h1 className="text-2xl font-bold">{knowledge.name}</h1>
-            <p className="text-gray-500 mt-1">{knowledge.description || '暂无描述'}</p>
+            <h1 className="add-knowledge-title">{knowledge.name}</h1>
+            <p className="add-knowledge-description">{knowledge.description || '暂无描述'}</p>
           </div>
           <Space>
             <Button>编辑</Button>
@@ -57,7 +58,7 @@ const AddKnowledgePage = () => {
       </div>
 
       <Card>
-        <Descriptions column={4} bordered size="small" className="mb-6">
+        <Descriptions column={4} bordered size="small" className="add-knowledge-meta">
           <Descriptions.Item label="文档数量">{knowledge.document_count}</Descriptions.Item>
           <Descriptions.Item label="分块数量">{knowledge.chunk_count}</Descriptions.Item>
           <Descriptions.Item label="分块方法">{knowledge.chunk_method}</Descriptions.Item>

@@ -1,6 +1,7 @@
 import { Button, Card, Table, Tag, Space, Modal, Form, Input, Select, message, Progress } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined, RocketOutlined } from '@ant-design/icons';
 import { useState } from 'react';
+import '../system-manage.css';
 
 interface ModelVersion {
   id: string;
@@ -179,7 +180,7 @@ const ModelVersionsPage = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="system-manage-page">
       <Card
         title="模型版本管理"
         extra={

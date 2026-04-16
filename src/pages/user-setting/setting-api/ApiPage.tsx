@@ -1,6 +1,8 @@
 import { Card, Table, Button, Space, Modal, Form, Input, Tag } from 'antd';
 import { PlusOutlined, DeleteOutlined, CopyOutlined } from '@ant-design/icons';
 import { useState } from 'react';
+import { COLORS } from '@/utils/theme';
+import './ApiPage.css';
 
 interface ApiKey {
   id: string;
@@ -31,7 +33,7 @@ const ApiPage = () => {
       title: 'API密钥',
       dataIndex: 'key',
       key: 'key',
-      render: (key: string) => <Tag>••••{key.slice(-4)}</Tag>,
+      render: (key: string) => <Tag color={COLORS.morandiBlue}>••••{key.slice(-4)}</Tag>,
     },
     { title: '创建时间', dataIndex: 'createdAt', key: 'createdAt' },
     { title: '最后使用', dataIndex: 'lastUsed', key: 'lastUsed' },
@@ -70,9 +72,10 @@ const ApiPage = () => {
   return (
     <Card
       title="API密钥"
-      extra={<Button type="primary" icon={<PlusOutlined />} onClick={handleCreate}>创建密钥</Button>}
+      extra={<Button type="primary" icon={<PlusOutlined />} onClick={handleCreate} className="api-create-btn">创建密钥</Button>}
+      className="api-page-card"
     >
-      <Table dataSource={apiKeys} columns={columns} rowKey="id" pagination={false} />
+      <Table dataSource={apiKeys} columns={columns} rowKey="id" pagination={false} className="api-table" />
 
       {newKey && (
         <Modal
@@ -81,10 +84,10 @@ const ApiPage = () => {
           onOk={() => setNewKey('')}
           onCancel={() => setNewKey('')}
         >
-          <div className="p-4 bg-yellow-50 rounded-lg mb-4">
-            <p className="text-yellow-800">请立即复制并保存此密钥，它不会再显示。</p>
+          <div className="api-warning-box">
+            <p>请立即复制并保存此密钥，它不会再显示。</p>
           </div>
-          <div className="p-4 bg-gray-100 rounded-lg">
+          <div className="api-key-display">
             <code>{newKey}</code>
           </div>
         </Modal>
@@ -96,7 +99,7 @@ const ApiPage = () => {
         onOk={handleModalOk}
         onCancel={() => setIsModalVisible(false)}
       >
-        <Form form={form} layout="vertical">
+        <Form form={form} layout="vertical" className="api-create-form">
           <Form.Item
             name="name"
             label="密钥名称"

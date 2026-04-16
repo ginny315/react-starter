@@ -1,0 +1,139 @@
+/* Data Management Page - Morandi Theme */
+
+.data-management-page {
+  padding: 0;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+  background: var(--color-bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.dataset-name {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dataset-description {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  margin-top: 4px;
+}
+
+.upload-area {
+  padding: 16px 0;
+}
+
+/* 上传区域样式优化 */
+.ant-upload-drag {
+  border-radius: 12px;
+  border: 2px dashed var(--color-border);
+  background: var(--color-bg-secondary);
+  transition: all 0.3s ease;
+}
+
+.ant-upload-drag:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-bg);
+}
+
+.ant-upload-drag-icon {
+  color: var(--color-morandi-slate);
+}
+
+.ant-upload-text {
+  color: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.ant-upload-hint {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+}
+
+/* 表格样式 */
+.ant-table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ant-table-thead > tr > th {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: var(--color-bg-secondary);
+}
+
+/* 按钮样式 */
+.ant-btn {
+  border-radius: 8px;
+  height: 38px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.ant-btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ant-btn-primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* 输入框和选择器 */
+.ant-input,
+.ant-select-selector {
+  border-radius: 8px;
+  border-color: var(--color-border);
+}
+
+.ant-input:focus,
+.ant-select-focused .ant-select-selector {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-bg);
+}
+
+/* 标签样式 */
+.ant-tag {
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+  border: none;
+  margin: 2px;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-bar > * {
+    width: 100%;
+  }
+}

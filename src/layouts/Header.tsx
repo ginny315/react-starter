@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Layout, Typography, Dropdown, Space, Avatar } from 'antd';
+import { Layout, Typography, Dropdown, Space, Avatar, Badge, Tooltip } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { COLORS } from '@/utils/theme';
 import { loadIcon } from '@/utils/icon-loader';
+import './Header.css';
 
 const { Header: AntHeader } = Layout;
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 interface HeaderProps {
   collapsed: boolean;
@@ -23,17 +24,31 @@ const Header: React.FC<HeaderProps> = ({
 }) => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const [MenuIcon, setMenuIcon] = useState<React.ComponentType<any> | null>(null);
-  const [UserIcon, setUserIcon] = useState<React.ComponentType<any> | null>(null);
-  const [LogoutIcon, setLogoutIcon] = useState<React.ComponentType<any> | null>(null);
-  const [SettingIcon, setSettingIcon] = useState<React.ComponentType<any> | null>(null);
+  const [icons, setIcons] = useState<any>({});
 
-  // 懒加载图标
   useEffect(() => {
-    loadIcon('MenuOutlined').then(setMenuIcon);
-    loadIcon('UserOutlined').then(setUserIcon);
-    loadIcon('LogoutOutlined').then(setLogoutIcon);
-    loadIcon('SettingOutlined').then(setSettingIcon);
+    const loadIcons = async () => {
+      const [MenuIcon, UserIcon, LogoutIcon, SettingIcon, BellIcon, SearchIcon] =
+        await Promise.all([
+          loadIcon('MenuOutlined'),
+          loadIcon('UserOutlined'),
+          loadIcon('LogoutOutlined'),
+          loadIcon('SettingOutlined'),
+          loadIcon('BellOutlined'),
+          loadIcon('SearchOutlined'),
+        ]);
+
+      setIcons({
+        MenuIcon,
+        UserIcon,
+        LogoutIcon,
+        SettingIcon,
+        BellIcon,
+        SearchIcon,
+      });
+    };
+
+    loadIcons();
   }, []);
 
   const handleLogout = () => {
@@ -44,120 +59,89 @@ const Header: React.FC<HeaderProps> = ({
   const menuItems = [
     {
       key: 'profile',
-      icon: UserIcon ? <UserIcon /> : null,
+      icon: icons.UserIcon ? <icons.UserIcon /> : null,
       label: '个人信息',
-      onClick: () => navigate('/profile'),
+      onClick: () => navigate('/user-setting/profile'),
     },
     {
       key: 'settings',
-      icon: SettingIcon ? <SettingIcon /> : null,
+      icon: icons.SettingIcon ? <icons.SettingIcon /> : null,
       label: '设置',
-      onClick: () => navigate('/settings'),
+      onClick: () => navigate('/user-setting/system'),
     },
     {
       type: 'divider' as const,
     },
     {
       key: 'logout',
-      icon: LogoutIcon ? <LogoutIcon /> : null,
+      icon: icons.LogoutIcon ? <icons.LogoutIcon /> : null,
       label: '退出登录',
       onClick: handleLogout,
-      danger: true,
     },
   ];
 
-  const headerStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '0 24px',
-    background: COLORS.primary,
-    height: 64,
-    borderBottom: `1px solid ${COLORS.borderLight}`,
-    color: '#fff',
-  };
-
-  const leftSectionStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-  };
-
-  const menuButtonStyle: React.CSSProperties = {
-    fontSize: 20,
-    marginRight: 16,
-    color: '#fff',
-    cursor: 'pointer',
-    transition: 'all 0.15s ease',
-  };
-
-  const titleStyle: React.CSSProperties = {
-    margin: 0,
-    color: '#fff',
-    fontWeight: 600,
-  };
-
-  const dropdownTriggerStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    cursor: 'pointer',
-    padding: '4px 12px',
-    borderRadius: 8,
-    transition: 'background-color 0.15s ease',
-  };
-
-  const avatarStyle: React.CSSProperties = {
-    backgroundColor: COLORS.bgPrimary,
-    color: COLORS.primary,
-    marginRight: 8,
-  };
-
   return (
-    <AntHeader style={headerStyle}>
-      <div style={leftSectionStyle}>
-        {isMobile ? (
-          <div
-            onClick={onMobileMenuClick}
-            style={menuButtonStyle}
-          >
-            {MenuIcon && <MenuIcon />}
-          </div>
-        ) : (
-          <div
-            onClick={() => setCollapsed(!collapsed)}
-            style={menuButtonStyle}
-          >
-            {MenuIcon && <MenuIcon />}
-          </div>
-        )}
-        <Title level={4} style={titleStyle}>
-          系统管理平台
-        </Title>
+    <AntHeader className="header">
+      {/* 左侧 */}
+      <div className="header-left">
+        <button
+          className="header-menu-btn"
+          onClick={
+            isMobile
+              ? onMobileMenuClick
+              : () => setCollapsed(!collapsed)
+          }
+        >
+          {icons.MenuIcon && <icons.MenuIcon />}
+        </button>
+        <div className="header-title">
+          <h1>系统管理平台</h1>
+        </div>
       </div>
 
-      <Space>
-        <Dropdown
-          menu={{ items: menuItems }}
-          placement="bottomRight"
-          trigger={['click']}
-        >
-          <div
-            style={dropdownTriggerStyle}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.1)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'transparent';
-            }}
+      {/* 中间 - 搜索栏 */}
+      <div className="header-center">
+        <div className="header-search">
+          {icons.SearchIcon && <icons.SearchIcon className="search-icon" />}
+          <input
+            type="text"
+            placeholder="搜索..."
+            className="search-input"
+          />
+        </div>
+      </div>
+
+      {/* 右侧 */}
+      <div className="header-right">
+        <Space size="middle">
+          {/* 通知 */}
+          <Tooltip title="通知">
+            <Badge count={5} size="small">
+              <button className="header-icon-btn">
+                {icons.BellIcon && <icons.BellIcon />}
+              </button>
+            </Badge>
+          </Tooltip>
+
+          {/* 用户下拉菜单 */}
+          <Dropdown
+            menu={{ items: menuItems }}
+            placement="bottomRight"
+            trigger={['click']}
           >
-            <Avatar
-              size="small"
-              icon={UserIcon ? <UserIcon /> : null}
-              style={avatarStyle}
-            />
-            <Text style={{ color: '#fff' }}>{user?.username || '用户'}</Text>
-          </div>
-        </Dropdown>
-      </Space>
+            <button className="header-user-btn">
+              <Avatar
+                size="small"
+                icon={icons.UserIcon ? <icons.UserIcon /> : null}
+                className="user-avatar"
+              />
+              <span className="user-name">
+                {user?.username || '用户'}
+              </span>
+            </button>
+          </Dropdown>
+        </Space>
+      </div>
     </AntHeader>
   );
 };

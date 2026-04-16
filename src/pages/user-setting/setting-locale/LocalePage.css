@@ -1,0 +1,114 @@
+/* Locale Page - Morandi Theme */
+
+.locale-page-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-bg-primary);
+}
+
+.locale-page-card .ant-card-head {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.locale-page-card .ant-card-head-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.locale-page-card .ant-card-body {
+  padding: var(--spacing-xl);
+}
+
+/* 内容容器 */
+.locale-content {
+  max-width: 600px;
+}
+
+.locale-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.locale-header h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+}
+
+.locale-header p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* 语言选项 */
+.locale-options {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.locale-option {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-primary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.locale-option:hover {
+  background: var(--color-bg-secondary);
+  border-color: var(--color-primary);
+}
+
+.locale-option-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.locale-flag {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.locale-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.locale-code {
+  font-size: 13px;
+  color: var(--color-text-tertiary);
+}
+
+/* Radio 样式覆盖 */
+.locale-options .ant-radio-wrapper {
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+
+.locale-options .ant-radio {
+  margin-right: var(--spacing-sm);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .locale-page-card .ant-card-body {
+    padding: var(--spacing-md);
+  }
+
+  .locale-content {
+    max-width: 100%;
+  }
+}

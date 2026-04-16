@@ -1,6 +1,7 @@
 import { Button, Card, Table, Space, Modal, Form, Input, Select, message } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined, CopyOutlined } from '@ant-design/icons';
 import { useState } from 'react';
+import '../system-manage.css';
 
 interface VcTemplate {
   id: string;
@@ -161,7 +162,7 @@ const VcTemplatesPage = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="system-manage-page">
       <Card
         title="虚拟筛选模板"
         extra={

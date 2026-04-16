@@ -1,0 +1,36 @@
+/* Add Knowledge Page - Morandi Theme */
+
+.add-knowledge-page {
+  padding: var(--spacing-lg);
+}
+
+.add-knowledge-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.add-knowledge-back-btn {
+  margin-bottom: var(--spacing-md);
+}
+
+.add-knowledge-title-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.add-knowledge-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.add-knowledge-description {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.add-knowledge-meta {
+  margin-bottom: var(--spacing-lg);
+}

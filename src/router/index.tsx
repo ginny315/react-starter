@@ -11,6 +11,9 @@ const CallbackPage = lazy(() => import('@/pages/CallbackPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const ForbiddenPage = lazy(() => import('@/pages/ForbiddenPage'));
 
+// 聊天/对话页面
+const ChatPage = lazy(() => import('@/pages/chat/ChatPage'));
+
 // 数据分析页面
 const AnalysisPage = lazy(() => import('@/pages/analysis/AnalysisPage'));
 const DebugTestPage = lazy(() => import('@/pages/analysis/debug-test'));
@@ -40,6 +43,13 @@ const KnowledgeDataset = lazy(() => import('@/pages/add-knowledge/components/kno
 const KnowledgeSetting = lazy(() => import('@/pages/add-knowledge/components/knowledge-setting'));
 const KnowledgeTesting = lazy(() => import('@/pages/add-knowledge/components/knowledge-testing'));
 
+// 任务管理页面
+const TaskManagementPage = lazy(() => import('@/pages/task-management/TaskManagementPage'));
+const TaskDetail = lazy(() => import('@/pages/task-management/components/TaskDetail'));
+
+// 数据管理页面
+const DataManagementPage = lazy(() => import('@/pages/data-management/DataManagementPage'));
+
 // 路由配置
 const router = createBrowserRouter([
   {
@@ -67,6 +77,14 @@ const router = createBrowserRouter([
         element: <DashboardPage />,
       },
       {
+        path: 'chat',
+        element: <ChatPage />,
+      },
+      {
+        path: 'chat/:conversationId',
+        element: <ChatPage />,
+      },
+      {
         path: 'analysis',
         element: <AnalysisPage />,
       },
@@ -76,49 +94,44 @@ const router = createBrowserRouter([
       },
       // 系统管理模块
       {
-        path: 'sys-manage',
-        children: [
-          {
-            path: 'model-setting',
-            element: (
-              <AuthGuard requireAuth requireOrgAdmin>
-                <ModelSettingPage />
-              </AuthGuard>
-            ),
-          },
-          {
-            path: 'organization-manage',
-            element: (
-              <AuthGuard requireAuth requireOrgAdmin>
-                <OrganizationManagePage />
-              </AuthGuard>
-            ),
-          },
-          {
-            path: 'fun-layer-manage',
-            element: (
-              <AuthGuard requireAuth requireOrgAdmin>
-                <FunLayerManagePage />
-              </AuthGuard>
-            ),
-          },
-          {
-            path: 'model-versions',
-            element: (
-              <AuthGuard requireAuth requireOrgAdmin>
-                <ModelVersionsPage />
-              </AuthGuard>
-            ),
-          },
-          {
-            path: 'vc-templates',
-            element: (
-              <AuthGuard requireAuth requireOrgAdmin>
-                <VcTemplatesPage />
-              </AuthGuard>
-            ),
-          },
-        ],
+        path: 'sys-manage/model-setting',
+        element: (
+          <AuthGuard requireAuth requireOrgAdmin>
+            <ModelSettingPage />
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'sys-manage/organization-manage',
+        element: (
+          <AuthGuard requireAuth requireOrgAdmin>
+            <OrganizationManagePage />
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'sys-manage/fun-layer-manage',
+        element: (
+          <AuthGuard requireAuth requireOrgAdmin>
+            <FunLayerManagePage />
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'sys-manage/model-versions',
+        element: (
+          <AuthGuard requireAuth requireOrgAdmin>
+            <ModelVersionsPage />
+          </AuthGuard>
+        ),
+      },
+      {
+        path: 'sys-manage/vc-templates',
+        element: (
+          <AuthGuard requireAuth requireOrgAdmin>
+            <VcTemplatesPage />
+          </AuthGuard>
+        ),
       },
       // 用户设置模块
       {
@@ -181,6 +194,20 @@ const router = createBrowserRouter([
             element: <KnowledgeTesting />,
           },
         ],
+      },
+      // 任务管理模块
+      {
+        path: 'task-management',
+        element: <TaskManagementPage />,
+      },
+      {
+        path: 'task-management/ts-detail/:id',
+        element: <TaskDetail />,
+      },
+      // 数据管理模块
+      {
+        path: 'data-management',
+        element: <DataManagementPage />,
       },
       {
         path: 'log',

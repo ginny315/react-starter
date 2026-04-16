@@ -1,0 +1,132 @@
+/* Profile Page - Morandi Theme */
+
+.profile-page-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  background: var(--color-bg-primary);
+}
+
+.profile-page-card .ant-card-head {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.profile-page-card .ant-card-head-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.profile-page-card .ant-card-body {
+  padding: var(--spacing-xl);
+}
+
+/* 内容容器 */
+.profile-content {
+  max-width: 600px;
+}
+
+/* 头像区域 */
+.profile-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--color-bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.profile-avatar-info {
+  flex: 1;
+}
+
+.profile-avatar-hint {
+  font-size: 14px;
+  color: var(--color-text-tertiary);
+  margin-top: var(--spacing-sm);
+}
+
+/* 表单样式 */
+.profile-form .ant-form-item {
+  margin-bottom: var(--spacing-lg);
+}
+
+.profile-form .ant-form-item-label > label {
+  color: var(--color-text-primary);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.profile-form .ant-input,
+.profile-form .ant-input-affix-wrapper {
+  border-radius: var(--radius-md);
+  border-color: var(--color-border);
+  font-size: 14px;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.profile-form .ant-input:hover,
+.profile-form .ant-input-affix-wrapper:hover {
+  border-color: var(--color-primary);
+}
+
+.profile-form .ant-input:focus,
+.profile-form .ant-input-affix-wrapper-focused {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+.profile-form .ant-input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+.profile-form .ant-input[disabled] {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 按钮样式 */
+.profile-submit-btn {
+  min-width: 120px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+}
+
+/* 上传按钮 */
+.profile-upload-btn {
+  border-radius: var(--radius-md);
+  height: 36px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .profile-page-card .ant-card-body {
+    padding: var(--spacing-md);
+  }
+
+  .profile-avatar-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-content {
+    max-width: 100%;
+  }
+}

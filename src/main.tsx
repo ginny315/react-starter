@@ -5,11 +5,14 @@ import { ConfigProvider } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
 import { LogtoProvider, UserScope } from '@logto/react'
 import './index.css'
-import './styles/theme.css'
+// import './styles/theme.css' // 旧主题系统，已废弃，使用莫兰迪主题替代
+import './styles/morandi.css'
+import './styles/components.css'
 import App from './App.tsx'
 import { AuthProvider } from './contexts/AuthContext'
 import { DEFAULT_AUTH_CONFIG } from './config/auth-config'
 import { getLogtoConfig } from './config/logto-config'
+import { antdThemeConfig } from './utils/theme'
 
 // 创建 React Query 客户端
 const queryClient = new QueryClient({
@@ -47,18 +50,7 @@ function Root({ children }: { children: React.ReactNode }) {
   return (
     <ConfigProvider
       locale={zhCN}
-      theme={{
-        token: {
-          colorPrimary: '#273c2c',
-          colorSuccess: '#d3c1d2',
-          colorWarning: '#939196',
-          colorError: '#273c2c',
-          colorInfo: '#626868',
-          borderRadius: 8,
-          colorBgContainer: '#ffe2fe',
-          colorBorder: '#d3c1d2',
-        },
-      }}
+      theme={antdThemeConfig}
     >
       {DEFAULT_AUTH_CONFIG.type === 'logto' ? (
         <LogtoProvider config={config}>

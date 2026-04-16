@@ -3,6 +3,7 @@ import { Card, Form, Input, Button, Alert, Spin } from 'antd';
 import { SendOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 import { useTestKnowledge } from '@/hooks/knowledge-hooks';
+import './knowledge-testing.css';
 
 const { TextArea } = Input;
 
@@ -48,23 +49,23 @@ const KnowledgeTesting = () => {
       </Form>
 
       {testing && (
-        <div className="text-center py-8">
+        <div className="testing-loading">
           <Spin tip="测试中..." />
         </div>
       )}
 
       {result && (
-        <div className="mt-6">
+        <div className="testing-result">
           <Alert
             type="success"
             message="测试结果"
             description={
               <div>
-                <p className="mb-2"><strong>答案:</strong></p>
+                <p className="testing-result-section"><strong>答案:</strong></p>
                 <p>{result.answer || '暂无答案'}</p>
                 {result.references && result.references.length > 0 && (
-                  <div className="mt-4">
-                    <p className="mb-2"><strong>参考文档:</strong></p>
+                  <div className="testing-result-references">
+                    <p className="testing-result-section"><strong>参考文档:</strong></p>
                     <ul>
                       {result.references.map((ref: any, index: number) => (
                         <li key={index}>{ref.document_name}</li>

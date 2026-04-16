@@ -1,0 +1,383 @@
+/**
+ * 莫兰迪配色全局样式
+ */
+
+:root {
+  /* 莫兰迪色系 */
+  --color-primary: #7B9FA3;
+  --color-primary-hover: #6B8F93;
+  --color-primary-active: #5B7F83;
+  --color-primary-bg: #E8F0F1;
+
+  --color-secondary: #C4A484;
+  --color-secondary-hover: #B49474;
+  --color-secondary-bg: #F5EDE6;
+
+  --color-success: #8FA39A;
+  --color-success-bg: #E8EFE9;
+
+  --color-warning: #D4B99A;
+  --color-warning-bg: #F5F0E8;
+
+  --color-error: #B89A9A;
+  --color-error-bg: #F0E8E8;
+
+  --color-info: #8B9DAD;
+  --color-info-bg: #EBF0F5;
+
+  /* 中性色 */
+  --color-text-primary: #4A4A4A;
+  --color-text-secondary: #6B6B6B;
+  --color-text-tertiary: #8B8B8B;
+  --color-text-disabled: #BBBBBB;
+
+  --color-border: #D9D9D9;
+  --color-border-light: #E8E8E8;
+  --color-divider: #E0E0E0;
+
+  /* 背景色 */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F8F7F5;
+  --color-bg-tertiary: #F0EDE8;
+  --color-bg-layout: #F5F3F0;
+
+  /* 莫兰迪色板 */
+  --color-morandi-blue: #7B9FA3;
+  --color-morandi-green: #8FA39A;
+  --color-morandi-pink: #C4A484;
+  --color-morandi-beige: #D4B4A4;
+  --color-morandi-lavender: #A69C9D;
+  --color-morandi-sage: #A4B494;
+  --color-morandi-rose: #B89A9A;
+  --color-morandi-slate: #8B9DAD;
+  --color-morandi-cream: #E8DDD4;
+  --color-morandi-taupe: #9C9C9C;
+
+  /* 间距 */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px 0 rgba(74, 74, 74, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(74, 74, 74, 0.08), 0 2px 4px -1px rgba(74, 74, 74, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(74, 74, 74, 0.08), 0 4px 6px -2px rgba(74, 74, 74, 0.04);
+
+  /* 字体 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-layout);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-morandi-taupe);
+  border-radius: var(--radius-md);
+  opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* 卡片通用样式 */
+.morandi-card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-lg);
+  transition: all 0.3s ease;
+}
+
+.morandi-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* 按钮通用样式 */
+.morandi-btn {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+
+.morandi-btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.morandi-btn-primary:hover {
+  background: var(--color-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.morandi-btn-secondary {
+  background: var(--color-secondary);
+  color: white;
+}
+
+.morandi-btn-secondary:hover {
+  background: var(--color-secondary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.morandi-btn-outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.morandi-btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 标签样式 */
+.morandi-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  gap: var(--spacing-xs);
+}
+
+.morandi-tag-blue {
+  background: var(--color-info-bg);
+  color: var(--color-info);
+}
+
+.morandi-tag-green {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.morandi-tag-pink {
+  background: var(--color-secondary-bg);
+  color: var(--color-secondary);
+}
+
+.morandi-tag-orange {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.morandi-tag-red {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* 输入框样式 */
+.morandi-input {
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+  transition: all 0.3s ease;
+}
+
+.morandi-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+.morandi-input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+/* 页面容器 */
+.morandi-page {
+  padding: var(--spacing-lg);
+  min-height: 100vh;
+}
+
+.morandi-page-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.morandi-page-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.morandi-page-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+/* 网格布局 */
+.morandi-grid {
+  display: grid;
+  gap: var(--spacing-lg);
+}
+
+.morandi-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.morandi-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.morandi-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 768px) {
+  .morandi-grid-2,
+  .morandi-grid-3,
+  .morandi-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 统计卡片 */
+.morandi-stat-card {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  border: 1px solid var(--color-border-light);
+}
+
+.morandi-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.morandi-stat-value {
+  font-size: var(--font-size-3xl);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.morandi-stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.morandi-stat-trend {
+  font-size: var(--font-size-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.morandi-stat-trend.up {
+  color: var(--color-success);
+}
+
+.morandi-stat-trend.down {
+  color: var(--color-error);
+}
+
+/* 加载状态 */
+.morandi-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-secondary);
+}
+
+/* 空状态 */
+.morandi-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xxl);
+  color: var(--color-text-tertiary);
+}
+
+.morandi-empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+.morandi-empty-text {
+  font-size: var(--font-size-sm);
+}
+
+/* 过渡动画 */
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease;
+}
+
+.fade-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-exit-active {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}

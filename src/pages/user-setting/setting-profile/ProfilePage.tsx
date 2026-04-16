@@ -3,6 +3,7 @@ import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 import { useFetchUserInfo, useUpdateUserInfo, useUpdateAvatar } from '@/hooks/user-setting-hooks';
 import type { UploadChangeParam } from 'antd/es/upload';
+import './ProfilePage.css';
 
 const ProfilePage = () => {
   const { data: userInfo, isLoading } = useFetchUserInfo();
@@ -28,29 +29,32 @@ const ProfilePage = () => {
   }
 
   return (
-    <Card title="个人资料">
-      <div className="max-w-2xl">
-        <div className="flex items-center gap-6 mb-8">
-          <Avatar size={80} icon={<UserOutlined />} src={avatarUrl || userInfo?.avatar} />
-          <div>
+    <Card title="个人资料" className="profile-page-card">
+      <div className="profile-content">
+        {/* 头像区域 */}
+        <div className="profile-avatar-section">
+          <Avatar size={80} icon={<UserOutlined />} src={avatarUrl || userInfo?.avatar} className="profile-avatar" />
+          <div className="profile-avatar-info">
             <Upload
               showUploadList={false}
               beforeUpload={() => false} // 阻止自动上传
               onChange={handleAvatarChange}
             >
-              <Button icon={<UploadOutlined />}>更换头像</Button>
+              <Button icon={<UploadOutlined />} className="profile-upload-btn">更换头像</Button>
             </Upload>
-            <div className="text-gray-500 text-sm mt-2">
+            <div className="profile-avatar-hint">
               支持 JPG、PNG 格式，大小不超过 2MB
             </div>
           </div>
         </div>
 
+        {/* 表单区域 */}
         <Form
           form={form}
           layout="vertical"
           initialValues={userInfo}
           onFinish={handleFinish}
+          className="profile-form"
         >
           <Form.Item
             name="username"
@@ -69,6 +73,7 @@ const ProfilePage = () => {
               type="primary"
               htmlType="submit"
               loading={updateUserInfo.isPending}
+              className="profile-submit-btn"
             >
               保存更改
             </Button>

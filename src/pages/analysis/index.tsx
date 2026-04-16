@@ -42,7 +42,8 @@ import {
   taskStats,
 } from './data';
 import PdfExport from './pdf-export';
-import './index.less';
+import { COLORS } from '@/utils/theme';
+import './AnalysisPage.css';
 
 const Analysis = () => {
   const [isEditMode, setIsEditMode] = useState(false);
@@ -244,7 +245,7 @@ const Analysis = () => {
   const visibilityMenuItems = Object.keys(cardVisibility).map((key) => ({
     key,
     label: (
-      <div className="flex items-center justify-between w-48">
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '192px' }}>
         <span>{cardLabels[key]}</span>
         <Checkbox
           checked={cardVisibility[key as keyof typeof cardVisibility]}
@@ -272,26 +273,29 @@ const Analysis = () => {
         borderColor: `${stat.color}20`,
       }}
     >
-      <div className="p-6">
-        <div className="flex items-start justify-between mb-4">
-          <div className={`p-3 rounded-xl ${stat.bgColor} shadow-sm`}>
-            <stat.icon className={`w-6 h-6 ${stat.color}`} />
+      <div className="stat-card-content">
+        <div className="stat-card-header">
+          <div
+            className="stat-card-icon"
+            style={{
+              backgroundColor: stat.bgColor,
+              color: stat.color,
+            }}
+          >
+            <stat.icon size={24} />
           </div>
           {stat.change && (
             <Badge
               status={stat.changeType === 'increase' ? 'success' : 'error'}
               count={stat.change}
-              className="px-3 py-1"
             />
           )}
         </div>
-        <div className="space-y-1">
-          <h3 className="text-lg font-semibold text-gray-700">{stat.title}</h3>
-          <div className="text-3xl font-bold" style={{ color: stat.color }}>
-            {stat.value}
-          </div>
-          <p className="text-sm text-gray-500">{stat.description}</p>
+        <h3 className="stat-card-title">{stat.title}</h3>
+        <div className="stat-card-value" style={{ color: stat.color }}>
+          {stat.value}
         </div>
+        <p className="stat-card-description">{stat.description}</p>
       </div>
     </Card>
   );
@@ -301,9 +305,19 @@ const Analysis = () => {
       {/* 顶部标题栏 */}
       <div className="top-wrapper">
         <div className="header-content">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 shadow-lg">
-              <BarChart3 className="w-6 h-6 text-white" />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+            <div
+              style={{
+                padding: '8px',
+                borderRadius: '8px',
+                boxShadow: 'var(--shadow-lg)',
+                background: `linear-gradient(135deg, ${COLORS.morandiBlue} 0%, ${COLORS.morandiGreen} 100%)`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <BarChart3 size={24} color="#ffffff" />
             </div>
             <div>
               <h1 className="title">数据分析中心</h1>
@@ -315,7 +329,7 @@ const Analysis = () => {
         <div className="action-area">
           <Space size="middle" wrap>
             {/* 缩放控制 */}
-            <Space size="small" className="bg-white rounded-lg px-3 py-2 shadow-sm">
+            <Space size="small" style={{ background: 'white', borderRadius: '8px', padding: '8px 12px', boxShadow: 'var(--shadow-sm)' }}>
               <Tooltip title="缩小">
                 <Button
                   type="text"
@@ -331,7 +345,7 @@ const Analysis = () => {
                 step={0.05}
                 value={zoomLevel}
                 onChange={handleZoomChange}
-                className="w-24"
+                style={{ width: '96px' }}
                 tooltip={{ formatter: (value) => `${Math.round((value as number) * 100)}%` }}
               />
               <Tooltip title="放大">
@@ -343,7 +357,7 @@ const Analysis = () => {
                   disabled={zoomLevel >= 1.3}
                 />
               </Tooltip>
-              <span className="text-xs font-medium text-gray-500 min-w-[3rem]">
+              <span style={{ fontSize: '12px', fontWeight: 500, color: 'var(--color-text-secondary)', minWidth: '3rem' }}>
                 {Math.round(zoomLevel * 100)}%
               </span>
             </Space>
@@ -358,7 +372,6 @@ const Analysis = () => {
                 console.log('切换编辑模式:', newMode);
                 handleEditModeChange(newMode);
               }}
-              className={isEditMode ? 'shadow-lg' : 'shadow-sm'}
             >
               {isEditMode ? '完成编辑' : '编辑布局'}
             </Button>
@@ -384,7 +397,6 @@ const Analysis = () => {
                 type="primary"
                 icon={<Save size={14} />}
                 onClick={handleSave}
-                className="shadow-md"
               >
                 保存
               </Button>
@@ -392,7 +404,7 @@ const Analysis = () => {
           </Space>
 
           {/* PDF导出 */}
-          <div className="action-area">
+          <div style={{ display: 'flex', gap: '8px' }}>
             <PdfExport
               taskStats={taskStats}
               resourceData={resourceData}
@@ -429,9 +441,19 @@ const Analysis = () => {
             onMouseDown={(e) => handleMouseDown('taskStats', e)}
           >
             <div className="section-header">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 shadow-md">
-                  <Sparkles className="w-5 h-5 text-white" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div
+                  style={{
+                    padding: '8px',
+                    borderRadius: '8px',
+                    boxShadow: 'var(--shadow-md)',
+                    background: `linear-gradient(135deg, ${COLORS.morandiBlue} 0%, ${COLORS.morandiLavender} 100%)`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Sparkles size={20} color="#ffffff" />
                 </div>
                 <div>
                   <h2 className="section-title">任务预测统计</h2>
@@ -439,9 +461,9 @@ const Analysis = () => {
                 </div>
               </div>
               {isEditMode && (
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded bg-blue-100 text-blue-600">
-                    <GripVertical className="w-4 h-4" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ padding: '8px', borderRadius: '4px', background: '#DBEAFE', color: '#3B82F6' }}>
+                    <GripVertical size={16} />
                   </div>
                   <Button
                     size="small"
@@ -455,7 +477,7 @@ const Analysis = () => {
               )}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="analysis-grid analysis-grid-3">
               {taskStats.map((stat, index) => (
                 <StatCard key={index} stat={stat} index={index} />
               ))}
@@ -477,9 +499,19 @@ const Analysis = () => {
             onMouseDown={(e) => handleMouseDown('resources', e)}
           >
             <div className="section-header">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 shadow-md">
-                  <Cpu className="w-5 h-5 text-white" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div
+                  style={{
+                    padding: '8px',
+                    borderRadius: '8px',
+                    boxShadow: 'var(--shadow-md)',
+                    background: `linear-gradient(135deg, ${COLORS.morandiGreen} 0%, ${COLORS.morandiSage} 100%)`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Cpu size={20} color="#ffffff" />
                 </div>
                 <div>
                   <h2 className="section-title">资源利用率</h2>
@@ -487,9 +519,9 @@ const Analysis = () => {
                 </div>
               </div>
               {isEditMode && (
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded bg-emerald-100 text-emerald-600">
-                    <GripVertical className="w-4 h-4" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ padding: '8px', borderRadius: '4px', background: '#D1FAE5', color: '#059669' }}>
+                    <GripVertical size={16} />
                   </div>
                   <Button
                     size="small"
@@ -503,31 +535,30 @@ const Analysis = () => {
               )}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="analysis-grid analysis-grid-2">
               <Card
                 className="resource-card"
                 title={
-                  <div className="flex items-center gap-2">
-                    <BarChart3 className="w-4 h-4 text-blue-600" />
-                    <span className="font-semibold">资源使用情况</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <BarChart3 size={16} color="#3B82F6" />
+                    <span style={{ fontWeight: 600 }}>资源使用情况</span>
                   </div>
                 }
               >
-                <div className="space-y-5">
+                <div>
                   {resourceData.map((resource, index) => (
                     <div key={index} className="resource-item">
-                      <div className="flex justify-between items-center mb-2">
-                        <div className="flex items-center gap-2">
-                          <resource.icon className="w-4 h-4" style={{ color: resource.color }} />
-                          <span className="font-medium text-gray-700">{resource.name}</span>
+                      <div className="resource-item-header">
+                        <div className="resource-item-info">
+                          <resource.icon size={16} style={{ color: resource.color }} />
+                          <span className="resource-item-name">{resource.name}</span>
                         </div>
-                        <span className="text-sm font-semibold" style={{ color: resource.color }}>
+                        <span className="resource-item-value" style={{ color: resource.color }}>
                           {resource.value}%
                         </span>
                       </div>
                       <CustomProgress
                         value={resource.value}
-                        className="h-2"
                         usedColor={resource.color}
                       />
                     </div>
@@ -538,9 +569,9 @@ const Analysis = () => {
               <Card
                 className="chart-card"
                 title={
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-purple-600" />
-                    <span className="font-semibold">资源使用趋势</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <TrendingUp size={16} color="#9333EA" />
+                    <span style={{ fontWeight: 600 }}>资源使用趋势</span>
                   </div>
                 }
               >
@@ -584,9 +615,19 @@ const Analysis = () => {
             onMouseDown={(e) => handleMouseDown('taskView', e)}
           >
             <div className="section-header">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 shadow-md">
-                  <Activity className="w-5 h-5 text-white" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div
+                  style={{
+                    padding: '8px',
+                    borderRadius: '8px',
+                    boxShadow: 'var(--shadow-md)',
+                    background: `linear-gradient(135deg, ${COLORS.morandiBeige} 0%, ${COLORS.warning} 100%)`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Activity size={20} color="#ffffff" />
                 </div>
                 <div>
                   <h2 className="section-title">任务视图</h2>
@@ -594,9 +635,9 @@ const Analysis = () => {
                 </div>
               </div>
               {isEditMode && (
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded bg-orange-100 text-orange-600">
-                    <GripVertical className="w-4 h-4" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ padding: '8px', borderRadius: '4px', background: '#FED7AA', color: '#EA580C' }}>
+                    <GripVertical size={16} />
                   </div>
                   <Button
                     size="small"
@@ -610,25 +651,25 @@ const Analysis = () => {
               )}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="analysis-grid analysis-grid-2">
               <Card
                 className="task-card"
                 title={
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-yellow-600" />
-                    <span className="font-semibold">当前任务</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Sparkles size={16} color="#CA8A04" />
+                    <span style={{ fontWeight: 600 }}>当前任务</span>
                   </div>
                 }
               >
-                <div className="space-y-3 max-h-80 overflow-y-auto pr-2">
+                <div style={{ maxHeight: '20rem', overflowY: 'auto' }}>
                   {taskList.map((task, index) => (
                     <div
                       key={index}
                       className="task-item"
                     >
-                      <div className="flex-1">
-                        <h4 className="font-semibold text-gray-800">{task.name}</h4>
-                        <p className="text-xs text-gray-500">任务ID: {index + 1}</p>
+                      <div className="task-item-info">
+                        <h4 className="task-item-name">{task.name}</h4>
+                        <p className="task-item-id">任务ID: {index + 1}</p>
                       </div>
                       <TaskStatusBadge
                         status={task.status}
@@ -642,9 +683,9 @@ const Analysis = () => {
               <Card
                 className="chart-card"
                 title={
-                  <div className="flex items-center gap-2">
-                    <TrendingUp className="w-4 h-4 text-green-600" />
-                    <span className="font-semibold">任务完成趋势</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <TrendingUp size={16} color="#16A34A" />
+                    <span style={{ fontWeight: 600 }}>任务完成趋势</span>
                   </div>
                 }
               >
@@ -670,9 +711,19 @@ const Analysis = () => {
             onMouseDown={(e) => handleMouseDown('performance', e)}
           >
             <div className="section-header">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 shadow-md">
-                  <TrendingUp className="w-5 h-5 text-white" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div
+                  style={{
+                    padding: '8px',
+                    borderRadius: '8px',
+                    boxShadow: 'var(--shadow-md)',
+                    background: `linear-gradient(135deg, ${COLORS.morandiLavender} 0%, ${COLORS.morandiPink} 100%)`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <TrendingUp size={20} color="#ffffff" />
                 </div>
                 <div>
                   <h2 className="section-title">性能数据散点图</h2>
@@ -680,9 +731,9 @@ const Analysis = () => {
                 </div>
               </div>
               {isEditMode && (
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded bg-purple-100 text-purple-600">
-                    <GripVertical className="w-4 h-4" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ padding: '8px', borderRadius: '4px', background: '#E9D5FF', color: '#9333EA' }}>
+                    <GripVertical size={16} />
                   </div>
                   <Button
                     size="small"
@@ -718,9 +769,19 @@ const Analysis = () => {
             onMouseDown={(e) => handleMouseDown('pieChart', e)}
           >
             <div className="section-header">
-              <div className="flex items-center gap-3">
-                <div className="p-2 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 shadow-md">
-                  <PieChartIcon className="w-5 h-5 text-white" />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div
+                  style={{
+                    padding: '8px',
+                    borderRadius: '8px',
+                    boxShadow: 'var(--shadow-md)',
+                    background: `linear-gradient(135deg, ${COLORS.info} 0%, ${COLORS.morandiBlue} 100%)`,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <PieChartIcon size={20} color="#ffffff" />
                 </div>
                 <div>
                   <h2 className="section-title">任务类型分布</h2>
@@ -728,9 +789,9 @@ const Analysis = () => {
                 </div>
               </div>
               {isEditMode && (
-                <div className="flex items-center gap-2">
-                  <div className="p-2 rounded bg-cyan-100 text-cyan-600">
-                    <GripVertical className="w-4 h-4" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ padding: '8px', borderRadius: '4px', background: '#CFFAFE', color: '#0891B2' }}>
+                    <GripVertical size={16} />
                   </div>
                   <Button
                     size="small"
@@ -756,19 +817,19 @@ const Analysis = () => {
       {/* 编辑模式提示 */}
       {isEditMode && (
         <>
-          <div className="fixed top-24 left-1/2 transform -translate-x-1/2 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 z-50">
-            <GripVertical className="w-5 h-5" />
-            <span className="text-sm font-medium">拖拽卡片标题区域来调整布局</span>
+          <div className="edit-hint-top">
+            <GripVertical size={20} />
+            <span style={{ fontSize: '14px', fontWeight: 500 }}>拖拽卡片标题区域来调整布局</span>
           </div>
 
-          <div className="fixed bottom-6 right-6 bg-white text-gray-800 px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 z-50 border border-gray-200">
-            <GripVertical className="w-4 h-4 text-blue-600" />
-            <span className="text-sm">拖拽卡片调整布局</span>
+          <div className="edit-hint-bottom">
+            <GripVertical size={16} color="#3B82F6" />
+            <span style={{ fontSize: '14px' }}>拖拽卡片调整布局</span>
             <Button
               type="primary"
               size="small"
               onClick={handleSave}
-              className="ml-2"
+              style={{ marginLeft: '8px' }}
             >
               保存布局
             </Button>

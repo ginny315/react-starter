@@ -9,24 +9,24 @@ export const taskStats = [
     changeType: 'increase' as const,
     description: '较上月增长',
     icon: CheckCircle,
-    color: 'text-green-600',
-    bgColor: 'bg-green-100',
+    color: '#16A34A', // 莫兰迪绿色
+    bgColor: '#DCFCE7', // 背景色
   },
   {
     title: '任务运行中',
     value: '56',
     description: '当前有 56 个任务正在运行',
     icon: Activity,
-    color: 'text-blue-600',
-    bgColor: 'bg-blue-100',
+    color: '#3B82F6', // 莫兰迪蓝色
+    bgColor: '#DBEAFE', // 背景色
   },
   {
     title: '任务中断',
     value: '12',
     description: '最近 24 小时内',
     icon: AlertTriangle,
-    color: 'text-red-600',
-    bgColor: 'bg-red-100',
+    color: '#DC2626', // 莫兰迪红色
+    bgColor: '#FEE2E2', // 背景色
   },
 ];
 
@@ -100,8 +100,8 @@ export interface TaskStat {
   changeType?: 'increase' | 'decrease';
   description: string;
   icon: any;
-  color: string;
-  bgColor: string;
+  color: string; // 实际颜色值（用于内联样式）
+  bgColor: string; // 背景颜色值
 }
 
 export interface ResourceData {

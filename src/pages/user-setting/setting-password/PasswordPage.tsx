@@ -1,6 +1,7 @@
 import { Card, Form, Input, Button, message } from 'antd';
 import { LockOutlined } from '@ant-design/icons';
 import { useChangePassword } from '@/hooks/user-setting-hooks';
+import './PasswordPage.css';
 
 const PasswordPage = () => {
   const changePassword = useChangePassword();
@@ -14,12 +15,13 @@ const PasswordPage = () => {
   };
 
   return (
-    <Card title="修改密码">
-      <div className="max-w-2xl">
+    <Card title="修改密码" className="password-page-card">
+      <div className="password-content">
         <Form
           form={form}
           layout="vertical"
           onFinish={handleFinish}
+          className="password-form"
         >
           <Form.Item
             name="oldPassword"
@@ -27,7 +29,7 @@ const PasswordPage = () => {
             rules={[{ required: true, message: '请输入当前密码' }]}
           >
             <Input.Password
-              prefix={<LockOutlined className="text-gray-400" />}
+              prefix={<LockOutlined />}
               placeholder="请输入当前密码"
             />
           </Form.Item>
@@ -41,7 +43,7 @@ const PasswordPage = () => {
             ]}
           >
             <Input.Password
-              prefix={<LockOutlined className="text-gray-400" />}
+              prefix={<LockOutlined />}
               placeholder="请输入新密码"
             />
           </Form.Item>
@@ -63,7 +65,7 @@ const PasswordPage = () => {
             ]}
           >
             <Input.Password
-              prefix={<LockOutlined className="text-gray-400" />}
+              prefix={<LockOutlined />}
               placeholder="请再次输入新密码"
             />
           </Form.Item>
@@ -73,15 +75,16 @@ const PasswordPage = () => {
               type="primary"
               htmlType="submit"
               loading={changePassword.isPending}
+              className="password-submit-btn"
             >
               修改密码
             </Button>
           </Form.Item>
         </Form>
 
-        <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-          <h4 className="font-medium mb-2">密码安全建议：</h4>
-          <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+        <div className="password-security-tips">
+          <h4>密码安全建议：</h4>
+          <ul>
             <li>密码长度至少8位</li>
             <li>包含大小写字母、数字和特殊字符</li>
             <li>不要使用与其他网站相同的密码</li>

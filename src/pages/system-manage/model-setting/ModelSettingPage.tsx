@@ -1,6 +1,7 @@
 import { Button, Card, Form, Input, Select, Space, Table, message, Modal } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { useState } from 'react';
+import '../system-manage.css';
 
 interface Model {
   id: string;
@@ -70,7 +71,7 @@ const ModelSettingPage = () => {
       dataIndex: 'status',
       key: 'status',
       render: (status: string) => (
-        <span className={status === 'active' ? 'text-green-600' : 'text-gray-400'}>
+        <span className={status === 'active' ? 'status-active' : 'status-inactive'}>
           {status === 'active' ? '启用' : '禁用'}
         </span>
       ),
@@ -146,7 +147,7 @@ const ModelSettingPage = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="system-manage-page">
       <Card
         title="模型设置"
         extra={

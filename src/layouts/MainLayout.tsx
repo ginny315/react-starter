@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Header from './Header';
 import { loadIcon } from '@/utils/icon-loader';
+import styles from './MainLayout.module.css';
 
 const { Content, Sider } = Layout;
 
@@ -17,24 +18,22 @@ const MainLayout: React.FC = () => {
     const loadMenuIcons = async () => {
       const icons = await Promise.all([
         loadIcon('DashboardOutlined'),
+        loadIcon('MessageOutlined'),
         loadIcon('BarChartOutlined'),
-        loadIcon('ExperimentOutlined'),
-        loadIcon('CalendarOutlined'),
-        loadIcon('FilterOutlined'),
-        loadIcon('FolderOutlined'),
         loadIcon('DatabaseOutlined'),
+        loadIcon('CalendarOutlined'),
+        loadIcon('FolderOutlined'),
         loadIcon('LaptopOutlined'),
         loadIcon('UserOutlined'),
       ]);
 
       const [
         DashboardIcon,
+        MessageIcon,
         BarChartIcon,
-        ExperimentIcon,
-        CalendarIcon,
-        FilterIcon,
-        FolderIcon,
         DatabaseIcon,
+        CalendarIcon,
+        FolderIcon,
         LaptopIcon,
         UserIcon,
       ] = icons;
@@ -45,6 +44,12 @@ const MainLayout: React.FC = () => {
           icon: React.createElement(DashboardIcon),
           label: '仪表盘',
           path: '/dashboard',
+        },
+        {
+          key: '/chat',
+          icon: React.createElement(MessageIcon),
+          label: 'AI对话',
+          path: '/chat',
         },
         {
           key: '/analysis',
@@ -59,26 +64,10 @@ const MainLayout: React.FC = () => {
           path: '/knowledge',
         },
         {
-          key: '/prediction',
-          icon: React.createElement(ExperimentIcon),
-          label: 'AI模型开发',
-          path: '/prediction',
-          children: [
-            { key: '/prediction/molecular', label: '分子预测', path: '/prediction/molecular' },
-            { key: '/prediction/device', label: '设备性能', path: '/prediction/device' },
-          ],
-        },
-        {
           key: '/task-management',
           icon: React.createElement(CalendarIcon),
           label: '任务管理',
           path: '/task-management',
-        },
-        {
-          key: '/virtual-screening',
-          icon: React.createElement(FilterIcon),
-          label: '虚拟筛选',
-          path: '/virtual-screening',
         },
         {
           key: '/data-management',
@@ -146,7 +135,7 @@ const MainLayout: React.FC = () => {
   };
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout className={styles.mainLayout}>
       <Layout>
         <Header
           collapsed={collapsed}
@@ -154,30 +143,36 @@ const MainLayout: React.FC = () => {
         />
         <Layout>
           <Sider
-            width={collapsed ? 80 : 200}
+            width={240}
             theme="light"
-            style={{ overflow: 'auto', height: 'calc(100vh - 64px)' }}
+            className={collapsed ? styles.siderCollapsed : styles.sider}
+            style={{
+              overflow: 'auto',
+              height: 'calc(100vh - 64px)',
+              transition: 'all 0.3s ease',
+            }}
             trigger={null}
             collapsible
             collapsed={collapsed}
           >
-            <Menu
-              mode="inline"
-              theme="light"
-              selectedKeys={getSelectedKeys()}
-              defaultOpenKeys={getOpenKeys()}
-              style={{ height: '100%', borderRight: 0 }}
-              items={menuItems}
-              onClick={handleMenuClick}
-            />
+            <div style={{ padding: '16px 0' }}>
+              <Menu
+                mode="inline"
+                theme="light"
+                selectedKeys={getSelectedKeys()}
+                defaultOpenKeys={getOpenKeys()}
+                className={styles.menu}
+                items={menuItems}
+                onClick={handleMenuClick}
+                style={{ borderRight: 0 }}
+              />
+            </div>
           </Sider>
-          <Layout style={{ padding: 20 }}>
+          <Layout className={styles.content}>
             <Content
               style={{
-                minHeight: 280,
-                borderRadius: 8,
-                padding: 24,
-                overflow: 'auto',
+                padding: '24px',
+                minHeight: 400,
                 background: 'transparent',
               }}
             >

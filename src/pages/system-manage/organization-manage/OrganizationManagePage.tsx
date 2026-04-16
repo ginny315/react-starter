@@ -1,6 +1,7 @@
 import { Button, Card, Table, Tag, Space, Modal, Form, Input, Select, message } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined, UserAddOutlined } from '@ant-design/icons';
 import { useState } from 'react';
+import '../system-manage.css';
 
 interface Organization {
   id: string;
@@ -258,7 +259,7 @@ const OrganizationManagePage = () => {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="system-manage-page">
       <Card
         title="组织列表"
         extra={

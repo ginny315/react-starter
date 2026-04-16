@@ -1,8 +1,10 @@
-import { Button, Card, Col, Input, Row, message, Modal, Form, Select, Tag } from 'antd';
-import { PlusOutlined, SearchOutlined, DeleteOutlined, EditOutlined } from '@ant-design/icons';
+import { Button, Card, Col, Input, Row, message, Modal, Form, Select, Tag, Empty } from 'antd';
+import { PlusOutlined, SearchOutlined, DeleteOutlined, EditOutlined, InboxOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 import { useFetchKnowledgeList, useDeleteKnowledge, useCreateKnowledge } from '@/hooks/knowledge-hooks';
 import { useNavigate } from 'react-router-dom';
+import { COLORS, SPACING } from '@/utils/theme';
+import './KnowledgePage.css';
 
 const KnowledgePage = () => {
   const navigate = useNavigate();
@@ -52,27 +54,29 @@ const KnowledgePage = () => {
 
   const getPermissionTag = (permission: string) => {
     const map: Record<string, { text: string; color: string }> = {
-      owner: { text: '所有者', color: 'red' },
-      manage: { text: '管理', color: 'orange' },
-      use: { text: '使用', color: 'blue' },
+      owner: { text: '所有者', color: COLORS.morandiPink },
+      manage: { text: '管理', color: COLORS.morandiBeige },
+      use: { text: '使用', color: COLORS.morandiBlue },
     };
-    const { text, color } = map[permission] || { text: permission, color: 'default' };
+    const { text, color } = map[permission] || { text: permission, color: COLORS.morandiSlate };
     return <Tag color={color}>{text}</Tag>;
   };
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <div>
-          <h1 className="text-2xl font-bold">知识库</h1>
-          <p className="text-gray-500">管理和配置您的知识库</p>
+    <div className="knowledge-page">
+      {/* 页面头部 */}
+      <div className="knowledge-header">
+        <div className="knowledge-header-info">
+          <h1>知识库</h1>
+          <p>管理和配置您的知识库</p>
         </div>
         <Button type="primary" icon={<PlusOutlined />} onClick={handleCreate}>
           创建知识库
         </Button>
       </div>
 
-      <div className="mb-6">
+      {/* 搜索区域 */}
+      <div className="knowledge-search">
         <Input.Search
           placeholder="搜索知识库..."
           allowClear
@@ -83,75 +87,93 @@ const KnowledgePage = () => {
         />
       </div>
 
-      <Row gutter={[16, 16]}>
-        {knowledgeList.map((knowledge) => (
-          <Col key={knowledge.id} xs={24} sm={12} md={8} lg={6}>
-            <Card
-              hoverable
-              className="h-full"
-              onClick={() => navigate(`/knowledge/${knowledge.id}`)}
-              actions={[
-                <Button
-                  key="edit"
-                  type="text"
-                  icon={<EditOutlined />}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    // 编辑逻辑
-                  }}
-                >
-                  编辑
-                </Button>,
-                <Button
-                  key="delete"
-                  type="text"
-                  danger
-                  icon={<DeleteOutlined />}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDelete([knowledge.id]);
-                  }}
-                >
-                  删除
-                </Button>,
-              ]}
-            >
-              <div className="mb-3">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold">
-                    {knowledge.name.charAt(0).toUpperCase()}
+      {/* 知识库列表 */}
+      {knowledgeList.length > 0 ? (
+        <Row gutter={[SPACING.lg, SPACING.lg]} className="knowledge-grid">
+          {knowledgeList.map((knowledge) => (
+            <Col key={knowledge.id} xs={24} sm={12} md={8} lg={6}>
+              <Card
+                hoverable
+                className="knowledge-card"
+                onClick={() => navigate(`/knowledge/${knowledge.id}`)}
+              >
+                <div className="knowledge-card-body">
+                  {/* 卡片头部 */}
+                  <div className="knowledge-card-header">
+                    <div className="knowledge-card-icon-wrapper">
+                      <div className="knowledge-card-icon">
+                        {knowledge.name.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="knowledge-card-title-section">
+                        <h3 className="knowledge-card-title">{knowledge.name}</h3>
+                        {getPermissionTag(knowledge.permission)}
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold truncate">{knowledge.name}</h3>
-                    {getPermissionTag(knowledge.permission)}
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-2 text-sm text-gray-600">
-                <div className="flex justify-between">
-                  <span>文档数量:</span>
-                  <span className="font-medium">{knowledge.document_count}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>分块数量:</span>
-                  <span className="font-medium">{knowledge.chunk_count}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>创建时间:</span>
-                  <span className="font-medium">{new Date(knowledge.created_at).toLocaleDateString()}</span>
-                </div>
-              </div>
-            </Card>
-          </Col>
-        ))}
-      </Row>
 
+                  {/* 统计信息 */}
+                  <div className="knowledge-card-stats">
+                    <div className="knowledge-stat-row">
+                      <span className="knowledge-stat-label">文档数量:</span>
+                      <span className="knowledge-stat-value">{knowledge.document_count}</span>
+                    </div>
+                    <div className="knowledge-stat-row">
+                      <span className="knowledge-stat-label">分块数量:</span>
+                      <span className="knowledge-stat-value">{knowledge.chunk_count}</span>
+                    </div>
+                    <div className="knowledge-stat-row">
+                      <span className="knowledge-stat-label">创建时间:</span>
+                      <span className="knowledge-stat-value">
+                        {new Date(knowledge.created_at).toLocaleDateString()}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* 操作按钮 */}
+                <div className="knowledge-card-actions">
+                  <Button
+                    className="knowledge-action-btn"
+                    icon={<EditOutlined />}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      // 编辑逻辑
+                    }}
+                  >
+                    编辑
+                  </Button>
+                  <Button
+                    className="knowledge-action-btn delete"
+                    icon={<DeleteOutlined />}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDelete([knowledge.id]);
+                    }}
+                  >
+                    删除
+                  </Button>
+                </div>
+              </Card>
+            </Col>
+          ))}
+        </Row>
+      ) : (
+        <div className="knowledge-empty-state">
+          <InboxOutlined className="knowledge-empty-icon" />
+          <div className="knowledge-empty-text">
+            {searchKeyword ? '没有找到匹配的知识库' : '暂无知识库，点击上方按钮创建'}
+          </div>
+        </div>
+      )}
+
+      {/* 创建知识库对话框 */}
       <Modal
         title="创建知识库"
         open={isModalVisible}
         onOk={handleModalOk}
         onCancel={() => setIsModalVisible(false)}
         width={600}
+        className="create-knowledge-modal"
       >
         <Form form={form} layout="vertical">
           <Form.Item

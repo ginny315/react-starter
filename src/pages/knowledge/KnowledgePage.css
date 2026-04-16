@@ -1,0 +1,231 @@
+/* Knowledge Page - Morandi Theme */
+
+.knowledge-page {
+  padding: var(--spacing-xl);
+  background: var(--color-bg-secondary);
+  min-height: 100%;
+}
+
+/* 页面头部 */
+.knowledge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.knowledge-header-info h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+  margin-bottom: var(--spacing-xs);
+}
+
+.knowledge-header-info p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* 搜索区域 */
+.knowledge-search {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* 知识库卡片网格 */
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+/* 知识库卡片 */
+.knowledge-card {
+  height: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: var(--color-bg-primary);
+}
+
+.knowledge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-morandi-blue);
+}
+
+.knowledge-card-body {
+  padding: var(--spacing-md);
+}
+
+/* 卡片头部 */
+.knowledge-card-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.knowledge-card-icon-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.knowledge-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+  /* 莫兰迪蓝绿渐变 */
+  background: linear-gradient(135deg, var(--color-morandi-blue) 0%, var(--color-morandi-green) 100%);
+}
+
+.knowledge-card-title-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.knowledge-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 卡片统计信息 */
+.knowledge-card-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.knowledge-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.knowledge-stat-label {
+  color: var(--color-text-secondary);
+}
+
+.knowledge-stat-value {
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+/* 卡片操作按钮 */
+.knowledge-card-actions {
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  gap: var(--spacing-sm);
+  background: var(--color-bg-secondary);
+}
+
+.knowledge-action-btn {
+  flex: 1;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+}
+
+.knowledge-action-btn:hover {
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+}
+
+.knowledge-action-btn.delete:hover {
+  background: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+/* 创建知识库对话框 */
+.create-knowledge-modal .ant-modal-content {
+  border-radius: var(--radius-lg);
+}
+
+.create-knowledge-modal .ant-modal-header {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.create-knowledge-modal .ant-modal-body {
+  padding: var(--spacing-xl);
+}
+
+.create-knowledge-modal .ant-form-item {
+  margin-bottom: var(--spacing-lg);
+}
+
+.create-knowledge-modal .ant-form-item-label > label {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.create-knowledge-modal .ant-modal-footer {
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--spacing-md) var(--spacing-xl);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .knowledge-page {
+    padding: var(--spacing-md);
+  }
+
+  .knowledge-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+  }
+
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .knowledge-header-info h1 {
+    font-size: 24px;
+  }
+}
+
+/* 空状态 */
+.knowledge-empty-state {
+  text-align: center;
+  padding: var(--spacing-xxl);
+  color: var(--color-text-tertiary);
+}
+
+.knowledge-empty-icon {
+  font-size: 64px;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.3;
+}
+
+.knowledge-empty-text {
+  font-size: 16px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-lg);
+}

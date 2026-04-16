@@ -1,4 +1,5 @@
 import { Card, Radio, Space, Typography } from 'antd';
+import './LocalePage.css';
 
 const { Title, Text } = Typography;
 
@@ -21,9 +22,9 @@ const LocalePage = () => {
   const currentLocale = localStorage.getItem('locale') || 'zh-CN';
 
   return (
-    <Card title="语言设置">
-      <Space direction="vertical" size="large" className="w-full max-w-2xl">
-        <div>
+    <Card title="语言设置" className="locale-page-card">
+      <div className="locale-content">
+        <div className="locale-header">
           <Title level={4}>选择界面语言</Title>
           <Text type="secondary">选择您希望使用的界面语言</Text>
         </div>
@@ -31,25 +32,23 @@ const LocalePage = () => {
         <Radio.Group
           value={currentLocale}
           onChange={handleLocaleChange}
-          className="w-full"
+          className="locale-options"
         >
-          <Space direction="vertical" className="w-full">
-            {locales.map((locale) => (
-              <Radio
-                key={locale.code}
-                value={locale.code}
-                className="w-full p-4 border rounded-lg hover:bg-gray-50"
-              >
-                <Space size="large">
-                  <span className="text-2xl">{locale.flag}</span>
-                  <span className="font-medium">{locale.name}</span>
-                  <span className="text-gray-500">{locale.code}</span>
-                </Space>
-              </Radio>
-            ))}
-          </Space>
+          {locales.map((locale) => (
+            <Radio
+              key={locale.code}
+              value={locale.code}
+              className="locale-option"
+            >
+              <div className="locale-option-wrapper">
+                <span className="locale-flag">{locale.flag}</span>
+                <span className="locale-name">{locale.name}</span>
+                <span className="locale-code">{locale.code}</span>
+              </div>
+            </Radio>
+          ))}
         </Radio.Group>
-      </Space>
+      </div>
     </Card>
   );
 };

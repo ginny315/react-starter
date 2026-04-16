@@ -1,107 +1,263 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Row, Col, Statistic, Typography } from 'antd';
+import { Card, Row, Col, Statistic, Typography, Timeline, Progress, List, Tag } from 'antd';
 import { COLORS } from '@/utils/theme';
 import { loadIcon } from '@/utils/icon-loader';
+import './DashboardPage.css';
 
 const { Title } = Typography;
 
 const DashboardPage: React.FC = () => {
-  const [UserIcon, setUserIcon] = useState<React.ComponentType<any> | null>(null);
-  const [FileTextIcon, setFileTextIcon] = useState<React.ComponentType<any> | null>(null);
-  const [DatabaseIcon, setDatabaseIcon] = useState<React.ComponentType<any> | null>(null);
-  const [ThunderboltIcon, setThunderboltIcon] = useState<React.ComponentType<any> | null>(null);
+  const [icons, setIcons] = useState<any>({});
 
   useEffect(() => {
-    loadIcon('UserOutlined').then(setUserIcon);
-    loadIcon('FileTextOutlined').then(setFileTextIcon);
-    loadIcon('DatabaseOutlined').then(setDatabaseIcon);
-    loadIcon('ThunderboltOutlined').then(setThunderboltIcon);
+    const loadIcons = async () => {
+      const [UserIcon, FileTextIcon, DatabaseIcon, ThunderboltIcon, CheckCircleIcon] =
+        await Promise.all([
+          loadIcon('UserOutlined'),
+          loadIcon('FileTextOutlined'),
+          loadIcon('DatabaseOutlined'),
+          loadIcon('ThunderboltOutlined'),
+          loadIcon('CheckCircleOutlined'),
+        ]);
+
+      setIcons({
+        UserIcon,
+        FileTextIcon,
+        DatabaseIcon,
+        ThunderboltIcon,
+        CheckCircleIcon,
+      });
+    };
+
+    loadIcons();
   }, []);
 
-  const cardStyle: React.CSSProperties = {
-    background: COLORS.bgPrimary,
-    border: `1px solid ${COLORS.borderLight}`,
+  const recentActivities = [
+    { user: '张三', action: '登录了系统', time: '5分钟前', type: 'login' },
+    { user: '李四', action: '创建了知识库「分子结构库」', time: '15分钟前', type: 'create' },
+    { user: '王五', action: '上传了文档「实验报告.pdf」', time: '1小时前', type: 'upload' },
+    { user: '赵六', action: '完成了任务「数据清洗」', time: '2小时前', type: 'complete' },
+    { user: '孙七', action: '更新了模型配置', time: '3小时前', type: 'update' },
+  ];
+
+  const systemStatus = [
+    { name: 'CPU 使用率', value: 45, status: 'normal' },
+    { name: '内存使用率', value: 68, status: 'normal' },
+    { name: '磁盘空间', value: 82, status: 'warning' },
+    { name: 'API 响应时间', value: 120, unit: 'ms', status: 'good' },
+  ];
+
+  const getStatusColor = (status: string) => {
+    const colors = {
+      normal: COLORS.morandiSlate,
+      warning: COLORS.warning,
+      good: COLORS.success,
+      error: COLORS.error,
+    };
+    return colors[status as keyof typeof colors] || COLORS.morandiSlate;
   };
 
-  const statisticValueStyle: React.CSSProperties = {
-    color: COLORS.textPrimary,
-  };
-
-  const activityListStyle: React.CSSProperties = {
-    color: COLORS.textSecondary,
+  const getActivityColor = (type: string) => {
+    const colors = {
+      login: COLORS.morandiBlue,
+      create: COLORS.morandiGreen,
+      upload: COLORS.morandiPink,
+      complete: COLORS.success,
+      update: COLORS.morandiLavender,
+    };
+    return colors[type as keyof typeof colors] || COLORS.morandiSlate;
   };
 
   return (
-    <div>
-      <Title level={2} style={{ color: COLORS.textPrimary, marginBottom: 24 }}>
-        仪表盘
-      </Title>
+    <div className="dashboard-page">
+      <div className="page-header">
+        <Title level={2} className="page-title">
+          仪表盘
+        </Title>
+        <p className="page-subtitle">
+          欢迎回来，这是您的系统概览
+        </p>
+      </div>
 
-      <Row gutter={[16, 16]}>
-        <Col xs={24} sm={12} md={6}>
-          <Card style={cardStyle}>
-            <Statistic
-              title="总用户数"
-              value={1128}
-              prefix={UserIcon ? <UserIcon /> : null}
-              valueStyle={statisticValueStyle}
-            />
+      {/* 统计卡片 */}
+      <Row gutter={[24, 24]} className="stats-grid">
+        <Col xs={24} sm={12} lg={6}>
+          <Card className="stat-card stat-card-blue">
+            <div className="stat-icon">
+              {icons.UserIcon && <icons.UserIcon className="icon" />}
+            </div>
+            <div className="stat-content">
+              <Statistic
+                title="总用户数"
+                value={1128}
+                valueStyle={{ color: COLORS.morandiBlue }}
+              />
+              <div className="stat-trend up">
+                <span>+12%</span>
+                <span className="trend-label">较上周</span>
+              </div>
+            </div>
           </Card>
         </Col>
-        <Col xs={24} sm={12} md={6}>
-          <Card style={cardStyle}>
-            <Statistic
-              title="文档数量"
-              value={93}
-              prefix={FileTextIcon ? <FileTextIcon /> : null}
-              valueStyle={statisticValueStyle}
-            />
+        <Col xs={24} sm={12} lg={6}>
+          <Card className="stat-card stat-card-green">
+            <div className="stat-icon">
+              {icons.FileTextIcon && <icons.FileTextIcon className="icon" />}
+            </div>
+            <div className="stat-content">
+              <Statistic
+                title="文档数量"
+                value={93}
+                valueStyle={{ color: COLORS.morandiGreen }}
+              />
+              <div className="stat-trend up">
+                <span>+8%</span>
+                <span className="trend-label">较上周</span>
+              </div>
+            </div>
           </Card>
         </Col>
-        <Col xs={24} sm={12} md={6}>
-          <Card style={cardStyle}>
-            <Statistic
-              title="知识库"
-              value={12}
-              prefix={DatabaseIcon ? <DatabaseIcon /> : null}
-              valueStyle={statisticValueStyle}
-            />
+        <Col xs={24} sm={12} lg={6}>
+          <Card className="stat-card stat-card-pink">
+            <div className="stat-icon">
+              {icons.DatabaseIcon && <icons.DatabaseIcon className="icon" />}
+            </div>
+            <div className="stat-content">
+              <Statistic
+                title="知识库"
+                value={12}
+                valueStyle={{ color: COLORS.morandiPink }}
+              />
+              <div className="stat-trend">
+                <span>稳定</span>
+                <span className="trend-label">运行状态</span>
+              </div>
+            </div>
           </Card>
         </Col>
-        <Col xs={24} sm={12} md={6}>
-          <Card style={cardStyle}>
-            <Statistic
-              title="活跃任务"
-              value={7}
-              prefix={ThunderboltIcon ? <ThunderboltIcon /> : null}
-              valueStyle={statisticValueStyle}
-            />
+        <Col xs={24} sm={12} lg={6}>
+          <Card className="stat-card stat-card-lavender">
+            <div className="stat-icon">
+              {icons.ThunderboltIcon && <icons.ThunderboltIcon className="icon" />}
+            </div>
+            <div className="stat-content">
+              <Statistic
+                title="活跃任务"
+                value={7}
+                valueStyle={{ color: COLORS.morandiLavender }}
+              />
+              <div className="stat-trend up">
+                <span>+3</span>
+                <span className="trend-label">今日新增</span>
+              </div>
+            </div>
           </Card>
         </Col>
       </Row>
 
-      <Row gutter={[16, 16]} style={{ marginTop: 24 }}>
-        <Col xs={24} md={12}>
+      {/* 内容区域 */}
+      <Row gutter={[24, 24]} style={{ marginTop: 24 }}>
+        {/* 最近活动 */}
+        <Col xs={24} lg={12}>
           <Card
             title="最近活动"
-            style={cardStyle}
+            className="content-card"
+            bordered={false}
           >
-            <div style={activityListStyle}>
-              <p>用户张三登录了系统</p>
-              <p>李四创建了新的知识库</p>
-              <p>王五上传了文档</p>
+            <List
+              dataSource={recentActivities}
+              renderItem={(item) => (
+                <List.Item>
+                  <List.Item.Meta
+                    avatar={
+                      <div
+                        className="activity-avatar"
+                        style={{ backgroundColor: getActivityColor(item.type) }}
+                      >
+                        {item.user.charAt(0)}
+                      </div>
+                    }
+                    title={
+                      <span>
+                        <strong>{item.user}</strong> {item.action}
+                      </span>
+                    }
+                    description={
+                      <div className="activity-time">
+                        {item.time}
+                      </div>
+                    }
+                  />
+                </List.Item>
+              )}
+            />
+          </Card>
+        </Col>
+
+        {/* 系统状态 */}
+        <Col xs={24} lg={12}>
+          <Card
+            title="系统状态"
+            className="content-card"
+            bordered={false}
+          >
+            <div className="status-list">
+              {systemStatus.map((item) => (
+                <div key={item.name} className="status-item">
+                  <div className="status-info">
+                    <span className="status-name">{item.name}</span>
+                    <Tag color={getStatusColor(item.status)}>
+                      {item.status === 'good' ? '良好' :
+                       item.status === 'warning' ? '警告' : '正常'}
+                    </Tag>
+                  </div>
+                  <div className="status-value">
+                    {typeof item.value === 'number' && item.unit ? (
+                      <span>{item.value} {item.unit}</span>
+                    ) : (
+                      <Progress
+                        percent={item.value as number}
+                        strokeColor={getActivityColor(item.status === 'good' ? 'complete' : 'login')}
+                        size="small"
+                        showInfo={false}
+                      />
+                    )}
+                    {typeof item.value === 'number' && !item.unit && (
+                      <span className="status-percent">{item.value}%</span>
+                    )}
+                  </div>
+                </div>
+              ))}
             </div>
           </Card>
         </Col>
-        <Col xs={24} md={12}>
+      </Row>
+
+      {/* 快速操作 */}
+      <Row gutter={[24, 24]} style={{ marginTop: 24 }}>
+        <Col xs={24}>
           <Card
-            title="系统状态"
-            style={cardStyle}
+            title="快速操作"
+            className="content-card"
+            bordered={false}
           >
-            <div style={activityListStyle}>
-              <p>服务器运行正常</p>
-              <p>数据库连接正常</p>
-              <p>缓存服务正常</p>
+            <div className="quick-actions">
+              <button className="morandi-btn morandi-btn-primary">
+                {icons.DatabaseIcon && <icons.DatabaseIcon />}
+                创建知识库
+              </button>
+              <button className="morandi-btn morandi-btn-secondary">
+                {icons.FileTextIcon && <icons.FileTextIcon />}
+                上传文档
+              </button>
+              <button className="morandi-btn morandi-btn-outline">
+                {icons.ThunderboltIcon && <icons.ThunderboltIcon />}
+                新建任务
+              </button>
+              <button className="morandi-btn morandi-btn-outline">
+                {icons.UserIcon && <icons.UserIcon />}
+                用户管理
+              </button>
             </div>
           </Card>
         </Col>

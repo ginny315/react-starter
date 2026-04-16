@@ -1,0 +1,684 @@
+/* 组件样式 - 莫兰迪主题 */
+
+/* ==================== 按钮 ==================== */
+.ant-btn {
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  border-width: 1px;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.ant-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.ant-btn:active {
+  transform: translateY(0);
+}
+
+/* 主要按钮 */
+.ant-btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.ant-btn-primary:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.ant-btn-primary:active {
+  background: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+/* 默认按钮 */
+.ant-btn-default {
+  background: var(--color-bg-primary);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.ant-btn-default:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 虚线按钮 */
+.ant-btn-dashed {
+  background: var(--color-bg-primary);
+  border-color: var(--color-border);
+  border-style: dashed;
+  color: var(--color-text-primary);
+}
+
+.ant-btn-dashed:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* 文本按钮 */
+.ant-btn-link {
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+.ant-btn-link:hover {
+  color: var(--color-primary-hover);
+}
+
+/* 危险按钮 */
+.ant-btn-dangerous {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  color: white;
+}
+
+.ant-btn-dangerous:hover {
+  background: var(--color-error);
+  border-color: var(--color-error);
+  opacity: 0.9;
+}
+
+/* 禁用状态 */
+.ant-btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ant-btn-disabled:hover {
+  transform: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==================== 输入框 ==================== */
+.ant-input,
+.ant-input-affix-wrapper {
+  border-radius: 8px;
+  border-color: var(--color-border);
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover {
+  border-color: var(--color-primary);
+}
+
+.ant-input:focus,
+.ant-input-affix-wrapper-focused {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+.ant-input::placeholder {
+  color: var(--color-text-disabled);
+}
+
+/* 禁用状态 */
+.ant-input[disabled] {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* 覆盖浏览器自动填充样式 - 防止粉红色背景 */
+.ant-input:-webkit-autofill,
+.ant-input:-webkit-autofill:hover,
+.ant-input:-webkit-autofill:focus,
+.ant-input-affix-wrapper:-webkit-autofill,
+.ant-input-affix-wrapper:-webkit-autofill:hover,
+.ant-input-affix-wrapper:-webkit-autofill:focus,
+.ant-input-affix-wrapper input:-webkit-autofill,
+.ant-input-affix-wrapper input:-webkit-autofill:hover,
+.ant-input-affix-wrapper input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg-primary) inset !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+  caret-color: var(--color-text-primary) !important;
+  background-color: var(--color-bg-primary) !important;
+  background-image: none !important;
+}
+
+/* 覆盖浏览器的自动填充背景动画 */
+@keyframes autofill {
+  to {
+    background: transparent !important;
+  }
+}
+
+.ant-input:-webkit-autofill,
+.ant-input-affix-wrapper input:-webkit-autofill {
+  animation: autofill 1s both !important;
+}
+
+/* Firefox 自动填充样式 */
+.ant-input:-moz-autofill,
+.ant-input-autofill {
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  box-shadow: 0 0 0 1000px var(--color-bg-primary) inset !important;
+}
+
+/* ==================== 选择器 ==================== */
+.ant-select-selector {
+  border-radius: 8px !important;
+  border-color: var(--color-border) !important;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.ant-select:hover .ant-select-selector {
+  border-color: var(--color-primary) !important;
+}
+
+.ant-select-focused .ant-select-selector {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px var(--color-primary-bg) !important;
+}
+
+.ant-select-selection-placeholder {
+  color: var(--color-text-disabled);
+}
+
+/* 选项 */
+.ant-select-item {
+  border-radius: 4px;
+  margin: 2px 4px;
+  transition: all 0.3s ease;
+}
+
+.ant-select-item-option-selected {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+.ant-select-item-option-active {
+  background: var(--color-bg-secondary);
+}
+
+/* ==================== 下拉框 ==================== */
+.ant-select-dropdown {
+  border-radius: 12px;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  padding: 8px;
+}
+
+/* ==================== 日期选择器 ==================== */
+.ant-picker {
+  border-radius: 8px;
+  border-color: var(--color-border);
+}
+
+.ant-picker:hover {
+  border-color: var(--color-primary);
+}
+
+.ant-picker-focused {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-bg);
+}
+
+/* ==================== 表单 ==================== */
+.ant-form-item {
+  margin-bottom: 24px;
+}
+
+.ant-form-item-label > label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.ant-form-item-label > label.ant-form-item-required::before {
+  color: var(--color-error);
+}
+
+.ant-form-item-explain-error {
+  font-size: 12px;
+  color: var(--color-error);
+}
+
+/* ==================== 模态框 ==================== */
+.ant-modal-content {
+  border-radius: 16px;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.ant-modal-header {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 20px 24px;
+  background: var(--color-bg-secondary);
+}
+
+.ant-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.ant-modal-body {
+  padding: 24px;
+  color: var(--color-text-primary);
+}
+
+.ant-modal-footer {
+  border-top: 1px solid var(--color-border-light);
+  padding: 16px 24px;
+  background: var(--color-bg-secondary);
+}
+
+/* ==================== 卡片 ==================== */
+.ant-card {
+  border-radius: 12px;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.ant-card-head {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 16px 20px;
+  background: var(--color-bg-secondary);
+}
+
+.ant-card-head-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.ant-card-body {
+  padding: 20px;
+  color: var(--color-text-primary);
+}
+
+/* ==================== 表格 ==================== */
+.ant-table {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+}
+
+.ant-table-thead > tr > th {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 16px;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 14px 16px;
+  color: var(--color-text-primary);
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: var(--color-bg-secondary);
+}
+
+.ant-table-tbody > tr.ant-table-row-selected > td {
+  background: var(--color-primary-bg);
+}
+
+/* 分页 */
+.ant-pagination {
+  margin-top: 24px;
+}
+
+.ant-pagination-item {
+  border-radius: 8px;
+  border-color: var(--color-border);
+  transition: all 0.3s ease;
+}
+
+.ant-pagination-item:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.ant-pagination-item-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ant-pagination-item-active a {
+  color: white;
+}
+
+/* ==================== 标签 ==================== */
+.ant-tag {
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  margin: 2px;
+}
+
+/* ==================== 进度条 ==================== */
+.ant-progress-line-bg {
+  background: var(--color-bg-secondary);
+  border-radius: 4px;
+}
+
+.ant-progress-bg {
+  background: linear-gradient(
+    90deg,
+    var(--color-morandi-blue) 0%,
+    var(--color-morandi-green) 100%
+  );
+  border-radius: 4px;
+}
+
+/* ==================== 徽章 ==================== */
+.ant-badge-count {
+  background: var(--color-error);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ant-badge-dot {
+  background: var(--color-error);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ==================== 警告框 ==================== */
+.ant-alert {
+  border-radius: 8px;
+  border-width: 1px;
+  padding: 12px 16px;
+}
+
+.ant-alert-success {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.ant-alert-info {
+  background: var(--color-info-bg);
+  border-color: var(--color-info);
+  color: var(--color-info);
+}
+
+.ant-alert-warning {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.ant-alert-error {
+  background: var(--color-error-bg);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+/* ==================== 消息提示 ==================== */
+.ant-message {
+  z-index: 2000;
+}
+
+.ant-message-notice-content {
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  padding: 12px 16px;
+}
+
+/* ==================== 通知 ==================== */
+.ant-notification {
+  z-index: 2000;
+}
+
+.ant-notification-notice {
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-light);
+}
+
+/* ==================== 分割线 ==================== */
+.ant-divider {
+  border-color: var(--color-divider);
+}
+
+/* ==================== 工具提示 ==================== */
+.ant-tooltip-inner {
+  background: var(--color-text-primary);
+  border-radius: 6px;
+  box-shadow: var(--shadow-md);
+}
+
+.ant-tooltip-arrow-content {
+  background: var(--color-text-primary);
+}
+
+/* ==================== 气泡确认框 ==================== */
+.ant-popconfirm-buttons {
+  margin-top: 12px;
+}
+
+/* ==================== 空状态 ==================== */
+.ant-empty-normal {
+  color: var(--color-text-tertiary);
+}
+
+.ant-empty-description {
+  color: var(--color-text-tertiary);
+}
+
+/* ==================== 骨架屏 ==================== */
+.ant-skeleton {
+  background: var(--color-bg-secondary);
+}
+
+.ant-skeleton-content .ant-skeleton-title {
+  background: var(--color-bg-tertiary);
+}
+
+.ant-skeleton-content .ant-skeleton-paragraph > li {
+  background: var(--color-bg-tertiary);
+}
+
+/* ==================== 加载中 ==================== */
+.ant-spin-dot-item {
+  background: var(--color-primary);
+}
+
+/* ==================== 开关 ==================== */
+.ant-switch {
+  background: var(--color-text-disabled);
+}
+
+.ant-switch-checked {
+  background: var(--color-primary);
+}
+
+/* ==================== 单选框 ==================== */
+.ant-radio-wrapper {
+  color: var(--color-text-primary);
+}
+
+.ant-radio-checked .ant-radio-inner {
+  border-color: var(--color-primary);
+}
+
+.ant-radio-inner::after {
+  background: var(--color-primary);
+}
+
+/* ==================== 复选框 ==================== */
+.ant-checkbox-wrapper {
+  color: var(--color-text-primary);
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ==================== 滑块 ==================== */
+.ant-slider-rail {
+  background: var(--color-bg-secondary);
+}
+
+.ant-slider-track {
+  background: var(--color-primary);
+}
+
+.ant-slider-handle {
+  border-color: var(--color-primary);
+}
+
+/* ==================== 评分 ==================== */
+.ant-rate-star-full .ant-rate-star-inner {
+  color: var(--color-warning);
+}
+
+/* ==================== 上传 ==================== */
+.ant-upload {
+  border-radius: 8px;
+}
+
+.ant-upload-select {
+  border-radius: 8px;
+  border-color: var(--color-border);
+  transition: all 0.3s ease;
+}
+
+.ant-upload-select:hover {
+  border-color: var(--color-primary);
+}
+
+/* ==================== 时间轴 ==================== */
+.ant-timeline-item-tail {
+  border-color: var(--color-border);
+}
+
+.ant-timeline-item-head {
+  background: var(--color-bg-primary);
+  border-color: var(--color-primary);
+}
+
+/* ==================== 标签页 ==================== */
+.ant-tabs-tab {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.ant-tabs-tab:hover {
+  color: var(--color-primary);
+}
+
+.ant-tabs-tab-active {
+  color: var(--color-primary);
+}
+
+.ant-tabs-ink-bar {
+  background: var(--color-primary);
+}
+
+/* ==================== 面包屑 ==================== */
+.ant-breadcrumb {
+  color: var(--color-text-secondary);
+}
+
+.ant-breadcrumb-link {
+  color: var(--color-text-secondary);
+  transition: all 0.3s ease;
+}
+
+.ant-breadcrumb-link:hover {
+  color: var(--color-primary);
+}
+
+/* ==================== 步骤条 ==================== */
+.ant-steps-item-title {
+  color: var(--color-text-primary);
+}
+
+.ant-steps-item-description {
+  color: var(--color-text-secondary);
+}
+
+.ant-steps-item-process .ant-steps-item-icon {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.ant-steps-item-finish .ant-steps-item-icon {
+  border-color: var(--color-primary);
+}
+
+/* ==================== 抽屉 ==================== */
+.ant-drawer-content {
+  background: var(--color-bg-primary);
+}
+
+.ant-drawer-header {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.ant-drawer-title {
+  color: var(--color-text-primary);
+}
+
+.ant-drawer-body {
+  color: var(--color-text-primary);
+}
+
+/* ==================== 菜单 ==================== */
+.ant-menu {
+  background: transparent;
+  border-right: none;
+}
+
+.ant-menu-item {
+  margin: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.ant-menu-item:hover {
+  background: var(--color-bg-secondary);
+  color: var(--color-primary);
+}
+
+.ant-menu-item-selected {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+.ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: var(--color-primary);
+}
+
+/* ==================== 全局覆盖 ==================== */
+* {
+  box-sizing: border-box;
+}
+
+/* 确保所有组件的颜色继承 */
+body,
+.ant-typography {
+  color: var(--color-text-primary);
+}
+
+/* 链接颜色 */
+a {
+  color: var(--color-primary);
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}

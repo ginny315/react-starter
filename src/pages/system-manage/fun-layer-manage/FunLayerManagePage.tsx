@@ -1,6 +1,7 @@
 import { Button, Card, Table, Space, Modal, Form, Input, Select, message, Switch } from 'antd';
 import { EditOutlined, DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { useState } from 'react';
+import '../system-manage.css';
 
 interface FunLayer {
   id: string;
@@ -165,7 +166,7 @@ const FunLayerManagePage = () => {
   };
 
   return (
-    <div className="p-6">
+    <div className="system-manage-page">
       <Card
         title="功能层管理"
         extra={

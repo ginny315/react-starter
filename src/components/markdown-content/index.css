@@ -1,0 +1,191 @@
+.markdown-content-wrapper {
+  line-height: 1.6;
+  color: #333;
+  word-wrap: break-word;
+}
+
+.markdown-content-wrapper h1,
+.markdown-content-wrapper h2,
+.markdown-content-wrapper h3,
+.markdown-content-wrapper h4,
+.markdown-content-wrapper h5,
+.markdown-content-wrapper h6 {
+  margin-top: 24px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.markdown-content-wrapper h1 {
+  font-size: 2em;
+  border-bottom: 1px solid #eaecef;
+  padding-bottom: 0.3em;
+}
+
+.markdown-content-wrapper h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid #eaecef;
+  padding-bottom: 0.3em;
+}
+
+.markdown-content-wrapper h3 {
+  font-size: 1.25em;
+}
+
+.markdown-content-wrapper h4 {
+  font-size: 1em;
+}
+
+.markdown-content-wrapper h5 {
+  font-size: 0.875em;
+}
+
+.markdown-content-wrapper h6 {
+  font-size: 0.85em;
+  color: #6a737d;
+}
+
+.markdown-content-wrapper p {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.markdown-content-wrapper ul,
+.markdown-content-wrapper ol {
+  margin-top: 0;
+  margin-bottom: 16px;
+  padding-left: 2em;
+}
+
+.markdown-content-wrapper li {
+  margin-bottom: 4px;
+}
+
+.markdown-content-wrapper li > p {
+  margin-top: 16px;
+}
+
+.markdown-content-wrapper blockquote {
+  margin: 16px 0;
+  padding: 0 1em;
+  color: #6a737d;
+  border-left: 0.25em solid #dfe2e5;
+}
+
+.markdown-content-wrapper blockquote p {
+  margin: 0;
+}
+
+.markdown-content-wrapper code {
+  padding: 0.2em 0.4em;
+  margin: 0;
+  font-size: 85%;
+  background-color: rgba(27, 31, 35, 0.05);
+  border-radius: 3px;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+}
+
+.markdown-content-wrapper pre {
+  padding: 16px;
+  overflow: auto;
+  font-size: 85%;
+  line-height: 1.45;
+  background-color: #f6f8fa;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.markdown-content-wrapper pre code {
+  display: block;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  line-height: inherit;
+  word-wrap: normal;
+  background-color: transparent;
+  border: 0;
+  font-size: 100%;
+}
+
+.markdown-content-wrapper table {
+  border-spacing: 0;
+  border-collapse: collapse;
+  margin-top: 0;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.markdown-content-wrapper table th,
+.markdown-content-wrapper table td {
+  padding: 6px 13px;
+  border: 1px solid #dfe2e5;
+}
+
+.markdown-content-wrapper table th {
+  font-weight: 600;
+  background-color: #f6f8fa;
+}
+
+.markdown-content-wrapper table tr {
+  background-color: #fff;
+  border-top: 1px solid #c6cbd1;
+}
+
+.markdown-content-wrapper table tr:nth-child(2n) {
+  background-color: #f6f8fa;
+}
+
+.markdown-content-wrapper img {
+  max-width: 100%;
+  box-sizing: content-box;
+  background-color: #fff;
+}
+
+.markdown-content-wrapper a {
+  color: #0366d6;
+  text-decoration: none;
+}
+
+.markdown-content-wrapper a:hover {
+  text-decoration: underline;
+}
+
+.markdown-content-wrapper hr {
+  height: 0.25em;
+  padding: 0;
+  margin: 24px 0;
+  background-color: #e1e4e8;
+  border: 0;
+}
+
+.markdown-content-wrapper .katex-display {
+  margin: 16px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.markdown-content-wrapper .task-list-item {
+  list-style-type: none;
+}
+
+.markdown-content-wrapper .task-list-item label {
+  display: inline-flex;
+  align-items: center;
+}
+
+.markdown-content-wrapper .task-list-item input[type="checkbox"] {
+  margin: 0 0.5em 0.25em -1.6em;
+  vertical-align: middle;
+}
+
+/* Syntax highlighter overrides */
+.markdown-content-wrapper .react-syntax-highlighter-line-number {
+  color: #6a737d;
+  padding-right: 12px;
+  text-align: right;
+  user-select: none;
+}
+
+.markdown-content-wrapper pre[class*='language-'] {
+  margin: 16px 0;
+}

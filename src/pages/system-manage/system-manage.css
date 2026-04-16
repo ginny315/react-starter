@@ -1,0 +1,53 @@
+/* System Manage Pages - Morandi Theme */
+
+/* 页面容器 */
+.system-manage-page {
+  padding: var(--spacing-lg);
+}
+
+/* 状态颜色 */
+.status-active {
+  color: var(--color-success);
+}
+
+.status-inactive {
+  color: var(--color-text-disabled);
+}
+
+.status-pending {
+  color: var(--color-warning);
+}
+
+/* 通用间距 */
+.mb-4 {
+  margin-bottom: var(--spacing-md);
+}
+
+.mb-6 {
+  margin-bottom: var(--spacing-lg);
+}
+
+/* 表格操作按钮 */
+.table-action-btn {
+  margin-right: var(--spacing-xs);
+}
+
+/* 模态框样式 */
+.system-manage-modal .ant-modal-content {
+  border-radius: var(--radius-lg);
+}
+
+/* 卡片标题 */
+.system-manage-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* 空状态 */
+.system-manage-empty {
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+  color: var(--color-text-secondary);
+}

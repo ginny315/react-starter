@@ -1,0 +1,97 @@
+/* Main Layout - Morandi Theme */
+
+.mainLayout {
+  min-height: 100vh;
+  background: var(--color-bg-layout);
+}
+
+.header {
+  background: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 0 var(--spacing-lg);
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+}
+
+.sider {
+  background: var(--color-bg-primary);
+  border-right: 1px solid var(--color-border-light);
+  overflow: auto;
+  height: calc(100vh - 64px);
+  transition: all 0.3s ease;
+}
+
+.siderCollapsed {
+  width: 80px !important;
+}
+
+.menu {
+  height: 100%;
+  border-right: none;
+  padding: var(--spacing-md) 0;
+}
+
+.menuItem {
+  margin: var(--spacing-xs) var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.menuItem:hover {
+  background: var(--color-bg-secondary);
+}
+
+.menuItemSelected {
+  background: var(--color-primary-bg);
+  color: var(--color-primary);
+}
+
+.menuItemIcon {
+  fontSize: var(--font-size-lg);
+}
+
+.menuItemLabel {
+  fontSize: var(--font-size-sm);
+  fontWeight: 500;
+}
+
+.content {
+  padding: var(--spacing-lg);
+  background: transparent;
+  overflow: auto;
+}
+
+.contentInner {
+  minHeight: 400px;
+  padding: var(--spacing-lg);
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .sider {
+    position: fixed;
+    left: 0;
+    top: 64px;
+    bottom: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .content {
+    padding: var(--spacing-md);
+  }
+
+  .contentInner {
+    padding: var(--spacing-md);
+  }
+}

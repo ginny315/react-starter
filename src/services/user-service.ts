@@ -40,6 +40,22 @@ const methods = {
     url: profileSetting,
     method: 'put',
   },
+  updateEmail: {
+    url: '/api/v1/user/email',
+    method: 'put',
+  },
+  updatePhone: {
+    url: '/api/v1/user/phone',
+    method: 'put',
+  },
+  createApiKey: {
+    url: '/api/v1/user/api-keys',
+    method: 'post',
+  },
+  deleteApiKey: {
+    url: '/api/v1/user/api-keys/:keyId',
+    method: 'delete',
+  },
 } as const;
 
 const userService = registerServer<keyof typeof methods>(methods, request);

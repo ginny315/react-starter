@@ -40,11 +40,9 @@ export const useFetchUserInfo = () => {
         return userInfo;
       }
 
-      // 这里应该调用真实的 API 获取用户信息
-      // const { data } = await userService.getUserInfo();
-      // return data.data;
-
-      // 临时处理：如果有 token 但没有 userInfo，抛出错误
+      // 调用真实的 API 获取用户信息
+      const { data } = await userService.getUserInfo();
+      return data.data;
       throw new Error('用户信息不完整，请重新登录');
     },
     enabled: true, // 总是启用，在 queryFn 中检查登录状态
@@ -142,9 +140,8 @@ export const useUpdateEmail = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (_data: { email: string; password: string }) => {
-      // TODO: Implement actual API call
-      return Promise.resolve();
+    mutationFn: async (data: { email: string; password: string }) => {
+      return await userService.updateEmail(data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['fetchUserInfo'] });
@@ -161,9 +158,8 @@ export const useUpdatePhone = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (_data: { phone: string; code: string }) => {
-      // TODO: Implement actual API call
-      return Promise.resolve();
+    mutationFn: async (data: { phone: string; code: string }) => {
+      return await userService.updatePhone(data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['fetchUserInfo'] });
@@ -181,8 +177,7 @@ export const useCreateApiKey = () => {
 
   return useMutation({
     mutationFn: async (data: { name: string; expiresIn?: number }) => {
-      // TODO: Implement actual API call
-      return Promise.resolve({ key: 'mock-api-key', name: data.name });
+      return await userService.createApiKey(data);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user', 'api-keys'] });
@@ -199,9 +194,8 @@ export const useDeleteApiKey = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (_keyId: string) => {
-      // TODO: Implement actual API call
-      return Promise.resolve();
+    mutationFn: async (keyId: string) => {
+      return await userService.deleteApiKey({ keyId });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['user', 'api-keys'] });

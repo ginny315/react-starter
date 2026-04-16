@@ -73,77 +73,13 @@ export default function DataManagementPage() {
   const loadDatasets = async () => {
     setLoading(true);
     try {
-      // TODO: 调用真实API
-      // const { data } = await datasetService.list({
-      //   page: currentPage,
-      //   page_size: pageSize,
-      //   ...filters,
-      // });
-      // setDatasets(data.data);
-      // setTotal(data.total);
-
-      // 临时使用模拟数据
-      const mockDatasets: Dataset[] = [
-        {
-          id: '1',
-          name: '药物分子数据集',
-          description: '包含5000个已批准药物分子的结构信息',
-          type: 'molecule',
-          format: 'sdf',
-          size: 15728640, // 15MB
-          record_count: 5000,
-          tags: ['药物', 'FDA批准', 'SMILES'],
-          status: 'ready',
-          created_by: 'user1',
-          created_at: '2026-04-10T10:00:00Z',
-          updated_at: '2026-04-10T10:00:00Z',
-        },
-        {
-          id: '2',
-          name: '蛋白质结构数据集',
-          description: '1000个蛋白质的三维结构数据',
-          type: 'protein',
-          format: 'csv',
-          size: 52428800, // 50MB
-          record_count: 1000,
-          tags: ['蛋白质', '3D结构', 'PDB'],
-          status: 'ready',
-          created_by: 'user1',
-          created_at: '2026-04-12T14:00:00Z',
-          updated_at: '2026-04-12T14:00:00Z',
-        },
-        {
-          id: '3',
-          name: '化合物性质数据',
-          description: '10000个化合物的物理化学性质',
-          type: 'compound',
-          format: 'xlsx',
-          size: 20971520, // 20MB
-          record_count: 10000,
-          tags: ['化合物', '性质', 'QSPR'],
-          status: 'processing',
-          created_by: 'user2',
-          created_at: '2026-04-15T09:00:00Z',
-          updated_at: '2026-04-15T09:00:00Z',
-        },
-        {
-          id: '4',
-          name: '实验测试数据',
-          description: '分子活性测试实验数据',
-          type: 'other',
-          format: 'json',
-          size: 1048576, // 1MB
-          record_count: 500,
-          tags: ['实验', '活性', 'IC50'],
-          status: 'ready',
-          created_by: 'user1',
-          created_at: '2026-04-14T16:00:00Z',
-          updated_at: '2026-04-14T16:00:00Z',
-        },
-      ];
-
-      setDatasets(mockDatasets);
-      setTotal(mockDatasets.length);
+      const { data } = await datasetService.list({
+        page: currentPage,
+        page_size: pageSize,
+        ...filters,
+      });
+      setDatasets(data.data);
+      setTotal(data.total);
     } catch (error: any) {
       message.error(error.message || '加载数据集列表失败');
     } finally {
@@ -153,8 +89,7 @@ export default function DataManagementPage() {
 
   const handleDelete = async (id: string) => {
     try {
-      // TODO: 调用真实API
-      // await datasetService.delete([id]);
+      await datasetService.delete([id]);
 
       setDatasets((prev) => prev.filter((d) => d.id !== id));
       message.success('删除成功');
@@ -170,8 +105,7 @@ export default function DataManagementPage() {
     }
 
     try {
-      // TODO: 调用真实API
-      // await datasetService.delete(selectedRowKeys as string[]);
+      await datasetService.delete(selectedRowKeys as string[]);
 
       setDatasets((prev) => prev.filter((d) => !selectedRowKeys.includes(d.id)));
       setSelectedRowKeys([]);
@@ -200,18 +134,20 @@ export default function DataManagementPage() {
       }
       return isValidSize;
     },
-    customRequest: ({ file, onSuccess, onError }) => {
-      setTimeout(() => {
-        // TODO: 调用真实API上传文件
-        // const formData = new FormData();
-        // formData.append('file', file);
-        // await datasetService.upload(formData);
+    customRequest: async ({ file, onSuccess, onError }) => {
+      try {
+        const formData = new FormData();
+        formData.append('file', file);
+        await fileService.upload(formData);
 
         onSuccess?.(file);
         message.success(`${file.name} 上传成功`);
         setUploadModalVisible(false);
         loadDatasets();
-      }, 1000);
+      } catch (error: any) {
+        onError?.(error);
+        message.error(error.message || `${file.name} 上传失败`);
+      }
     },
   };
 

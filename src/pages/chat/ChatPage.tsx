@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { Button, Input, message, Spin, Empty, Tag } from 'antd';
-import { Send, Plus, Settings, MoreHorizontal } from 'lucide-react';
+import { Send, Plus, Settings as SettingsIcon, MoreHorizontal } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import type { ChangeEvent } from 'react';
+import { chatService } from '@/services/chat-service';
 import './ChatPage.css';
 
 const { TextArea } = Input;
@@ -78,28 +79,18 @@ export default function ChatPage() {
   const loadConversations = async () => {
     setLoading(true);
     try {
-      // TODO: 调用真实API
-      // const { data } = await chatService.listConversations(dialogId);
-      // setConversations(data.data);
+      if (currentDialog) {
+        const { data } = await chatService.listConversations(currentDialog.id);
+        setConversations(data);
 
-      // 临时使用模拟数据
-      const mockConversations: Conversation[] = [
-        {
-          id: '1',
-          name: '关于分子结构的讨论',
-          dialog_id: 'default',
-          message_count: 5,
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ];
-      setConversations(mockConversations);
-
-      if (mockConversations.length > 0 && !conversationId) {
-        navigate(`/chat/${mockConversations[0].id}`, { replace: true });
+        if (data.length > 0 && !conversationId) {
+          navigate(`/chat/${data[0].id}`, { replace: true });
+        }
       }
     } catch (error: any) {
-      message.error(error.message || '加载对话列表失败');
+      console.error('Failed to load conversations:', error);
+      // 如果API调用失败，使用空数组
+      setConversations([]);
     } finally {
       setLoading(false);
     }
@@ -107,54 +98,38 @@ export default function ChatPage() {
 
   const loadDialogs = async () => {
     try {
-      // TODO: 调用真实API
-      // const { data } = await chatService.listDialogs();
-      // setDialogs(data.data);
+      const { data } = await chatService.listDialogs();
+      setDialogs(data);
 
-      // 临时使用模拟数据
-      const mockDialogs: Dialog[] = [
-        {
-          id: 'default',
-          name: '默认助手',
-          description: '通用AI助手',
-          created_at: new Date().toISOString(),
-          updated_at: new Date().toISOString(),
-        },
-      ];
-      setDialogs(mockDialogs);
-      setCurrentDialog(mockDialogs[0]);
+      // 默认选择第一个对话框
+      if (data.length > 0 && !currentDialog) {
+        setCurrentDialog(data[0]);
+      }
     } catch (error: any) {
-      console.error('加载助手列表失败:', error);
+      console.error('Failed to load dialogs:', error);
+      message.error('加载对话框失败');
+      // 使用默认对话框作为后备
+      const defaultDialog: Dialog = {
+        id: 'default',
+        name: '默认助手',
+        description: '通用AI助手',
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      };
+      setDialogs([defaultDialog]);
+      setCurrentDialog(defaultDialog);
     }
   };
 
   const loadConversationMessages = async (id: string) => {
     setLoading(true);
     try {
-      // TODO: 调用真实API
-      // const { data } = await chatService.listMessages(id);
-      // setMessages(data.data);
-
-      // 临时使用模拟数据
-      const mockMessages: Message[] = [
-        {
-          id: '1',
-          conversation_id: id,
-          role: 'user',
-          content: '你好，请介绍一下分子预测功能',
-          created_at: new Date().toISOString(),
-        },
-        {
-          id: '2',
-          conversation_id: id,
-          role: 'assistant',
-          content: '您好！分子预测功能可以帮助您：\n\n1. **分子性质预测** - 预测分子的各种物理化学性质\n2. **分子生成** - 基于目标性质生成新的分子结构\n3. **相似性搜索** - 找到与目标分子相似的其他分子\n\n请问您想了解哪方面的内容？',
-          created_at: new Date().toISOString(),
-        },
-      ];
-      setMessages(mockMessages);
+      const response = await chatService.listMessages(id);
+      setMessages(response.data);
     } catch (error: any) {
-      message.error(error.message || '加载消息失败');
+      console.error('Failed to load messages:', error);
+      // 如果加载失败，显示空消息列表
+      setMessages([]);
     } finally {
       setLoading(false);
     }
@@ -167,16 +142,11 @@ export default function ChatPage() {
         return;
       }
 
-      // TODO: 调用真实API
-      // const { data } = await chatService.createConversation({
-      //   dialog_id: currentDialog.id,
-      //   name: '新对话',
-      // });
-      // navigate(`/chat/${data.id}`);
-
-      // 临时处理
-      const newId = Date.now().toString();
-      navigate(`/chat/${newId}`);
+      const { data } = await chatService.createConversation({
+        dialog_id: currentDialog.id,
+        name: '新对话',
+      });
+      navigate(`/chat/${data.id}`);
     } catch (error: any) {
       message.error(error.message || '创建对话失败');
     }
@@ -205,26 +175,18 @@ export default function ChatPage() {
     setSending(true);
 
     try {
-      // TODO: 调用真实API
-      // const { data } = await chatService.sendMessage({
-      //   conversation_id: conversationId,
-      //   message: inputMessage,
-      // });
-      // setMessages((prev) => [...prev, data]);
+      const response = await chatService.sendMessage({
+        conversation_id: conversationId,
+        message: inputMessage,
+      });
 
-      // 临时模拟响应
-      setTimeout(() => {
-        const assistantMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          conversation_id: conversationId,
-          role: 'assistant',
-          content: `我收到了您的问题："${inputMessage}"。\n\n这是一个模拟响应。在完整版本中，这里将连接真实的AI API进行对话。`,
-          created_at: new Date().toISOString(),
-        };
-        setMessages((prev) => [...prev, assistantMessage]);
-        setSending(false);
-      }, 1000);
+      // 添加AI响应到消息列表
+      if (response && response.data) {
+        setMessages((prev) => [...prev, response.data]);
+      }
+      setSending(false);
     } catch (error: any) {
+      console.error('Failed to send message:', error);
       message.error(error.message || '发送消息失败');
       setSending(false);
     }
@@ -243,8 +205,7 @@ export default function ChatPage() {
 
   const handleDeleteConversation = async (id: string) => {
     try {
-      // TODO: 调用真实API
-      // await chatService.deleteConversation([id]);
+      await chatService.deleteConversation([id]);
 
       setConversations((prev) => prev.filter((c) => c.id !== id));
       if (conversationId === id) {
@@ -252,6 +213,7 @@ export default function ChatPage() {
       }
       message.success('删除成功');
     } catch (error: any) {
+      console.error('Failed to delete conversation:', error);
       message.error(error.message || '删除失败');
     }
   };
@@ -271,7 +233,7 @@ export default function ChatPage() {
           </Button>
           <Button
             type="text"
-            icon={<Settings size={16} />}
+            icon={<SettingsIcon size={16} />}
             onClick={() => setShowSettings(true)}
           />
         </div>
@@ -391,7 +353,23 @@ export default function ChatPage() {
       </div>
 
       {/* 配置对话框 */}
-      {/* TODO: 实现配置对话框 */}
+      <ChatSettings visible={showSettings} onClose={() => setShowSettings(false)} />
+    </div>
+  );
+}
+
+// 设置对话框组件
+function ChatSettings({ visible, onClose }: { visible: boolean; onClose: () => void }) {
+  return (
+    <div
+      className={`settings-dialog ${visible ? 'visible' : ''}`}
+      onClick={onClose}
+    >
+      <div className="settings-dialog-content" onClick={(e) => e.stopPropagation()}>
+        <h3>聊天设置</h3>
+        <p>这里可以配置聊天参数和选项。</p>
+        <Button onClick={onClose}>关闭</Button>
+      </div>
     </div>
   );
 }

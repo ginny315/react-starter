@@ -21,7 +21,11 @@
   border-right: 1px solid var(--color-border-light);
   overflow: auto;
   height: calc(100vh - 64px);
+  position: fixed;
+  left: 0;
+  top: 64px;
   transition: all 0.3s ease;
+  z-index: 99;
 }
 
 .siderCollapsed {
@@ -66,6 +70,12 @@
   padding: var(--spacing-lg);
   background: transparent;
   overflow: auto;
+  margin-left: 240px;
+  transition: margin-left 0.3s ease;
+}
+
+.contentCollapsed {
+  margin-left: 80px;
 }
 
 .contentInner {

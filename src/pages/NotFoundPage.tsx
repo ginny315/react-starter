@@ -1,39 +1,52 @@
 import React from 'react';
-import { Result, Button } from 'antd';
 import { useNavigate } from 'react-router-dom';
+import { loadIcon } from '@/utils/icon-loader';
+import './errorPages.css';
 
-const NotFoundPage: React.FC = () => {
+interface NotFoundPageProps {}
+
+const NotFoundPage: React.FC<NotFoundPageProps> = () => {
   const navigate = useNavigate();
+  const [SearchIcon, setSearchIcon] = React.useState<any>(null);
+
+  React.useEffect(() => {
+    const loadIcons = async () => {
+      const icon = await loadIcon('SearchOutlined');
+      setSearchIcon(() => icon);
+    };
+    loadIcons();
+  }, []);
 
   const handleBackHome = () => {
     navigate('/dashboard');
   };
 
+  const handleGoBack = () => {
+    navigate(-1);
+  };
+
   return (
-    <div style={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      height: '100vh',
-      background: '#ffe2fe'
-    }}>
-      <Result
-        status="404"
-        title="404"
-        subTitle="抱歉，您访问的页面不存在。"
-        extra={
-          <Button
-            type="primary"
-            onClick={handleBackHome}
-            style={{
-              backgroundColor: '#273c2c',
-              borderColor: '#273c2c'
-            }}
-          >
+    <div className="errorPage errorPage404">
+      <div className="errorContent">
+        {SearchIcon && (
+          <div className="errorIcon">
+            <SearchIcon />
+          </div>
+        )}
+        <div className="errorCode">404</div>
+        <h1 className="errorTitle">页面未找到</h1>
+        <p className="errorDescription">
+          抱歉，您访问的页面不存在或已被移除。请检查URL是否正确，或返回首页继续浏览。
+        </p>
+        <div className="errorActions">
+          <button className="errorButton errorButtonPrimary" onClick={handleBackHome}>
             返回首页
-          </Button>
-        }
-      />
+          </button>
+          <button className="errorButton errorButtonSecondary" onClick={handleGoBack}>
+            返回上页
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

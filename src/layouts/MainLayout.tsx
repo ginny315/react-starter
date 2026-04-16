@@ -168,7 +168,7 @@ const MainLayout: React.FC = () => {
               />
             </div>
           </Sider>
-          <Layout className={styles.content}>
+          <Layout className={collapsed ? `${styles.content} ${styles.contentCollapsed}` : styles.content}>
             <Content
               style={{
                 padding: '24px',

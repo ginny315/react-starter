@@ -281,6 +281,55 @@
   color: var(--color-primary);
 }
 
+/* 设置对话框 */
+.settings-dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(74, 74, 74, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.settings-dialog.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.settings-dialog-content {
+  background: var(--color-bg-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  max-width: 500px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border-light);
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.settings-dialog.visible .settings-dialog-content {
+  transform: scale(1);
+}
+
+.settings-dialog-content h3 {
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+}
+
+.settings-dialog-content p {
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text-secondary);
+}
+
 /* 响应式 */
 @media (max-width: 768px) {
   .chat-sidebar {
@@ -302,5 +351,10 @@
 
   .chat-input-area {
     padding: 12px;
+  }
+
+  .settings-dialog-content {
+    padding: var(--spacing-lg);
+    max-width: 95%;
   }
 }

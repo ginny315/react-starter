@@ -8,6 +8,7 @@ import {
   Space,
   Card,
   Modal,
+  Form,
   message,
   Popconfirm,
   Tooltip,
@@ -23,6 +24,7 @@ import {
   Filter,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { taskService } from '@/services/task-service';
 import './TaskManagementPage.css';
 
 const { Search: SearchInput } = Input;
@@ -59,6 +61,8 @@ export default function TaskManagementPage() {
   const [pageSize, setPageSize] = useState(10);
   const [filters, setFilters] = useState<TaskFilter>({});
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+  const [editModalVisible, setEditModalVisible] = useState(false);
 
   useEffect(() => {
     loadTasks();
@@ -67,73 +71,18 @@ export default function TaskManagementPage() {
   const loadTasks = async () => {
     setLoading(true);
     try {
-      // TODO: 调用真实API
-      // const { data } = await taskService.list({
-      //   page: currentPage,
-      //   page_size: pageSize,
-      //   ...filters,
-      // });
-      // setTasks(data.data);
-      // setTotal(data.total);
-
-      // 临时使用模拟数据
-      const mockTasks: Task[] = [
-        {
-          id: '1',
-          name: '分子性质预测任务',
-          description: '预测1000个分子的ADMET性质',
-          status: 'completed',
-          type: 'prediction',
-          priority: 'high',
-          progress: 100,
-          created_by: 'user1',
-          created_at: '2026-04-15T10:00:00Z',
-          updated_at: '2026-04-15T12:00:00Z',
-          completed_at: '2026-04-15T12:00:00Z',
-        },
-        {
-          id: '2',
-          name: '知识库文档处理',
-          description: '处理并分块500篇科学文献',
-          status: 'running',
-          type: 'knowledge',
-          priority: 'medium',
-          progress: 65,
-          created_by: 'user1',
-          created_at: '2026-04-16T08:00:00Z',
-          updated_at: '2026-04-16T10:30:00Z',
-        },
-        {
-          id: '3',
-          name: '模型训练任务',
-          description: '训练新的分子生成模型',
-          status: 'pending',
-          type: 'training',
-          priority: 'urgent',
-          progress: 0,
-          created_by: 'user2',
-          created_at: '2026-04-16T09:00:00Z',
-          updated_at: '2026-04-16T09:00:00Z',
-        },
-        {
-          id: '4',
-          name: '数据集更新',
-          description: '更新化合物数据库',
-          status: 'failed',
-          type: 'data',
-          priority: 'low',
-          progress: 45,
-          created_by: 'user1',
-          created_at: '2026-04-14T14:00:00Z',
-          updated_at: '2026-04-14T16:00:00Z',
-          error: '数据库连接超时',
-        },
-      ];
-
-      setTasks(mockTasks);
-      setTotal(mockTasks.length);
+      const { data, total } = await taskService.list({
+        page: currentPage,
+        page_size: pageSize,
+        ...filters,
+      });
+      setTasks(data);
+      setTotal(total);
     } catch (error: any) {
+      console.error('Failed to load tasks:', error);
       message.error(error.message || '加载任务列表失败');
+      setTasks([]);
+      setTotal(0);
     } finally {
       setLoading(false);
     }
@@ -141,12 +90,11 @@ export default function TaskManagementPage() {
 
   const handleDelete = async (id: string) => {
     try {
-      // TODO: 调用真实API
-      // await taskService.delete([id]);
-
+      await taskService.delete([id]);
       setTasks((prev) => prev.filter((t) => t.id !== id));
       message.success('删除成功');
     } catch (error: any) {
+      console.error('Failed to delete task:', error);
       message.error(error.message || '删除失败');
     }
   };
@@ -158,19 +106,44 @@ export default function TaskManagementPage() {
     }
 
     try {
-      // TODO: 调用真实API
-      // await taskService.delete(selectedRowKeys as string[]);
-
+      await taskService.delete(selectedRowKeys as string[]);
       setTasks((prev) => prev.filter((t) => !selectedRowKeys.includes(t.id)));
       setSelectedRowKeys([]);
       message.success('批量删除成功');
     } catch (error: any) {
+      console.error('Failed to batch delete tasks:', error);
       message.error(error.message || '批量删除失败');
     }
   };
 
   const handleView = (id: string) => {
     navigate(`/task-management/ts-detail/${id}`);
+  };
+
+  const handleEdit = (task: Task) => {
+    setEditingTask(task);
+    setEditModalVisible(true);
+  };
+
+  const handleEditSubmit = async (values: any) => {
+    if (!editingTask) return;
+
+    try {
+      const updated = await taskService.update({
+        id: editingTask.id,
+        ...values,
+      });
+
+      setTasks((prev) =>
+        prev.map((t) => (t.id === updated.id ? updated : t))
+      );
+      message.success('更新成功');
+      setEditModalVisible(false);
+      setEditingTask(null);
+    } catch (error: any) {
+      console.error('Failed to update task:', error);
+      message.error(error.message || '更新失败');
+    }
   };
 
   const getStatusColor = (status: Task['status']) => {
@@ -303,10 +276,7 @@ export default function TaskManagementPage() {
             <Button
               type="text"
               icon={<Edit size={16} />}
-              onClick={() => {
-                // TODO: 实现编辑功能
-                message.info('编辑功能待实现');
-              }}
+              onClick={() => handleEdit(record)}
             />
           </Tooltip>
           <Popconfirm
@@ -419,6 +389,59 @@ export default function TaskManagementPage() {
           }}
         />
       </Card>
+
+      {/* 编辑任务对话框 */}
+      <Modal
+        title="编辑任务"
+        open={editModalVisible}
+        onCancel={() => {
+          setEditModalVisible(false);
+          setEditingTask(null);
+        }}
+        footer={null}
+      >
+        {editingTask && (
+          <Form
+            layout="vertical"
+            onFinish={handleEditSubmit}
+            initialValues={{
+              name: editingTask.name,
+              description: editingTask.description,
+              priority: editingTask.priority,
+            }}
+          >
+            <Form.Item label="任务名称" name="name" rules={[{ required: true }]}>
+              <Input />
+            </Form.Item>
+            <Form.Item label="任务描述" name="description">
+              <Input.TextArea rows={4} />
+            </Form.Item>
+            <Form.Item label="优先级" name="priority" rules={[{ required: true }]}>
+              <Select>
+                <Option value="low">低</Option>
+                <Option value="medium">中</Option>
+                <Option value="high">高</Option>
+                <Option value="urgent">紧急</Option>
+              </Select>
+            </Form.Item>
+            <Form.Item>
+              <Space>
+                <Button type="primary" htmlType="submit">
+                  保存
+                </Button>
+                <Button
+                  onClick={() => {
+                    setEditModalVisible(false);
+                    setEditingTask(null);
+                  }}
+                >
+                  取消
+                </Button>
+              </Space>
+            </Form.Item>
+          </Form>
+        )}
+      </Modal>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Card, Radio, Space, Typography } from 'antd';
+import { Card, Radio, Space, Typography, message } from 'antd';
 import './LocalePage.css';
 
 const { Title, Text } = Typography;
@@ -13,10 +13,22 @@ const LocalePage = () => {
 
   const handleLocaleChange = (e: any) => {
     const locale = e.target.value;
-    // TODO: 实现语言切换逻辑
-    console.log('Switch locale to:', locale);
-    localStorage.setItem('locale', locale);
-    // 这里应该触发页面刷新或重新渲染
+
+    try {
+      // 保存语言设置到 localStorage
+      localStorage.setItem('locale', locale);
+
+      // 显示成功消息
+      message.success('语言设置已更新，页面将重新加载');
+
+      // 延迟刷新页面以显示消息
+      setTimeout(() => {
+        window.location.reload();
+      }, 500);
+    } catch (error) {
+      console.error('Failed to change locale:', error);
+      message.error('语言切换失败');
+    }
   };
 
   const currentLocale = localStorage.getItem('locale') || 'zh-CN';

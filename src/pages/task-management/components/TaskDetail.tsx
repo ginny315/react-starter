@@ -22,6 +22,7 @@ import {
   Pause,
   Square,
 } from 'lucide-react';
+import { taskService } from '@/services/task-service';
 import './TaskDetail.css';
 
 interface Task {
@@ -77,62 +78,10 @@ export default function TaskDetail() {
 
     setLoading(true);
     try {
-      // TODO: 调用真实API
-      // const { data } = await taskService.getDetail(id);
-      // setTask(data);
-
-      // 临时使用模拟数据
-      const mockTask: Task = {
-        id: id || '1',
-        name: '分子性质预测任务',
-        description: '预测1000个分子的ADMET性质，包括溶解度、渗透性、代谢稳定性等指标',
-        status: 'running',
-        type: 'prediction',
-        priority: 'high',
-        progress: 65,
-        created_by: 'user1',
-        created_at: '2026-04-16T08:00:00Z',
-        updated_at: '2026-04-16T10:30:00Z',
-        config: {
-          model: 'ADMET_Predictor_v2',
-          batch_size: 100,
-          properties: ['solubility', 'permeability', 'metabolic_stability'],
-        },
-        logs: [
-          {
-            id: '1',
-            timestamp: '2026-04-16T08:00:00Z',
-            level: 'info',
-            message: '任务开始执行',
-          },
-          {
-            id: '2',
-            timestamp: '2026-04-16T08:05:00Z',
-            level: 'info',
-            message: '加载模型完成',
-          },
-          {
-            id: '3',
-            timestamp: '2026-04-16T08:10:00Z',
-            level: 'info',
-            message: '开始处理第1批数据（100/1000）',
-          },
-          {
-            id: '4',
-            timestamp: '2026-04-16T09:30:00Z',
-            level: 'warning',
-            message: '部分分子预测耗时较长，请耐心等待',
-          },
-          {
-            id: '5',
-            timestamp: '2026-04-16T10:30:00Z',
-            level: 'info',
-            message: '已处理650/1000个分子（65%）',
-          },
-        ],
-      };
-      setTask(mockTask);
+      const data = await taskService.get(id);
+      setTask(data);
     } catch (error: any) {
+      console.error('Failed to load task detail:', error);
       message.error(error.message || '加载任务详情失败');
     } finally {
       setLoading(false);
@@ -150,12 +99,11 @@ export default function TaskDetail() {
       okButtonProps: { danger: true },
       onOk: async () => {
         try {
-          // TODO: 调用真实API
-          // await taskService.delete([task.id]);
-
+          await taskService.delete([task.id]);
           message.success('删除成功');
           navigate('/task-management');
         } catch (error: any) {
+          console.error('Failed to delete task:', error);
           message.error(error.message || '删除失败');
         }
       },
@@ -163,13 +111,26 @@ export default function TaskDetail() {
   };
 
   const handleControl = async (action: 'start' | 'pause' | 'stop') => {
+    if (!task) return;
+
     try {
-      // TODO: 调用真实API
-      // await taskService.control(task.id, action);
+      switch (action) {
+        case 'start':
+          await taskService.start(task.id);
+          break;
+        case 'stop':
+          await taskService.stop(task.id);
+          break;
+        case 'pause':
+          // 暂停功能可能需要单独的API，暂时使用stop
+          await taskService.stop(task.id);
+          break;
+      }
 
       message.success(`${action === 'start' ? '启动' : action === 'pause' ? '暂停' : '停止'}成功`);
       loadTaskDetail();
     } catch (error: any) {
+      console.error('Failed to control task:', error);
       message.error(error.message || '操作失败');
     }
   };

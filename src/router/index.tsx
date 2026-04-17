@@ -16,6 +16,7 @@ const ChatPage = lazy(() => import('@/pages/chat/ChatPage'));
 
 // 数据分析页面
 const AnalysisPage = lazy(() => import('@/pages/analysis/AnalysisPage'));
+const AnalysisPage2 = lazy(() => import('@/pages/analysis2/AnalysisPage2'));
 const DebugTestPage = lazy(() => import('@/pages/analysis/debug-test'));
 
 // 系统管理页面
@@ -87,6 +88,10 @@ const router = createBrowserRouter([
       {
         path: 'analysis',
         element: <AnalysisPage />,
+      },
+      {
+        path: 'analysis2',
+        element: <AnalysisPage2 />,
       },
       {
         path: 'analysis-debug',

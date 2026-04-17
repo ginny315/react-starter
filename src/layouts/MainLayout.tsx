@@ -24,7 +24,6 @@ const MainLayout: React.FC = () => {
         loadIcon('CalendarOutlined'),
         loadIcon('FolderOutlined'),
         loadIcon('LaptopOutlined'),
-        loadIcon('UserOutlined'),
       ]);
 
       const [
@@ -35,7 +34,6 @@ const MainLayout: React.FC = () => {
         CalendarIcon,
         FolderIcon,
         LaptopIcon,
-        UserIcon,
       ] = icons;
 
       setMenuItems([
@@ -87,12 +85,6 @@ const MainLayout: React.FC = () => {
             { key: '/sys-manage/vc-templates', label: '虚拟筛选模板', path: '/sys-manage/vc-templates' },
             { key: '/sys-manage/log', label: '操作日志', path: '/log' },
           ],
-        },
-        {
-          key: '/user-setting',
-          icon: React.createElement(UserIcon),
-          label: '用户设置',
-          path: '/user-setting',
         },
       ]);
     };

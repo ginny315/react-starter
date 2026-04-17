@@ -28,14 +28,13 @@ const Header: React.FC<HeaderProps> = ({
 
   useEffect(() => {
     const loadIcons = async () => {
-      const [MenuIcon, UserIcon, LogoutIcon, SettingIcon, BellIcon, SearchIcon] =
+      const [MenuIcon, UserIcon, LogoutIcon, SettingIcon, BellIcon] =
         await Promise.all([
           loadIcon('MenuOutlined'),
           loadIcon('UserOutlined'),
           loadIcon('LogoutOutlined'),
           loadIcon('SettingOutlined'),
           loadIcon('BellOutlined'),
-          loadIcon('SearchOutlined'),
         ]);
 
       setIcons({
@@ -44,7 +43,6 @@ const Header: React.FC<HeaderProps> = ({
         LogoutIcon,
         SettingIcon,
         BellIcon,
-        SearchIcon,
       });
     };
 
@@ -99,16 +97,9 @@ const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
-      {/* 中间 - 搜索栏 */}
+      {/* 中间 - 留空或可以放其他内容 */}
       <div className="header-center">
-        <div className="header-search">
-          {icons.SearchIcon && <icons.SearchIcon className="search-icon" />}
-          <input
-            type="text"
-            placeholder="搜索..."
-            className="search-input"
-          />
-        </div>
+        {/* 搜索框已移除 */}
       </div>
 
       {/* 右侧 */}

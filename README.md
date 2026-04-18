@@ -81,6 +81,55 @@ export const DEFAULT_AUTH_CONFIG: AuthConfig = {
 
 ---
 
+## 🌍 国际化 (i18n)
+
+项目内置完整的国际化解决方案，支持中英文双语切换：
+
+### 快速使用
+
+```tsx
+import { useTranslate } from '@/hooks/common-hooks';
+
+function MyComponent() {
+  const { t } = useTranslate();
+
+  return (
+    <div>
+      <h1>{t('app.title')}</h1>
+      <p>{t('common.loading')}</p>
+    </div>
+  );
+}
+```
+
+### 语言切换
+
+#### 使用语言切换器组件
+
+```tsx
+import LanguageSwitcher from '@/components/language-switcher';
+
+<LanguageSwitcher />
+```
+
+#### 编程式切换
+
+```tsx
+const { changeLanguage } = useTranslate();
+await changeLanguage('en-US');
+```
+
+### 支持的语言
+
+- 🇨🇳 简体中文 (zh-CN)
+- 🇺🇸 English (en-US)
+
+### 详细文档
+
+查看完整的国际化使用指南：[I18N_GUIDE.md](I18N_GUIDE.md)
+
+---
+
 ## 🎨 主题色系统
 
 项目应用了优雅的主题色配置：
@@ -133,6 +182,7 @@ src/
 
 - ✅ **可配置登录系统** - 支持 Mock/Logto 两种方式
 - ✅ **权限管理系统** - 基于角色的权限控制
+- ✅ **国际化支持** - 支持中英文双语切换
 - ✅ **操作日志功能** - 完整的日志记录和查询
 - ✅ **响应式设计** - 适配各种屏幕尺寸
 - ✅ **主题色系统** - 统一的视觉风格

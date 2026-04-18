@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Card, Row, Col, Statistic, Typography, Timeline, Progress, List, Tag } from 'antd';
 import { COLORS } from '@/utils/theme';
 import { loadIcon } from '@/utils/icon-loader';
+import { useTranslate } from '@/hooks/common-hooks';
 import './DashboardPage.css';
 
 const { Title } = Typography;
 
 const DashboardPage: React.FC = () => {
+  const { t } = useTranslate();
   const [icons, setIcons] = useState<any>({});
 
   useEffect(() => {
@@ -41,10 +43,10 @@ const DashboardPage: React.FC = () => {
   ];
 
   const systemStatus = [
-    { name: 'CPU 使用率', value: 45, status: 'normal' },
-    { name: '内存使用率', value: 68, status: 'normal' },
-    { name: '磁盘空间', value: 82, status: 'warning' },
-    { name: 'API 响应时间', value: 120, unit: 'ms', status: 'good' },
+    { name: t('dashboard.cpuUsage'), value: 45, status: 'normal' },
+    { name: t('dashboard.memoryUsage'), value: 68, status: 'normal' },
+    { name: t('dashboard.diskSpace'), value: 82, status: 'warning' },
+    { name: t('dashboard.apiResponseTime'), value: 120, unit: 'ms', status: 'good' },
   ];
 
   const getStatusColor = (status: string) => {
@@ -72,10 +74,10 @@ const DashboardPage: React.FC = () => {
     <div className="dashboard-page">
       <div className="page-header">
         <Title level={2} className="page-title">
-          仪表盘
+          {t('dashboard.title')}
         </Title>
         <p className="page-subtitle">
-          欢迎回来，这是您的系统概览
+          {t('dashboard.welcomeBack')}
         </p>
       </div>
 
@@ -88,13 +90,13 @@ const DashboardPage: React.FC = () => {
             </div>
             <div className="stat-content">
               <Statistic
-                title="总用户数"
+                title={t('dashboard.totalUsers')}
                 value={1128}
                 valueStyle={{ color: COLORS.morandiBlue }}
               />
               <div className="stat-trend up">
                 <span>+12%</span>
-                <span className="trend-label">较上周</span>
+                <span className="trend-label">{t('dashboard.lastWeek')}</span>
               </div>
             </div>
           </Card>
@@ -106,13 +108,13 @@ const DashboardPage: React.FC = () => {
             </div>
             <div className="stat-content">
               <Statistic
-                title="文档数量"
+                title={t('dashboard.documentCount')}
                 value={93}
                 valueStyle={{ color: COLORS.morandiGreen }}
               />
               <div className="stat-trend up">
                 <span>+8%</span>
-                <span className="trend-label">较上周</span>
+                <span className="trend-label">{t('dashboard.lastWeek')}</span>
               </div>
             </div>
           </Card>
@@ -124,13 +126,13 @@ const DashboardPage: React.FC = () => {
             </div>
             <div className="stat-content">
               <Statistic
-                title="知识库"
+                title={t('dashboard.knowledgeBase')}
                 value={12}
                 valueStyle={{ color: COLORS.morandiPink }}
               />
               <div className="stat-trend">
-                <span>稳定</span>
-                <span className="trend-label">运行状态</span>
+                <span>{t('dashboard.stable')}</span>
+                <span className="trend-label">{t('dashboard.runningStatus')}</span>
               </div>
             </div>
           </Card>
@@ -142,13 +144,13 @@ const DashboardPage: React.FC = () => {
             </div>
             <div className="stat-content">
               <Statistic
-                title="活跃任务"
+                title={t('dashboard.activeTasks')}
                 value={7}
                 valueStyle={{ color: COLORS.morandiLavender }}
               />
               <div className="stat-trend up">
                 <span>+3</span>
-                <span className="trend-label">今日新增</span>
+                <span className="trend-label">{t('dashboard.todayNew')}</span>
               </div>
             </div>
           </Card>
@@ -160,7 +162,7 @@ const DashboardPage: React.FC = () => {
         {/* 最近活动 */}
         <Col xs={24} lg={12}>
           <Card
-            title="最近活动"
+            title={t('dashboard.recentActivity')}
             className="content-card"
             bordered={false}
           >
@@ -197,7 +199,7 @@ const DashboardPage: React.FC = () => {
         {/* 系统状态 */}
         <Col xs={24} lg={12}>
           <Card
-            title="系统状态"
+            title={t('dashboard.systemStatus')}
             className="content-card"
             bordered={false}
           >
@@ -207,8 +209,8 @@ const DashboardPage: React.FC = () => {
                   <div className="status-info">
                     <span className="status-name">{item.name}</span>
                     <Tag color={getStatusColor(item.status)}>
-                      {item.status === 'good' ? '良好' :
-                       item.status === 'warning' ? '警告' : '正常'}
+                      {item.status === 'good' ? t('dashboard.good') :
+                       item.status === 'warning' ? t('dashboard.warning') : t('dashboard.normal')}
                     </Tag>
                   </div>
                   <div className="status-value">
@@ -237,26 +239,26 @@ const DashboardPage: React.FC = () => {
       <Row gutter={[24, 24]} style={{ marginTop: 24 }}>
         <Col xs={24}>
           <Card
-            title="快速操作"
+            title={t('dashboard.quickActions')}
             className="content-card"
             bordered={false}
           >
             <div className="quick-actions">
               <button className="morandi-btn morandi-btn-primary">
                 {icons.DatabaseIcon && <icons.DatabaseIcon />}
-                创建知识库
+                {t('dashboard.createKnowledgeBase')}
               </button>
               <button className="morandi-btn morandi-btn-secondary">
                 {icons.FileTextIcon && <icons.FileTextIcon />}
-                上传文档
+                {t('dashboard.uploadDocument')}
               </button>
               <button className="morandi-btn morandi-btn-outline">
                 {icons.ThunderboltIcon && <icons.ThunderboltIcon />}
-                新建任务
+                {t('dashboard.newTask')}
               </button>
               <button className="morandi-btn morandi-btn-outline">
                 {icons.UserIcon && <icons.UserIcon />}
-                用户管理
+                {t('dashboard.userManagement')}
               </button>
             </div>
           </Card>

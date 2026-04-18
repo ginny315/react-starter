@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Layout, Typography, Dropdown, Space, Avatar, Badge, Tooltip } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
+import { useTranslate } from '@/hooks/common-hooks';
 import { COLORS } from '@/utils/theme';
 import { loadIcon } from '@/utils/icon-loader';
+import LanguageSwitcher from '@/components/language-switcher';
 import './Header.css';
 
 const { Header: AntHeader } = Layout;
@@ -22,6 +24,7 @@ const Header: React.FC<HeaderProps> = ({
   isMobile = false,
   onMobileMenuClick,
 }) => {
+  const { t } = useTranslate();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [icons, setIcons] = useState<any>({});
@@ -58,13 +61,13 @@ const Header: React.FC<HeaderProps> = ({
     {
       key: 'profile',
       icon: icons.UserIcon ? <icons.UserIcon /> : null,
-      label: '个人信息',
+      label: t('header.userInfo'),
       onClick: () => navigate('/user-setting/profile'),
     },
     {
       key: 'settings',
       icon: icons.SettingIcon ? <icons.SettingIcon /> : null,
-      label: '设置',
+      label: t('header.setting'),
       onClick: () => navigate('/user-setting/system'),
     },
     {
@@ -73,7 +76,7 @@ const Header: React.FC<HeaderProps> = ({
     {
       key: 'logout',
       icon: icons.LogoutIcon ? <icons.LogoutIcon /> : null,
-      label: '退出登录',
+      label: t('header.logout'),
       onClick: handleLogout,
     },
   ];
@@ -93,7 +96,7 @@ const Header: React.FC<HeaderProps> = ({
           {icons.MenuIcon && <icons.MenuIcon />}
         </button>
         <div className="header-title">
-          <h1>系统管理平台</h1>
+          <h1>{t('header.systemManagement')}</h1>
         </div>
       </div>
 
@@ -106,13 +109,16 @@ const Header: React.FC<HeaderProps> = ({
       <div className="header-right">
         <Space size="middle">
           {/* 通知 */}
-          <Tooltip title="通知">
+          <Tooltip title={t('dashboard.notification')}>
             <Badge count={5} size="small">
               <button className="header-icon-btn">
                 {icons.BellIcon && <icons.BellIcon />}
               </button>
             </Badge>
           </Tooltip>
+
+          {/* 语言切换器 */}
+          <LanguageSwitcher size="small" />
 
           {/* 用户下拉菜单 */}
           <Dropdown
@@ -127,7 +133,7 @@ const Header: React.FC<HeaderProps> = ({
                 className="user-avatar"
               />
               <span className="user-name">
-                {user?.username || '用户'}
+                {user?.username || t('header.user')}
               </span>
             </button>
           </Dropdown>

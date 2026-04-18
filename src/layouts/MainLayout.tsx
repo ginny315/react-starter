@@ -136,6 +136,7 @@ const MainLayout: React.FC = () => {
         <Layout>
           <Sider
             width={240}
+            collapsedWidth={64}
             theme="light"
             className={collapsed ? styles.siderCollapsed : styles.sider}
             style={{

@@ -7,7 +7,10 @@ import path from 'path'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
-    react(),
+    react({
+      // 开启 React Fast Refresh (HMR)
+      jsxImportSource: undefined, // 使用默认配置
+    }),
     basicSsl(), // 自动生成本地 HTTPS 证书
     visualizer({
       open: false,
@@ -42,6 +45,13 @@ export default defineConfig({
     port: 9222,
     host: true,
     // HTTPS 由 basicSsl 插件自动配置
+    strictPort: false, // 如果端口被占用，自动尝试下一个可用端口
+    hmr: true, // 开启热模块替换
+    watch: {
+      // 监听文件变化
+      usePolling: false, // 不使用轮询，使用原生文件系统监听
+      interval: 100, // 轮询间隔（如果使用轮询）
+    },
   },
   // 确保 config.js 被复制到 dist 目录
   publicDir: 'public',

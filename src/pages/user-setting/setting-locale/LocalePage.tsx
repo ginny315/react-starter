@@ -1,65 +1,49 @@
 import { Card, Radio, Space, Typography, message } from 'antd';
+import { useTranslation } from 'react-i18next';
+import { SUPPORTED_LANGUAGES } from '@/i18n/config';
+import type { SupportedLanguage } from '@/i18n/config';
 import './LocalePage.css';
 
 const { Title, Text } = Typography;
 
 const LocalePage = () => {
-  const locales = [
-    { code: 'zh-CN', name: '简体中文', flag: '🇨🇳' },
-    { code: 'en-US', name: 'English', flag: '🇺🇸' },
-    { code: 'ja-JP', name: '日本語', flag: '🇯🇵' },
-    { code: 'ko-KR', name: '한국어', flag: '🇰🇷' },
-  ];
+  const { t, i18n } = useTranslation();
+  const currentLanguage = (i18n.language || 'zh-CN') as SupportedLanguage;
 
-  const handleLocaleChange = (e: any) => {
-    const locale = e.target.value;
-
+  const handleLocaleChange = async (languageCode: SupportedLanguage) => {
     try {
-      // 保存语言设置到 localStorage
-      localStorage.setItem('locale', locale);
-
-      // 显示成功消息
-      message.success('语言设置已更新，页面将重新加载');
-
-      // 延迟刷新页面以显示消息
-      setTimeout(() => {
-        window.location.reload();
-      }, 500);
+      await i18n.changeLanguage(languageCode);
+      message.success(t('message.operationSuccess'));
     } catch (error) {
       console.error('Failed to change locale:', error);
-      message.error('语言切换失败');
+      message.error(t('message.operationFailed'));
     }
   };
 
-  const currentLocale = localStorage.getItem('locale') || 'zh-CN';
-
   return (
-    <Card title="语言设置" className="locale-page-card">
+    <Card title={t('settings.language')} className="locale-page-card">
       <div className="locale-content">
         <div className="locale-header">
-          <Title level={4}>选择界面语言</Title>
-          <Text type="secondary">选择您希望使用的界面语言</Text>
+          <Title level={4}>{t('settings.selectLanguage')}</Title>
+          <Text type="secondary">{t('settings.currentLanguage')}: {SUPPORTED_LANGUAGES[currentLanguage]?.name}</Text>
         </div>
 
-        <Radio.Group
-          value={currentLocale}
-          onChange={handleLocaleChange}
-          className="locale-options"
-        >
-          {locales.map((locale) => (
+        <Space direction="vertical" className="locale-options">
+          {Object.entries(SUPPORTED_LANGUAGES).map(([code, config]) => (
             <Radio
-              key={locale.code}
-              value={locale.code}
+              key={code}
+              checked={currentLanguage === code}
+              onChange={() => handleLocaleChange(code as SupportedLanguage)}
               className="locale-option"
             >
               <div className="locale-option-wrapper">
-                <span className="locale-flag">{locale.flag}</span>
-                <span className="locale-name">{locale.name}</span>
-                <span className="locale-code">{locale.code}</span>
+                <span className="locale-flag">{config.flag}</span>
+                <span className="locale-name">{config.name}</span>
+                <span className="locale-code">{code}</span>
               </div>
             </Radio>
           ))}
-        </Radio.Group>
+        </Space>
       </div>
     </Card>
   );

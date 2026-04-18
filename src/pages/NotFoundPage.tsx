@@ -1,11 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslate } from '@/hooks/common-hooks';
 import { loadIcon } from '@/utils/icon-loader';
 import './errorPages.css';
 
 interface NotFoundPageProps {}
 
 const NotFoundPage: React.FC<NotFoundPageProps> = () => {
+  const { t } = useTranslate();
   const navigate = useNavigate();
   const [SearchIcon, setSearchIcon] = React.useState<any>(null);
 
@@ -34,16 +36,16 @@ const NotFoundPage: React.FC<NotFoundPageProps> = () => {
           </div>
         )}
         <div className="errorCode">404</div>
-        <h1 className="errorTitle">页面未找到</h1>
+        <h1 className="errorTitle">{t('error.pageNotFound')}</h1>
         <p className="errorDescription">
-          抱歉，您访问的页面不存在或已被移除。请检查URL是否正确，或返回首页继续浏览。
+          {t('error.pageNotFoundDesc')}
         </p>
         <div className="errorActions">
           <button className="errorButton errorButtonPrimary" onClick={handleBackHome}>
-            返回首页
+            {t('error.backToHome')}
           </button>
           <button className="errorButton errorButtonSecondary" onClick={handleGoBack}>
-            返回上页
+            {t('error.backToPrevious')}
           </button>
         </div>
       </div>

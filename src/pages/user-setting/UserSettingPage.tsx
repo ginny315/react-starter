@@ -11,11 +11,13 @@ import {
   PhoneOutlined,
 } from '@ant-design/icons';
 import { useEffect } from 'react';
+import { useTranslate } from '@/hooks/common-hooks';
 import './UserSettingPage.css';
 
 const { Title } = Typography;
 
 const UserSettingPage = () => {
+  const { t } = useTranslate();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -23,42 +25,42 @@ const UserSettingPage = () => {
     {
       key: '/user-setting/profile',
       icon: <UserOutlined />,
-      label: '个人资料',
+      label: t('userSetting.profile'),
     },
     {
       key: '/user-setting/locale',
       icon: <GlobalOutlined />,
-      label: '语言设置',
+      label: t('userSetting.locale'),
     },
     {
       key: '/user-setting/password',
       icon: <LockOutlined />,
-      label: '修改密码',
+      label: t('userSetting.password'),
     },
     {
       key: '/user-setting/team',
       icon: <TeamOutlined />,
-      label: '团队管理',
+      label: t('userSetting.team'),
     },
     {
       key: '/user-setting/system',
       icon: <SettingOutlined />,
-      label: '系统设置',
+      label: t('userSetting.system'),
     },
     {
       key: '/user-setting/api',
       icon: <ApiOutlined />,
-      label: 'API密钥',
+      label: t('userSetting.apiKey'),
     },
     {
       key: '/user-setting/email',
       icon: <MailOutlined />,
-      label: '邮箱设置',
+      label: t('userSetting.email'),
     },
     {
       key: '/user-setting/phone',
       icon: <PhoneOutlined />,
-      label: '手机设置',
+      label: t('userSetting.phone'),
     },
   ];
 
@@ -79,7 +81,7 @@ const UserSettingPage = () => {
   return (
     <div className="user-setting-page">
       <Title level={2} className="user-setting-title">
-        用户设置
+        {t('userSetting.title')}
       </Title>
 
       <div className="user-setting-layout">

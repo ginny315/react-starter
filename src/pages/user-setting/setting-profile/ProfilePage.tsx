@@ -2,10 +2,12 @@ import { Card, Form, Input, Button, Avatar, Upload, message } from 'antd';
 import { UserOutlined, UploadOutlined } from '@ant-design/icons';
 import { useState } from 'react';
 import { useFetchUserInfo, useUpdateUserInfo, useUpdateAvatar } from '@/hooks/user-setting-hooks';
+import { useTranslate } from '@/hooks/common-hooks';
 import type { UploadChangeParam } from 'antd/es/upload';
 import './ProfilePage.css';
 
 const ProfilePage = () => {
+  const { t } = useTranslate();
   const { data: userInfo, isLoading } = useFetchUserInfo();
   const updateUserInfo = useUpdateUserInfo();
   const updateAvatar = useUpdateAvatar();
@@ -25,11 +27,11 @@ const ProfilePage = () => {
   };
 
   if (isLoading) {
-    return <div>加载中...</div>;
+    return <div>{t('profile.loading')}</div>;
   }
 
   return (
-    <Card title="个人资料" className="profile-page-card">
+    <Card title={t('profile.title')} className="profile-page-card">
       <div className="profile-content">
         {/* 头像区域 */}
         <div className="profile-avatar-section">
@@ -40,10 +42,10 @@ const ProfilePage = () => {
               beforeUpload={() => false} // 阻止自动上传
               onChange={handleAvatarChange}
             >
-              <Button icon={<UploadOutlined />} className="profile-upload-btn">更换头像</Button>
+              <Button icon={<UploadOutlined />} className="profile-upload-btn">{t('profile.changeAvatar')}</Button>
             </Upload>
             <div className="profile-avatar-hint">
-              支持 JPG、PNG 格式，大小不超过 2MB
+              {t('profile.avatarHint')}
             </div>
           </div>
         </div>
@@ -58,14 +60,14 @@ const ProfilePage = () => {
         >
           <Form.Item
             name="username"
-            label="用户名"
-            rules={[{ required: true, message: '请输入用户名' }]}
+            label={t('profile.username')}
+            rules={[{ required: true, message: t('auth.enterUsername') }]}
           >
-            <Input placeholder="请输入用户名" />
+            <Input placeholder={t('profile.username')} />
           </Form.Item>
 
-          <Form.Item name="email" label="邮箱">
-            <Input disabled placeholder="邮箱" />
+          <Form.Item name="email" label={t('profile.email')}>
+            <Input disabled placeholder={t('profile.email')} />
           </Form.Item>
 
           <Form.Item>
@@ -75,7 +77,7 @@ const ProfilePage = () => {
               loading={updateUserInfo.isPending}
               className="profile-submit-btn"
             >
-              保存更改
+              {t('common.save')}
             </Button>
           </Form.Item>
         </Form>

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Form, Input, Button, Card, Typography, Tabs, message, Checkbox, Spin } from 'antd';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
+import { useTranslate } from '@/hooks/common-hooks';
 import { COLORS } from '@/utils/theme';
 import { loadIcon } from '@/utils/icon-loader';
 import { DEFAULT_AUTH_CONFIG } from '@/config/auth-config';
@@ -10,6 +11,7 @@ const { Title, Text, Paragraph } = Typography;
 const { TabPane } = Tabs;
 
 const LoginPage: React.FC = () => {
+  const { t } = useTranslate();
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
@@ -62,10 +64,10 @@ const LoginPage: React.FC = () => {
     try {
       setLoading(true);
       await new Promise(resolve => setTimeout(resolve, 1000));
-      message.success('注册成功,请登录');
+      message.success(t('auth.registerSuccess'));
       setActiveTab('login');
     } catch (error) {
-      message.error('注册失败');
+      message.error(t('auth.registerFailed'));
     } finally {
       setLoading(false);
     }
@@ -83,9 +85,9 @@ const LoginPage: React.FC = () => {
         flexDirection: 'column',
         gap: '16px'
       }}>
-        <Spin size="large" description="正在跳转到登录页面..." />
+        <Spin size="large" description={t('auth.redirectToLogin')} />
         <p style={{ color: COLORS.textSecondary, marginTop: '16px' }}>
-          正在跳转到 Logto 登录页面...
+          {t('auth.redirectToLogto')}
         </p>
       </div>
     );
@@ -187,9 +189,9 @@ const LoginPage: React.FC = () => {
             {LoginIcon && <LoginIcon style={{ fontSize: 32, color: '#fff' }} />}
           </div>
           <Title level={2} style={titleStyle}>
-            欢迎回来
+            {t('auth.loginTitle')}
           </Title>
-          <Text style={subtitleStyle}>登录到您的账户</Text>
+          <Text style={subtitleStyle}>{t('auth.loginSubtitle')}</Text>
         </div>
 
         <Tabs
@@ -198,7 +200,7 @@ const LoginPage: React.FC = () => {
           centered
           style={{ marginBottom: '24px' }}
         >
-          <TabPane tab="登录" key="login">
+          <TabPane tab={t('auth.login')} key="login">
             <Form
               name="login"
               onFinish={onLoginFinish}
@@ -207,22 +209,22 @@ const LoginPage: React.FC = () => {
             >
               <Form.Item
                 name="username"
-                rules={[{ required: true, message: '请输入用户名' }]}
+                rules={[{ required: true, message: t('auth.enterUsername') }]}
               >
                 <Input
                   prefix={UserIcon ? <UserIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder="用户名"
+                  placeholder={t('auth.username')}
                   size="large"
                 />
               </Form.Item>
 
               <Form.Item
                 name="password"
-                rules={[{ required: true, message: '请输入密码' }]}
+                rules={[{ required: true, message: t('auth.enterPassword') }]}
               >
                 <Input.Password
                   prefix={LockIcon ? <LockIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder="密码"
+                  placeholder={t('auth.password')}
                   size="large"
                 />
               </Form.Item>
@@ -234,14 +236,14 @@ const LoginPage: React.FC = () => {
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
                     >
-                      记住我
+                      {t('auth.rememberMe')}
                     </Checkbox>
                   </Form.Item>
                   <a
                     href="#"
                     style={linkStyle}
                   >
-                    忘记密码?
+                    {t('auth.forgotPassword')}
                   </a>
                 </div>
               </Form.Item>
@@ -255,13 +257,13 @@ const LoginPage: React.FC = () => {
                   size="large"
                   style={buttonStyle}
                 >
-                  登录
+                  {t('auth.login')}
                 </Button>
               </Form.Item>
             </Form>
           </TabPane>
 
-          <TabPane tab="注册" key="register">
+          <TabPane tab={t('auth.registerTab')} key="register">
             <Form
               name="register"
               onFinish={onRegisterFinish}
@@ -269,11 +271,11 @@ const LoginPage: React.FC = () => {
             >
               <Form.Item
                 name="username"
-                rules={[{ required: true, message: '请输入用户名' }]}
+                rules={[{ required: true, message: t('auth.enterUsername') }]}
               >
                 <Input
                   prefix={UserIcon ? <UserIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder="用户名"
+                  placeholder={t('auth.username')}
                   size="large"
                 />
               </Form.Item>
@@ -281,13 +283,13 @@ const LoginPage: React.FC = () => {
               <Form.Item
                 name="email"
                 rules={[
-                  { required: true, message: '请输入邮箱' },
-                  { type: 'email', message: '请输入有效的邮箱地址' },
+                  { required: true, message: t('auth.enterEmail') },
+                  { type: 'email', message: t('auth.enterValidEmail') },
                 ]}
               >
                 <Input
                   prefix={UserIcon ? <UserIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder="邮箱"
+                  placeholder={t('auth.email')}
                   size="large"
                 />
               </Form.Item>
@@ -295,13 +297,13 @@ const LoginPage: React.FC = () => {
               <Form.Item
                 name="password"
                 rules={[
-                  { required: true, message: '请输入密码' },
-                  { min: 6, message: '密码至少6位' },
+                  { required: true, message: t('auth.enterPassword') },
+                  { min: 6, message: t('auth.passwordMinLength') },
                 ]}
               >
                 <Input.Password
                   prefix={LockIcon ? <LockIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder="密码"
+                  placeholder={t('auth.password')}
                   size="large"
                 />
               </Form.Item>
@@ -310,20 +312,20 @@ const LoginPage: React.FC = () => {
                 name="confirmPassword"
                 dependencies={['password']}
                 rules={[
-                  { required: true, message: '请确认密码' },
+                  { required: true, message: t('auth.enterConfirmPassword') },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
                       if (!value || getFieldValue('password') === value) {
                         return Promise.resolve();
                       }
-                      return Promise.reject(new Error('两次输入的密码不一致'));
+                      return Promise.reject(new Error(t('auth.passwordMismatch')));
                     },
                   }),
                 ]}
               >
                 <Input.Password
                   prefix={LockIcon ? <LockIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder="确认密码"
+                  placeholder={t('auth.confirmPassword')}
                   size="large"
                 />
               </Form.Item>
@@ -337,7 +339,7 @@ const LoginPage: React.FC = () => {
                   size="large"
                   style={buttonStyle}
                 >
-                  注册
+                  {t('auth.registerTab')}
                 </Button>
               </Form.Item>
             </Form>
@@ -346,10 +348,10 @@ const LoginPage: React.FC = () => {
 
         <div style={footerStyle}>
           <Paragraph style={footerTextStyle}>
-            演示账户: admin / 123456
+            {t('auth.demoAccount')}: {t('auth.demoAccountInfo')}
           </Paragraph>
           <Paragraph style={{...footerTextStyle, marginTop: 8}}>
-            或: user / 123456
+            {t('auth.or')}: user / 123456
           </Paragraph>
         </div>
       </Card>

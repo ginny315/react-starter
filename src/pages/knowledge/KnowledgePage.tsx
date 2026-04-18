@@ -3,10 +3,12 @@ import { PlusOutlined, SearchOutlined, DeleteOutlined, EditOutlined, InboxOutlin
 import { useState } from 'react';
 import { useFetchKnowledgeList, useDeleteKnowledge, useCreateKnowledge } from '@/hooks/knowledge-hooks';
 import { useNavigate } from 'react-router-dom';
+import { useTranslate } from '@/hooks/common-hooks';
 import { COLORS, SPACING } from '@/utils/theme';
 import './KnowledgePage.css';
 
 const KnowledgePage = () => {
+  const { t } = useTranslate();
   const navigate = useNavigate();
   const [searchKeyword, setSearchKeyword] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -27,8 +29,8 @@ const KnowledgePage = () => {
 
   const handleDelete = (ids: string[]) => {
     Modal.confirm({
-      title: '确认删除',
-      content: `确定要删除这 ${ids.length} 个知识库吗？`,
+      title: t('knowledge.confirmDelete'),
+      content: t('knowledge.confirmDeleteContent', { count: ids.length }),
       onOk: () => {
         deleteKnowledge.mutate(ids);
       },
@@ -43,7 +45,7 @@ const KnowledgePage = () => {
     form.validateFields().then((values) => {
       createKnowledge.mutate(values, {
         onSuccess: (data) => {
-          message.success('创建成功');
+          message.success(t('knowledge.createSuccess'));
           setIsModalVisible(false);
           form.resetFields();
           navigate(`/knowledge/${data.id}`);
@@ -54,9 +56,9 @@ const KnowledgePage = () => {
 
   const getPermissionTag = (permission: string) => {
     const map: Record<string, { text: string; color: string }> = {
-      owner: { text: '所有者', color: COLORS.morandiPink },
-      manage: { text: '管理', color: COLORS.morandiBeige },
-      use: { text: '使用', color: COLORS.morandiBlue },
+      owner: { text: t('knowledge.owner'), color: COLORS.morandiPink },
+      manage: { text: t('knowledge.manage'), color: COLORS.morandiBeige },
+      use: { text: t('knowledge.use'), color: COLORS.morandiBlue },
     };
     const { text, color } = map[permission] || { text: permission, color: COLORS.morandiSlate };
     return <Tag color={color}>{text}</Tag>;
@@ -67,18 +69,18 @@ const KnowledgePage = () => {
       {/* 页面头部 */}
       <div className="knowledge-header">
         <div className="knowledge-header-info">
-          <h1>知识库</h1>
-          <p>管理和配置您的知识库</p>
+          <h1>{t('knowledge.title')}</h1>
+          <p>{t('knowledge.myKnowledge')}</p>
         </div>
         <Button type="primary" icon={<PlusOutlined />} onClick={handleCreate}>
-          创建知识库
+          {t('knowledge.createKnowledge')}
         </Button>
       </div>
 
       {/* 搜索区域 */}
       <div className="knowledge-search">
         <Input.Search
-          placeholder="搜索知识库..."
+          placeholder={t('knowledge.searchPlaceholder')}
           allowClear
           enterButton={<SearchOutlined />}
           size="large"

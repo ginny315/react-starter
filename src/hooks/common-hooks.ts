@@ -1,16 +1,23 @@
 import { useState } from 'react';
 import { useSearchParams as useReactRouterSearchParams } from 'react-router-dom';
 import { message } from 'antd';
+import { useTranslation } from 'react-i18next';
 
-// Translation hook placeholder - will be replaced with i18next
-export function useTranslate(_namespace?: string) {
-  const t = (key: string, _params?: Record<string, any>) => {
-    // Placeholder for i18next
-    // TODO: Replace with actual i18next implementation
-    return key;
+// Translation hook using i18next
+export function useTranslate(namespace?: string) {
+  const { t, i18n } = useTranslation(namespace);
+
+  return {
+    t,
+    i18n,
+    currentLanguage: i18n.language as any,
+    changeLanguage: (lng: string) => {
+      return i18n.changeLanguage(lng).catch((err: Error) => {
+        console.error('Failed to change language:', err);
+        return Promise.reject(err);
+      });
+    },
   };
-
-  return { t };
 }
 
 // Hook for managing selected record state

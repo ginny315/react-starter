@@ -29,13 +29,28 @@
 }
 
 .siderCollapsed {
-  width: 80px !important;
+  width: 40px !important;
 }
 
 .menu {
   height: 100%;
   border-right: none;
   padding: var(--spacing-md) 0;
+}
+
+/* 收缩状态下的菜单样式 */
+.siderCollapsed .menu {
+  padding: var(--spacing-sm) 0;
+}
+
+.siderCollapsed .menuItem {
+  margin: 4px;
+  padding: 4px;
+  justify-content: center;
+}
+
+.siderCollapsed .menuItemLabel {
+  display: none;
 }
 
 .menuItem {
@@ -59,6 +74,15 @@
 
 .menuItemIcon {
   fontSize: var(--font-size-lg);
+  margin: 0;
+}
+
+/* 收缩状态下的图标样式 */
+.siderCollapsed .menuItemIcon {
+  fontSize: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .menuItemLabel {
@@ -75,7 +99,7 @@
 }
 
 .contentCollapsed {
-  margin-left: 80px;
+  margin-left: 40px;
 }
 
 .contentInner {

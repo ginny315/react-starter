@@ -1,64 +1,45 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
-import { lazy } from 'react';
 import AuthGuard from '@/components/AuthGuard';
 import MainLayout from '@/layouts/MainLayout';
 
-// 懒加载页面组件
-const DashboardPage = lazy(() => import('@/pages/DashboardPage'));
-const LogPage = lazy(() => import('@/pages/LogPage'));
-const LoginPage = lazy(() => import('@/pages/LoginPage'));
-const CallbackPage = lazy(() => import('@/pages/CallbackPage'));
-const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
-const ForbiddenPage = lazy(() => import('@/pages/ForbiddenPage'));
-
-// 聊天/对话页面
-const ChatPage = lazy(() => import('@/pages/chat/ChatPage'));
-
-// 数据分析页面
-const AnalysisPage = lazy(() => import('@/pages/analysis/AnalysisPage'));
-const AnalysisPage2 = lazy(() => import('@/pages/analysis2/AnalysisPage2'));
-const DebugTestPage = lazy(() => import('@/pages/analysis/debug-test'));
-
-// 系统管理页面
-const ModelSettingPage = lazy(() => import('@/pages/system-manage/model-setting/ModelSettingPage'));
-const OrganizationManagePage = lazy(() => import('@/pages/system-manage/organization-manage/OrganizationManagePage'));
-const FunLayerManagePage = lazy(() => import('@/pages/system-manage/fun-layer-manage/FunLayerManagePage'));
-const ModelVersionsPage = lazy(() => import('@/pages/system-manage/model-versions/ModelVersionsPage'));
-const VcTemplatesPage = lazy(() => import('@/pages/system-manage/vc-templates/VcTemplatesPage'));
-
-// 用户设置页面
-const UserSettingPage = lazy(() => import('@/pages/user-setting/UserSettingPage'));
-const ProfilePage = lazy(() => import('@/pages/user-setting/setting-profile/ProfilePage'));
-const LocalePage = lazy(() => import('@/pages/user-setting/setting-locale/LocalePage'));
-const PasswordPage = lazy(() => import('@/pages/user-setting/setting-password/PasswordPage'));
-const TeamPage = lazy(() => import('@/pages/user-setting/setting-team/TeamPage'));
-const SystemPage = lazy(() => import('@/pages/user-setting/setting-system/SystemPage'));
-const ApiPage = lazy(() => import('@/pages/user-setting/setting-api/ApiPage'));
-const EmailPage = lazy(() => import('@/pages/user-setting/setting-email/EmailPage'));
-const PhonePage = lazy(() => import('@/pages/user-setting/setting-phone/PhonePage'));
-
-// 知识库管理页面
-const KnowledgePage = lazy(() => import('@/pages/knowledge/KnowledgePage'));
-const AddKnowledgePage = lazy(() => import('@/pages/add-knowledge/index'));
-const KnowledgeDataset = lazy(() => import('@/pages/add-knowledge/components/knowledge-dataset'));
-const KnowledgeSetting = lazy(() => import('@/pages/add-knowledge/components/knowledge-setting'));
-const KnowledgeTesting = lazy(() => import('@/pages/add-knowledge/components/knowledge-testing'));
-
-// 文档查看器页面
-const DocumentViewerPage = lazy(() => import('@/pages/document-viewer'));
-
-// 以下页面暂时禁用，存在导入问题
-// const FileUploadDemoPage = lazy(() => import('@/pages/file-upload'));
-// const FileManagerPage = lazy(() => import('@/pages/file-manager'));
-// const FlowPage = lazy(() => import('@/pages/flow'));
-// const ProDemoPage = lazy(() => import('@/pages/pro-demo'));
-
-// 任务管理页面
-const TaskManagementPage = lazy(() => import('@/pages/task-management/TaskManagementPage'));
-const TaskDetail = lazy(() => import('@/pages/task-management/components/TaskDetail'));
-
-// 数据管理页面
-const DataManagementPage = lazy(() => import('@/pages/data-management/DataManagementPage'));
+// 直接导入，不使用 lazy loading
+import DashboardPage from '@/pages/DashboardPage';
+import LogPage from '@/pages/LogPage';
+import LoginPage from '@/pages/LoginPage';
+import CallbackPage from '@/pages/CallbackPage';
+import NotFoundPage from '@/pages/NotFoundPage';
+import ForbiddenPage from '@/pages/ForbiddenPage';
+import ChatPage from '@/pages/chat/ChatPage';
+import AnalysisPage from '@/pages/analysis/AnalysisPage';
+import AnalysisPage2 from '@/pages/analysis2/AnalysisPage2';
+import DebugTestPage from '@/pages/analysis/debug-test';
+import ModelSettingPage from '@/pages/system-manage/model-setting/ModelSettingPage';
+import OrganizationManagePage from '@/pages/system-manage/organization-manage/OrganizationManagePage';
+import FunLayerManagePage from '@/pages/system-manage/fun-layer-manage/FunLayerManagePage';
+import ModelVersionsPage from '@/pages/system-manage/model-versions/ModelVersionsPage';
+import VcTemplatesPage from '@/pages/system-manage/vc-templates/VcTemplatesPage';
+import UserSettingPage from '@/pages/user-setting/UserSettingPage';
+import ProfilePage from '@/pages/user-setting/setting-profile/ProfilePage';
+import LocalePage from '@/pages/user-setting/setting-locale/LocalePage';
+import PasswordPage from '@/pages/user-setting/setting-password/PasswordPage';
+import TeamPage from '@/pages/user-setting/setting-team/TeamPage';
+import SystemPage from '@/pages/user-setting/setting-system/SystemPage';
+import ApiPage from '@/pages/user-setting/setting-api/ApiPage';
+import EmailPage from '@/pages/user-setting/setting-email/EmailPage';
+import PhonePage from '@/pages/user-setting/setting-phone/PhonePage';
+import KnowledgePage from '@/pages/knowledge/KnowledgePage';
+import AddKnowledgePage from '@/pages/add-knowledge/index';
+import KnowledgeDataset from '@/pages/add-knowledge/components/knowledge-dataset';
+import KnowledgeSetting from '@/pages/add-knowledge/components/knowledge-setting';
+import KnowledgeTesting from '@/pages/add-knowledge/components/knowledge-testing';
+// 修复导入方式 - 使用命名导入
+import { DocumentViewerPage } from '@/pages/document-viewer';
+import { FileUploadDemoPage } from '@/pages/file-upload';
+import { FileManagerPage } from '@/pages/file-manager';
+import { ProDemoPage } from '@/pages/pro-demo';
+import TaskManagementPage from '@/pages/task-management/TaskManagementPage';
+import TaskDetail from '@/pages/task-management/components/TaskDetail';
+import DataManagementPage from '@/pages/data-management/DataManagementPage';
 
 // 路由配置
 const router = createBrowserRouter([
@@ -234,23 +215,23 @@ const router = createBrowserRouter([
           </AuthGuard>
         ),
       },
-      // 以下路由暂时禁用
-      // {
-      //   path: 'file-upload-demo',
-      //   element: <FileUploadDemoPage />,
-      // },
-      // {
-      //   path: 'file-manager',
-      //   element: <FileManagerPage />,
-      // },
+      {
+        path: 'file-upload-demo',
+        element: <FileUploadDemoPage />,
+      },
+      {
+        path: 'file-manager',
+        element: <FileManagerPage />,
+      },
+      // 工作流编排暂时禁用
       // {
       //   path: 'flow',
       //   element: <FlowPage />,
       // },
-      // {
-      //   path: 'pro-demo',
-      //   element: <ProDemoPage />,
-      // },
+      {
+        path: 'pro-demo',
+        element: <ProDemoPage />,
+      },
     ],
   },
   {

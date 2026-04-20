@@ -1,0 +1,61 @@
+.pdf-viewer-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pdf-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px;
+  background: white;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.pdf-nav-button {
+  padding: 6px 12px;
+  background: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.pdf-nav-button:hover:not(:disabled) {
+  background: #40a9ff;
+}
+
+.pdf-nav-button:disabled {
+  background: #d9d9d9;
+  cursor: not-allowed;
+}
+
+.pdf-document-wrapper {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.pdf-document {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pdf-error {
+  padding: 20px;
+  text-align: center;
+  color: #ff4d4f;
+}
+
+.pdf-document canvas {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}

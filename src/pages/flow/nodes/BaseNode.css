@@ -1,0 +1,78 @@
+.custom-node {
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 2px solid #e8e8e8;
+  background: white;
+  min-width: 200px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.custom-node:hover {
+  border-color: #1890ff;
+  box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+}
+
+.custom-node.selected {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.node-icon {
+  font-size: 16px;
+}
+
+.node-content {
+  color: #595959;
+  font-size: 12px;
+}
+
+/* React Flow 样式 */
+.react-flow__node {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background: #1890ff;
+  border: 2px solid white;
+}
+
+.react-flow__handle-top {
+  top: -5px;
+}
+
+.react-flow__handle-bottom {
+  bottom: -5px;
+}
+
+.react-flow__handle-left {
+  left: -5px;
+}
+
+.react-flow__handle-right {
+  right: -5px;
+}
+
+.react-flow__edge-path {
+  stroke: #b1b1b7;
+  stroke-width: 2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: #1890ff;
+}
+
+.react-flow__edge-path:hover {
+  stroke: #1890ff;
+}

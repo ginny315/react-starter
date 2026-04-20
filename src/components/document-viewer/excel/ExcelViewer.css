@@ -1,0 +1,38 @@
+.excel-viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.excel-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.excel-content {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.excel-error {
+  padding: 20px;
+  text-align: center;
+  color: #ff4d4f;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Excel 预览容器样式覆盖 */
+.excel-content :global(.js-pdf-office) {
+  width: 100% !important;
+  height: 100% !important;
+}

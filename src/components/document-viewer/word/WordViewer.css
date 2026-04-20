@@ -1,0 +1,78 @@
+.word-viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.word-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+.word-content {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  padding: 40px;
+  line-height: 1.6;
+}
+
+.word-content :global(p) {
+  margin-bottom: 1em;
+}
+
+.word-content :global(h1),
+.word-content :global(h2),
+.word-content :global(h3),
+.word-content :global(h4),
+.word-content :global(h5),
+.word-content :global(h6) {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: bold;
+}
+
+.word-content :global(ul),
+.word-content :global(ol) {
+  margin-left: 2em;
+  margin-bottom: 1em;
+}
+
+.word-content :global(table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1em;
+}
+
+.word-content :global(table td),
+.word-content :global(table th) {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.word-content :global(table th) {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  text-align: left;
+}
+
+.word-content :global(img) {
+  max-width: 100%;
+  height: auto;
+}
+
+.word-error {
+  padding: 20px;
+  text-align: center;
+  color: #ff4d4f;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

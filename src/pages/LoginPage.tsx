@@ -1,14 +1,46 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Form, Input, Button, Card, Typography, Tabs, message, Checkbox, Spin } from 'antd';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useTranslate } from '@/hooks/common-hooks';
 import { COLORS } from '@/utils/theme';
-import { loadIcon } from '@/utils/icon-loader';
 import { DEFAULT_AUTH_CONFIG } from '@/config/auth-config';
+import { useIconLoader } from '@/hooks/useIconLoader';
+import { useRememberMe } from '@/hooks/useRememberMe';
+import { PasswordStrengthIndicator } from '@/components/PasswordStrengthIndicator';
+import { ForgotPasswordModal } from '@/components/ForgotPasswordModal';
+import {
+  containerStyle,
+  backgroundDecorationStyle,
+  cardStyle,
+  headerStyle,
+  iconContainerStyle,
+  titleStyle,
+  subtitleStyle,
+  formItemExtraStyle,
+  linkStyle,
+  buttonStyle,
+  footerStyle,
+  footerTextStyle,
+  loadingContainerStyle,
+  loadingTextStyle,
+} from '@/pages/styles/loginStyles';
 
 const { Title, Text, Paragraph } = Typography;
 const { TabPane } = Tabs;
+
+interface LoginFormData {
+  username: string;
+  password: string;
+  remember?: boolean;
+}
+
+interface RegisterFormData {
+  username: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
 
 const LoginPage: React.FC = () => {
   const { t } = useTranslate();
@@ -17,20 +49,43 @@ const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState('login');
-  const [rememberMe, setRememberMe] = useState(false);
-
-  const [UserIcon, setUserIcon] = useState<React.ComponentType<any> | null>(null);
-  const [LockIcon, setLockIcon] = useState<React.ComponentType<any> | null>(null);
-  const [LoginIcon, setLoginIcon] = useState<React.ComponentType<any> | null>(null);
+  const [registerPassword, setRegisterPassword] = useState('');
+  const [shakeAnimation, setShakeAnimation] = useState(false);
+  const [forgotPasswordVisible, setForgotPasswordVisible] = useState(false);
+  const [form] = Form.useForm();
 
   // 判断是否使用 Logto 登录
   const isLogtoEnabled = DEFAULT_AUTH_CONFIG.type === 'logto';
 
+  // 使用自定义 Hook 加载图标
+  const { icons, loading: iconsLoading } = useIconLoader(
+    'UserOutlined',
+    'LockOutlined',
+    'LoginOutlined',
+    'MailOutlined',
+    'EyeOutlined',
+    'EyeInvisibleOutlined'
+  );
+
+  // 使用记住我功能
+  const {
+    rememberedUsername,
+    saveUsername,
+    saveCredentials,
+    clearCredentials,
+  } = useRememberMe();
+
+  const UserIcon = icons['UserOutlined'];
+  const LockIcon = icons['LockOutlined'];
+  const LoginIcon = icons['LoginOutlined'];
+  const MailIcon = icons['MailOutlined'];
+
+  // 设置初始表单值
   useEffect(() => {
-    loadIcon('UserOutlined').then(setUserIcon);
-    loadIcon('LockOutlined').then(setLockIcon);
-    loadIcon('LoginOutlined').then(setLoginIcon);
-  }, []);
+    if (rememberedUsername) {
+      form.setFieldsValue({ username: rememberedUsername, remember: true });
+    }
+  }, [rememberedUsername, form]);
 
   // 如果是 Logto 模式,自动跳转到 Logto 登录
   useEffect(() => {
@@ -45,153 +100,107 @@ const LoginPage: React.FC = () => {
 
   const from = (location.state as any)?.from?.pathname || '/dashboard';
 
-  const onLoginFinish = async (values: any) => {
+  // 登录处理函数
+  const onLoginFinish = useCallback(async (values: LoginFormData) => {
     try {
       setLoading(true);
-      // 传递"记住我"选项到登录函数
-      await login(values.username, values.password, values.rememberMe);
+
+      // 处理记住我功能
+      if (values.remember) {
+        saveCredentials(values.username, values.password);
+      } else {
+        clearCredentials();
+      }
+
+      // 调用登录函数
+      await login(values.username, values.password, values.remember);
+
+      message.success(t('auth.loginSuccess') || '登录成功');
+
       setTimeout(() => {
         navigate(from, { replace: true });
-      }, 500);
+      }, 300);
     } catch (error) {
-      // 错误信息已在 login 函数中处理
+      // 触发抖动动画
+      setShakeAnimation(true);
+      setTimeout(() => setShakeAnimation(false), 500);
     } finally {
       setLoading(false);
     }
-  };
+  }, [login, navigate, from, saveCredentials, clearCredentials, t]);
 
-  const onRegisterFinish = async (_values: any) => {
+  // 注册处理函数
+  const onRegisterFinish = useCallback(async (values: RegisterFormData) => {
     try {
       setLoading(true);
       await new Promise(resolve => setTimeout(resolve, 1000));
-      message.success(t('auth.registerSuccess'));
+      message.success(t('auth.registerSuccess') || '注册成功');
+      form.resetFields();
       setActiveTab('login');
     } catch (error) {
-      message.error(t('auth.registerFailed'));
+      message.error(t('auth.registerFailed') || '注册失败');
     } finally {
       setLoading(false);
     }
-  };
+  }, [t, form]);
 
   // 如果是 Logto 模式,显示加载中
   if (isLogtoEnabled) {
     return (
-      <div style={{
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        minHeight: '100vh',
-        background: COLORS.bgSecondary,
-        flexDirection: 'column',
-        gap: '16px'
-      }}>
-        <Spin size="large" description={t('auth.redirectToLogin')} />
-        <p style={{ color: COLORS.textSecondary, marginTop: '16px' }}>
-          {t('auth.redirectToLogto')}
+      <div style={loadingContainerStyle}>
+        <Spin size="large" />
+        <p style={loadingTextStyle}>
+          {t('auth.redirectToLogin') || '正在跳转到登录页面...'}
         </p>
       </div>
     );
   }
 
-  const containerStyle: React.CSSProperties = {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    minHeight: '100vh',
-    background: COLORS.bgSecondary,
-    position: 'relative',
-    overflow: 'hidden',
-  };
-
-  const backgroundDecorationStyle: React.CSSProperties = {
-    position: 'absolute' as const,
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundImage: `radial-gradient(circle at 20% 50%, ${COLORS.primary}15 0%, transparent 50%)`,
-    pointerEvents: 'none' as const,
-  };
-
-  const cardStyle: React.CSSProperties = {
-    width: '100%',
-    maxWidth: 420,
-    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)',
-    borderRadius: 16,
-    position: 'relative' as const,
-    zIndex: 1,
-    border: `1px solid ${COLORS.borderLight}`,
-  };
-
-  const headerStyle: React.CSSProperties = {
-    textAlign: 'center',
-    marginBottom: '32px',
-  };
-
-  const iconContainerStyle: React.CSSProperties = {
-    width: 64,
-    height: 64,
-    borderRadius: '50%',
-    background: COLORS.primary,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    margin: '0 auto 16px',
-  };
-
-  const titleStyle: React.CSSProperties = {
-    color: COLORS.textPrimary,
-    margin: 0,
-  };
-
-  const subtitleStyle: React.CSSProperties = {
-    color: COLORS.textSecondary,
-  };
-
-  const formItemExtraStyle: React.CSSProperties = {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  };
-
-  const linkStyle: React.CSSProperties = {
-    color: COLORS.primary,
-    textDecoration: 'none',
-  };
-
-  const buttonStyle: React.CSSProperties = {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
-    height: 44,
-    fontSize: 16,
-  };
-
-  const footerStyle: React.CSSProperties = {
-    textAlign: 'center',
-    padding: '16px 0',
-    borderTop: `1px solid ${COLORS.borderLight}`,
-    marginTop: '16px',
-  };
-
-  const footerTextStyle: React.CSSProperties = {
-    color: COLORS.textSecondary,
-    margin: 0,
-    fontSize: 12,
-  };
-
   return (
     <div style={containerStyle}>
+      <style>
+        {`
+          @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+          }
+          @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+            20%, 40%, 60%, 80% { transform: translateX(4px); }
+          }
+          .shake-animation {
+            animation: shake 0.5s ease-in-out;
+          }
+          .icon-hover:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px ${COLORS.primary}40;
+          }
+          .login-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 72px ${COLORS.primary}20, 0 12px 32px rgba(0, 0, 0, 0.12);
+          }
+        `}
+      </style>
       <div style={backgroundDecorationStyle} />
 
-      <Card style={cardStyle}>
+      <Card
+        style={cardStyle}
+        className={`login-card ${shakeAnimation ? 'shake-animation' : ''}`}
+      >
         <div style={headerStyle}>
-          <div style={iconContainerStyle}>
-            {LoginIcon && <LoginIcon style={{ fontSize: 32, color: '#fff' }} />}
+          <div
+            style={iconContainerStyle}
+            className="icon-hover"
+          >
+            {LoginIcon && <LoginIcon style={{ fontSize: 36, color: '#fff' }} />}
           </div>
           <Title level={2} style={titleStyle}>
-            {t('auth.loginTitle')}
+            {t('auth.loginTitle') || '欢迎回来'}
           </Title>
-          <Text style={subtitleStyle}>{t('auth.loginSubtitle')}</Text>
+          <Text style={subtitleStyle}>
+            {t('auth.loginSubtitle') || '登录到您的账户'}
+          </Text>
         </div>
 
         <Tabs
@@ -200,8 +209,9 @@ const LoginPage: React.FC = () => {
           centered
           style={{ marginBottom: '24px' }}
         >
-          <TabPane tab={t('auth.login')} key="login">
+          <TabPane tab={t('auth.login') || '登录'} key="login">
             <Form
+              form={form}
               name="login"
               onFinish={onLoginFinish}
               autoComplete="off"
@@ -209,41 +219,44 @@ const LoginPage: React.FC = () => {
             >
               <Form.Item
                 name="username"
-                rules={[{ required: true, message: t('auth.enterUsername') }]}
+                rules={[{ required: true, message: t('auth.enterUsername') || '请输入用户名' }]}
               >
                 <Input
                   prefix={UserIcon ? <UserIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder={t('auth.username')}
+                  placeholder={t('auth.username') || '用户名'}
                   size="large"
+                  autoComplete="username"
                 />
               </Form.Item>
 
               <Form.Item
                 name="password"
-                rules={[{ required: true, message: t('auth.enterPassword') }]}
+                rules={[{ required: true, message: t('auth.enterPassword') || '请输入密码' }]}
               >
                 <Input.Password
                   prefix={LockIcon ? <LockIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder={t('auth.password')}
+                  placeholder={t('auth.password') || '密码'}
                   size="large"
+                  autoComplete="current-password"
                 />
               </Form.Item>
 
               <Form.Item>
                 <div style={formItemExtraStyle}>
                   <Form.Item name="remember" valuePropName="checked" noStyle>
-                    <Checkbox
-                      checked={rememberMe}
-                      onChange={(e) => setRememberMe(e.target.checked)}
-                    >
-                      {t('auth.rememberMe')}
+                    <Checkbox>
+                      {t('auth.rememberMe') || '记住我'}
                     </Checkbox>
                   </Form.Item>
                   <a
                     href="#"
                     style={linkStyle}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setForgotPasswordVisible(true);
+                    }}
                   >
-                    {t('auth.forgotPassword')}
+                    {t('auth.forgotPassword') || '忘记密码？'}
                   </a>
                 </div>
               </Form.Item>
@@ -257,13 +270,13 @@ const LoginPage: React.FC = () => {
                   size="large"
                   style={buttonStyle}
                 >
-                  {t('auth.login')}
+                  {loading ? (t('auth.loggingIn') || '登录中...') : (t('auth.login') || '登录')}
                 </Button>
               </Form.Item>
             </Form>
           </TabPane>
 
-          <TabPane tab={t('auth.registerTab')} key="register">
+          <TabPane tab={t('auth.registerTab') || '注册'} key="register">
             <Form
               name="register"
               onFinish={onRegisterFinish}
@@ -271,62 +284,73 @@ const LoginPage: React.FC = () => {
             >
               <Form.Item
                 name="username"
-                rules={[{ required: true, message: t('auth.enterUsername') }]}
+                rules={[{ required: true, message: t('auth.enterUsername') || '请输入用户名' }]}
               >
                 <Input
                   prefix={UserIcon ? <UserIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder={t('auth.username')}
+                  placeholder={t('auth.username') || '用户名'}
                   size="large"
+                  autoComplete="username"
                 />
               </Form.Item>
 
               <Form.Item
                 name="email"
                 rules={[
-                  { required: true, message: t('auth.enterEmail') },
-                  { type: 'email', message: t('auth.enterValidEmail') },
+                  { required: true, message: t('auth.enterEmail') || '请输入邮箱' },
+                  { type: 'email', message: t('auth.enterValidEmail') || '请输入有效的邮箱地址' },
                 ]}
               >
                 <Input
-                  prefix={UserIcon ? <UserIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder={t('auth.email')}
+                  prefix={MailIcon ? <MailIcon style={{ color: COLORS.textSecondary }} /> : null}
+                  placeholder={t('auth.email') || '邮箱'}
                   size="large"
+                  autoComplete="email"
                 />
               </Form.Item>
 
               <Form.Item
                 name="password"
                 rules={[
-                  { required: true, message: t('auth.enterPassword') },
-                  { min: 6, message: t('auth.passwordMinLength') },
+                  { required: true, message: t('auth.enterPassword') || '请输入密码' },
+                  { min: 6, message: t('auth.passwordMinLength') || '密码至少6位' },
                 ]}
               >
                 <Input.Password
                   prefix={LockIcon ? <LockIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder={t('auth.password')}
+                  placeholder={t('auth.password') || '密码'}
                   size="large"
+                  autoComplete="new-password"
+                  onChange={(e) => setRegisterPassword(e.target.value)}
                 />
               </Form.Item>
+
+              {registerPassword && (
+                <Form.Item style={{ marginBottom: 16 }}>
+                  <PasswordStrengthIndicator password={registerPassword} />
+                </Form.Item>
+              )}
 
               <Form.Item
                 name="confirmPassword"
                 dependencies={['password']}
                 rules={[
-                  { required: true, message: t('auth.enterConfirmPassword') },
+                  { required: true, message: t('auth.enterConfirmPassword') || '请确认密码' },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
                       if (!value || getFieldValue('password') === value) {
                         return Promise.resolve();
                       }
-                      return Promise.reject(new Error(t('auth.passwordMismatch')));
+                      return Promise.reject(new Error(t('auth.passwordMismatch') || '两次输入的密码不一致'));
                     },
                   }),
                 ]}
               >
                 <Input.Password
                   prefix={LockIcon ? <LockIcon style={{ color: COLORS.textSecondary }} /> : null}
-                  placeholder={t('auth.confirmPassword')}
+                  placeholder={t('auth.confirmPassword') || '确认密码'}
                   size="large"
+                  autoComplete="new-password"
                 />
               </Form.Item>
 
@@ -339,7 +363,7 @@ const LoginPage: React.FC = () => {
                   size="large"
                   style={buttonStyle}
                 >
-                  {t('auth.registerTab')}
+                  {loading ? (t('auth.registering') || '注册中...') : (t('auth.registerTab') || '注册')}
                 </Button>
               </Form.Item>
             </Form>
@@ -348,13 +372,18 @@ const LoginPage: React.FC = () => {
 
         <div style={footerStyle}>
           <Paragraph style={footerTextStyle}>
-            {t('auth.demoAccount')}: {t('auth.demoAccountInfo')}
+            {t('auth.demoAccount') || '演示账户'}: {t('auth.demoAccountInfo') || 'admin / admin123'}
           </Paragraph>
           <Paragraph style={{...footerTextStyle, marginTop: 8}}>
-            {t('auth.or')}: user / 123456
+            {t('auth.or') || '或'}: user / 123456
           </Paragraph>
         </div>
       </Card>
+
+      <ForgotPasswordModal
+        visible={forgotPasswordVisible}
+        onClose={() => setForgotPasswordVisible(false)}
+      />
     </div>
   );
 };

@@ -15,12 +15,7 @@
   "typescript.preferences.importModuleSpecifier": "relative",
 
   // ESLint 配置
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact"
-  ],
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
 
   // 文件配置
   "files.eol": "\n",
@@ -88,10 +83,6 @@
   },
 
   // 其他
-  "auto-rename-tag.activationOnLanguage": [
-    "html",
-    "xml",
-    "typescriptreact",
-    "javascriptreact"
-  ]
+  "auto-rename-tag.activationOnLanguage": ["html", "xml", "typescriptreact", "javascriptreact"],
+  "i18n-ally.localesPaths": ["src/i18n", "src/i18n/locales"]
 }

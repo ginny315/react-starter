@@ -1,0 +1,49 @@
+.pro-demo-page {
+  padding: 24px;
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.ant-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ant-divider {
+  margin: 32px 0;
+}
+
+/* ProTable 样式覆盖 */
+.ant-pro-table {
+  background: white;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.ant-pro-table-list-toolbar {
+  margin-bottom: 16px;
+}
+
+/* ProForm 样式覆盖 */
+.ant-pro-form {
+  padding: 16px;
+}
+
+.ant-pro-card {
+  margin-bottom: 24px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .pro-demo-page {
+    padding: 16px;
+  }
+
+  .ant-pro-table {
+    padding: 8px;
+  }
+
+  .ant-pro-form {
+    padding: 8px;
+  }
+}

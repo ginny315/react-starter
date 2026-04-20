@@ -44,6 +44,15 @@ const KnowledgeDataset = lazy(() => import('@/pages/add-knowledge/components/kno
 const KnowledgeSetting = lazy(() => import('@/pages/add-knowledge/components/knowledge-setting'));
 const KnowledgeTesting = lazy(() => import('@/pages/add-knowledge/components/knowledge-testing'));
 
+// 文档查看器页面
+const DocumentViewerPage = lazy(() => import('@/pages/document-viewer'));
+
+// 以下页面暂时禁用，存在导入问题
+// const FileUploadDemoPage = lazy(() => import('@/pages/file-upload'));
+// const FileManagerPage = lazy(() => import('@/pages/file-manager'));
+// const FlowPage = lazy(() => import('@/pages/flow'));
+// const ProDemoPage = lazy(() => import('@/pages/pro-demo'));
+
 // 任务管理页面
 const TaskManagementPage = lazy(() => import('@/pages/task-management/TaskManagementPage'));
 const TaskDetail = lazy(() => import('@/pages/task-management/components/TaskDetail'));
@@ -225,6 +234,23 @@ const router = createBrowserRouter([
           </AuthGuard>
         ),
       },
+      // 以下路由暂时禁用
+      // {
+      //   path: 'file-upload-demo',
+      //   element: <FileUploadDemoPage />,
+      // },
+      // {
+      //   path: 'file-manager',
+      //   element: <FileManagerPage />,
+      // },
+      // {
+      //   path: 'flow',
+      //   element: <FlowPage />,
+      // },
+      // {
+      //   path: 'pro-demo',
+      //   element: <ProDemoPage />,
+      // },
     ],
   },
   {
@@ -234,6 +260,10 @@ const router = createBrowserRouter([
   {
     path: '/404',
     element: <NotFoundPage />,
+  },
+  {
+    path: '/document/:id',
+    element: <DocumentViewerPage />,
   },
   {
     path: '*',

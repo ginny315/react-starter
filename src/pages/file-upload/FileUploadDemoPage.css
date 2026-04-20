@@ -1,0 +1,41 @@
+.file-upload-demo-page {
+  padding: 24px;
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.upload-section {
+  margin: 24px 0;
+}
+
+.features-section {
+  margin: 24px 0;
+}
+
+.feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.feature-list li {
+  padding: 8px 0;
+  font-size: 14px;
+  color: #262626;
+}
+
+.feature-list li::before {
+  content: '• ';
+  color: #1890ff;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.ant-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ant-divider {
+  margin: 32px 0;
+}

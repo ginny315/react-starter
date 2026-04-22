@@ -1,10 +1,9 @@
-import { useState, useEffect, useRef } from 'react';
+import { Tooltip, Badge, Checkbox, Slider } from 'antd';
 import CustomProgress from '@/components/custom-progress';
 import { LineChartComponent } from '@/components/line-chart';
 import { PieChartComponent } from '@/components/pie-chart';
 import { ScatterChartComponent } from '@/components/scatter-chart';
 import TaskStatusBadge from '@/components/task-status-badge';
-import { Card, Button, Slider, Checkbox, Space, Dropdown, Tooltip, Badge } from 'antd';
 import {
   Activity,
   BarChart3,
@@ -42,7 +41,6 @@ import {
   taskStats,
 } from './data';
 import PdfExport from './pdf-export';
-import { COLORS } from '@/utils/theme';
 import './AnalysisPage.css';
 
 const Analysis = () => {

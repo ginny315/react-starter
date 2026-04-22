@@ -1,8 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Card, Row, Col, Statistic, Typography, Timeline, Progress, List, Tag } from 'antd';
-import { COLORS } from '@/utils/theme';
+import { Statistic, Timeline, Progress, List, Tag } from 'antd';
 import { loadIcon } from '@/utils/icon-loader';
-import { useTranslate } from '@/hooks/common-hooks';
 import './DashboardPage.css';
 
 const { Title } = Typography;
@@ -92,7 +89,7 @@ const DashboardPage: React.FC = () => {
               <Statistic
                 title={t('dashboard.totalUsers')}
                 value={1128}
-                valueStyle={{ color: COLORS.morandiBlue }}
+                styles={{ content: { color: COLORS.morandiBlue } }}
               />
               <div className="stat-trend up">
                 <span>+12%</span>
@@ -110,7 +107,7 @@ const DashboardPage: React.FC = () => {
               <Statistic
                 title={t('dashboard.documentCount')}
                 value={93}
-                valueStyle={{ color: COLORS.morandiGreen }}
+                styles={{ content: { color: COLORS.morandiGreen } }}
               />
               <div className="stat-trend up">
                 <span>+8%</span>
@@ -128,7 +125,7 @@ const DashboardPage: React.FC = () => {
               <Statistic
                 title={t('dashboard.knowledgeBase')}
                 value={12}
-                valueStyle={{ color: COLORS.morandiPink }}
+                styles={{ content: { color: COLORS.morandiPink } }}
               />
               <div className="stat-trend">
                 <span>{t('dashboard.stable')}</span>
@@ -146,7 +143,7 @@ const DashboardPage: React.FC = () => {
               <Statistic
                 title={t('dashboard.activeTasks')}
                 value={7}
-                valueStyle={{ color: COLORS.morandiLavender }}
+                styles={{ content: { color: COLORS.morandiLavender } }}
               />
               <div className="stat-trend up">
                 <span>+3</span>
@@ -164,7 +161,7 @@ const DashboardPage: React.FC = () => {
           <Card
             title={t('dashboard.recentActivity')}
             className="content-card"
-            bordered={false}
+            variant="borderless"
           >
             <List
               dataSource={recentActivities}
@@ -201,7 +198,7 @@ const DashboardPage: React.FC = () => {
           <Card
             title={t('dashboard.systemStatus')}
             className="content-card"
-            bordered={false}
+            variant="borderless"
           >
             <div className="status-list">
               {systemStatus.map((item) => (
@@ -241,7 +238,7 @@ const DashboardPage: React.FC = () => {
           <Card
             title={t('dashboard.quickActions')}
             className="content-card"
-            bordered={false}
+            variant="borderless"
           >
             <div className="quick-actions">
               <button className="morandi-btn morandi-btn-primary">

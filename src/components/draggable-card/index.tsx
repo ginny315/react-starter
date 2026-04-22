@@ -1,7 +1,7 @@
 import { X } from 'lucide-react';
 import { CSS } from '@dnd-kit/utilities';
 import { useSortable } from '@dnd-kit/sortable';
-import { Button, Card, Flex, Tooltip } from 'antd';
+import { Flex, Tooltip } from 'antd';
 import type { ReactNode } from 'react';
 
 interface DraggableCardProps {

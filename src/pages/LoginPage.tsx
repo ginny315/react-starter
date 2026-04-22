@@ -1,9 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Form, Input, Button, Card, Typography, Tabs, message, Checkbox, Spin } from 'antd';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Tabs, message, Checkbox, Spin } from 'antd';
 import { useAuth } from '@/contexts/AuthContext';
-import { useTranslate } from '@/hooks/common-hooks';
-import { COLORS } from '@/utils/theme';
 import { DEFAULT_AUTH_CONFIG } from '@/config/auth-config';
 import { useIconLoader } from '@/hooks/useIconLoader';
 import { useRememberMe } from '@/hooks/useRememberMe';

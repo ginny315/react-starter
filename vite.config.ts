@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import basicSsl from '@vitejs/plugin-basic-ssl'
 import { visualizer } from 'rollup-plugin-visualizer'
+import AutoImport from 'unplugin-auto-import/vite'
 import path from 'path'
 
 // https://vite.dev/config/
@@ -12,6 +13,56 @@ export default defineConfig({
       jsxImportSource: undefined, // 使用默认配置
     }),
     basicSsl(), // 自动生成本地 HTTPS 证书
+    AutoImport({
+      // 自动导入的配置
+      imports: [
+        'react',
+        {
+          'react-router-dom': [
+            'useNavigate',
+            'useLocation',
+            'useParams',
+            'Outlet',
+            'Link',
+            'NavLink',
+          ],
+        },
+        {
+          'antd': [
+            'Button',
+            'Input',
+            'Form',
+            'Modal',
+            'Table',
+            'Card',
+            'Space',
+            'Typography',
+            'Row',
+            'Col',
+            'Layout',
+            'Menu',
+            'Dropdown',
+            'Select',
+            'DatePicker',
+            'TimePicker',
+            'message',
+            'notification',
+          ],
+        },
+      ],
+      // 自动导入的目录
+      dirs: [
+        'src/hooks',
+        'src/utils',
+      ],
+      // 生成类型声明文件
+      dts: 'src/auto-imports.d.ts',
+      // 自动导入的文件后缀
+      include: [
+        /\.[jt]sx?$/,
+        /\.mdx$/,
+      ],
+    }),
     visualizer({
       open: false,
       filename: 'dist/stats.html',

@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import { useSearchParams as useReactRouterSearchParams } from 'react-router-dom';
-import { message } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 // Translation hook using i18next
@@ -128,6 +126,3 @@ export function useHandleItemHover() {
     handleItemLeave,
   };
 }
-
-// Re-export useState for convenience
-export { useState };

@@ -1,18 +1,4 @@
-import { useState, useEffect } from 'react';
-import {
-  Table,
-  Button,
-  Input,
-  Select,
-  Tag,
-  Space,
-  Card,
-  Modal,
-  Form,
-  message,
-  Popconfirm,
-  Tooltip,
-} from 'antd';
+import { Tag, Popconfirm, Tooltip } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
   Search,
@@ -23,7 +9,6 @@ import {
   RefreshCw,
   Filter,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { taskService } from '@/services/task-service';
 import './TaskManagementPage.css';
 

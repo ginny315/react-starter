@@ -1,7 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
-import { Button, Input, message, Spin, Empty, Tag } from 'antd';
+import { Spin, Empty, Tag } from 'antd';
 import { Send, Plus, Settings as SettingsIcon, MoreHorizontal } from 'lucide-react';
-import { useNavigate, useParams } from 'react-router-dom';
 import type { ChangeEvent } from 'react';
 import { chatService } from '@/services/chat-service';
 import './ChatPage.css';

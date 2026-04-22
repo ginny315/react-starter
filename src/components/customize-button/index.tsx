@@ -6,8 +6,7 @@ import {
   Edit2,
   MoreHorizontal,
 } from 'lucide-react';
-import { Button, Dropdown, Flex, Slider, Space, Typography, Checkbox } from 'antd';
-import { useState } from 'react';
+import { Flex, Slider, Checkbox } from 'antd';
 import type { ReactNode } from 'react';
 
 const { Text } = Typography;

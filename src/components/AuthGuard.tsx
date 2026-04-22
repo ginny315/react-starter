@@ -1,5 +1,3 @@
-import React, { useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
 import { Spin } from 'antd';
 import { useFetchUserInfo } from '@/hooks/user-setting-hooks';
 import { usePermission } from '@/hooks/usePermission';

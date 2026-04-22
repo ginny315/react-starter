@@ -1,5 +1,3 @@
-import { Input, Modal, Form, message } from 'antd';
-import { useEffect } from 'react';
 
 interface RenameModalProps {
   visible: boolean;

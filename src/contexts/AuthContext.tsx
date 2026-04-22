@@ -1,6 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
-import { message } from 'antd';
 import { DEFAULT_AUTH_CONFIG } from '@/config/auth-config';
 import { useLogtoAuth } from '@/hooks/useLogtoAuth';
 import { storage, sessionStorage as sessionStorageUtil } from '@/utils/storage';

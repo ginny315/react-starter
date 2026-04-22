@@ -1,5 +1,3 @@
-import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import { Card, Menu, Typography } from 'antd';
 import {
   UserOutlined,
   GlobalOutlined,
@@ -10,8 +8,6 @@ import {
   MailOutlined,
   PhoneOutlined,
 } from '@ant-design/icons';
-import { useEffect } from 'react';
-import { useTranslate } from '@/hooks/common-hooks';
 import './UserSettingPage.css';
 
 const { Title } = Typography;

@@ -1,9 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Layout, Typography, Dropdown, Space, Avatar, Badge, Tooltip } from 'antd';
-import { useNavigate } from 'react-router-dom';
+import { Avatar, Badge, Tooltip } from 'antd';
 import { useAuth } from '@/hooks/useAuth';
-import { useTranslate } from '@/hooks/common-hooks';
-import { COLORS } from '@/utils/theme';
 import { loadIcon } from '@/utils/icon-loader';
 import LanguageSwitcher from '@/components/language-switcher';
 import './Header.css';

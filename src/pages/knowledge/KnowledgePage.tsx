@@ -1,10 +1,6 @@
-import { Button, Card, Col, Input, Row, message, Modal, Form, Select, Tag, Empty } from 'antd';
+import { Tag, Empty } from 'antd';
 import { PlusOutlined, SearchOutlined, DeleteOutlined, EditOutlined, InboxOutlined } from '@ant-design/icons';
-import { useState } from 'react';
 import { useFetchKnowledgeList, useDeleteKnowledge, useCreateKnowledge } from '@/hooks/knowledge-hooks';
-import { useNavigate } from 'react-router-dom';
-import { useTranslate } from '@/hooks/common-hooks';
-import { COLORS, SPACING } from '@/utils/theme';
 import './KnowledgePage.css';
 
 const KnowledgePage = () => {

@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'src/auto-imports.d.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
@@ -17,7 +17,12 @@ export default defineConfig([
     ],
     languageOptions: {
       ecmaVersion: 2020,
-      globals: globals.browser,
+      globals: {
+        ...globals.browser,
+        // 自动导入的全局变量
+        ...globals.es2021,
+        ...globals.react,
+      },
     },
   },
 ])

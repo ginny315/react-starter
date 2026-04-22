@@ -1,6 +1,3 @@
-import { Layout, Menu } from 'antd';
-import React, { useState, useEffect } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import Header from './Header';
 import { loadIcon } from '@/utils/icon-loader';
 import styles from './MainLayout.module.css';
@@ -39,43 +36,43 @@ const MainLayout: React.FC = () => {
       setMenuItems([
         {
           key: '/dashboard',
-          icon: React.createElement(DashboardIcon),
+          icon: <DashboardIcon />,
           label: '仪表盘',
           path: '/dashboard',
         },
         {
           key: '/chat',
-          icon: React.createElement(MessageIcon),
+          icon: <MessageIcon />,
           label: 'AI对话',
           path: '/chat',
         },
         {
           key: '/analysis',
-          icon: React.createElement(BarChartIcon),
+          icon: <BarChartIcon />,
           label: '数据分析',
           path: '/analysis',
         },
         {
           key: '/knowledge',
-          icon: React.createElement(DatabaseIcon),
+          icon: <DatabaseIcon />,
           label: '知识库管理',
           path: '/knowledge',
         },
         {
           key: '/task-management',
-          icon: React.createElement(CalendarIcon),
+          icon: <CalendarIcon />,
           label: '任务管理',
           path: '/task-management',
         },
         {
           key: '/data-management',
-          icon: React.createElement(FolderIcon),
+          icon: <FolderIcon />,
           label: '数据管理',
           path: '/data-management',
         },
         {
           key: '/sys-manage',
-          icon: React.createElement(LaptopIcon),
+          icon: <LaptopIcon />,
           label: '系统管理',
           children: [
             { key: '/sys-manage/model-setting', label: '模型设置', path: '/sys-manage/model-setting' },

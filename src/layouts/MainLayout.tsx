@@ -21,6 +21,7 @@ const MainLayout: React.FC = () => {
         loadIcon('CalendarOutlined'),
         loadIcon('FolderOutlined'),
         loadIcon('LaptopOutlined'),
+        loadIcon('LineChartOutlined'),
       ]);
 
       const [
@@ -31,6 +32,7 @@ const MainLayout: React.FC = () => {
         CalendarIcon,
         FolderIcon,
         LaptopIcon,
+        LineChartIcon,
       ] = icons;
 
       setMenuItems([
@@ -51,6 +53,12 @@ const MainLayout: React.FC = () => {
           icon: <BarChartIcon />,
           label: '数据分析',
           path: '/analysis',
+        },
+        {
+          key: '/analysis2',
+          icon: <LineChartIcon />,
+          label: '数据分析高级',
+          path: '/analysis2',
         },
         {
           key: '/knowledge',

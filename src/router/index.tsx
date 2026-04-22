@@ -12,7 +12,6 @@ import ForbiddenPage from '@/pages/ForbiddenPage';
 import ChatPage from '@/pages/chat/ChatPage';
 import AnalysisPage from '@/pages/analysis/AnalysisPage';
 import AnalysisPage2 from '@/pages/analysis2/AnalysisPage2';
-import DebugTestPage from '@/pages/analysis/debug-test';
 import ModelSettingPage from '@/pages/system-manage/model-setting/ModelSettingPage';
 import OrganizationManagePage from '@/pages/system-manage/organization-manage/OrganizationManagePage';
 import FunLayerManagePage from '@/pages/system-manage/fun-layer-manage/FunLayerManagePage';
@@ -32,11 +31,7 @@ import AddKnowledgePage from '@/pages/add-knowledge/index';
 import KnowledgeDataset from '@/pages/add-knowledge/components/knowledge-dataset';
 import KnowledgeSetting from '@/pages/add-knowledge/components/knowledge-setting';
 import KnowledgeTesting from '@/pages/add-knowledge/components/knowledge-testing';
-// 修复导入方式 - 使用命名导入
 import { DocumentViewerPage } from '@/pages/document-viewer';
-import { FileUploadDemoPage } from '@/pages/file-upload';
-import { FileManagerPage } from '@/pages/file-manager';
-import { ProDemoPage } from '@/pages/pro-demo';
 import TaskManagementPage from '@/pages/task-management/TaskManagementPage';
 import TaskDetail from '@/pages/task-management/components/TaskDetail';
 import DataManagementPage from '@/pages/data-management/DataManagementPage';
@@ -82,10 +77,6 @@ const router = createBrowserRouter([
       {
         path: 'analysis2',
         element: <AnalysisPage2 />,
-      },
-      {
-        path: 'analysis-debug',
-        element: <DebugTestPage />,
       },
       // 系统管理模块
       {
@@ -214,23 +205,6 @@ const router = createBrowserRouter([
             <LogPage />
           </AuthGuard>
         ),
-      },
-      {
-        path: 'file-upload-demo',
-        element: <FileUploadDemoPage />,
-      },
-      {
-        path: 'file-manager',
-        element: <FileManagerPage />,
-      },
-      // 工作流编排暂时禁用
-      // {
-      //   path: 'flow',
-      //   element: <FlowPage />,
-      // },
-      {
-        path: 'pro-demo',
-        element: <ProDemoPage />,
       },
     ],
   },
